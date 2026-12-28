@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>とりびあい</title>
   <!-- ホーム画面アイコン（iPhone / iPad） -->
-  <link rel="apple-touch-icon" href="./sei.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="https://jyochamnpith0n-sudo.github.io/trivai.com/sei.PNG" />
   <!-- ブラウザタブ・Android用アイコン -->
-  <link rel="icon" type="image/png" href="./sei.png" />
+  <link rel="icon" type="image/png" href="https://jyochamnpith0n-sudo.github.io/trivai.com/sei.PNG" />
   <!-- ホーム画面に追加したときのアプリ名 -->
   <meta name="apple-mobile-web-app-title" content="とりびあい" />
   <!-- iPhoneでホーム画面から開いたときにブラウザのバーを隠す -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#F6F7F9" />
-  <link rel="preload" as="image" href="./sei.png" />
+  <link rel="preload" as="image" href="./sei.PNG" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -109,7 +109,7 @@
         <div class="w-40 h-40 rounded-[32px] bg-white border border-[var(--line-soft)] shadow-[0_8px_24px_rgba(15,23,42,0.06)] flex items-center justify-center p-3 overflow-hidden">
           <img
             id="splash-sei-img"
-            src="./sei.png"
+            src="./sei.PNG"
             alt="星（せい）"
             decoding="sync"
             fetchpriority="high"
@@ -208,7 +208,7 @@
               <div class="w-16 h-16 rounded-2xl bg-[#F6F7F9] border border-[var(--line-soft)] flex items-center justify-center overflow-hidden p-1.5">
                 <img
                   id="play-sei-img"
-                  src="./sei.png"
+                  src="./sei.PNG"
                   alt="星（せい）"
                   decoding="sync"
                   fetchpriority="high"
@@ -383,19 +383,6 @@
     const ROUND_SIZE = 5;
     const TIME_LIMIT_SEC = 10;
     const LOAD_DURATION_MS = 2200;
-
-    function bindSeiFallback(imgEl) {
-      const candidates = ['./sei.png', './sei.PNG'];
-      let idx = 0;
-      imgEl.onerror = () => {
-        idx += 1;
-        if (idx < candidates.length) {
-          imgEl.src = candidates[idx];
-        }
-      };
-    }
-    bindSeiFallback(document.getElementById('splash-sei-img'));
-    bindSeiFallback(document.getElementById('play-sei-img'));
 
     const BUILTIN_DB = [
       { id: 'S001', genre: '科学・宇宙', level: 1, statement: '地球の衛星は月である。', isTrue: true, hallucination: '地球には3つの月があり、1つは透明である。', explanation: '地球の自然衛星は月1つです。' },
