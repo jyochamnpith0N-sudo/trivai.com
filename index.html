@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>とりびあい — Webプロトタイプ</title>
+  <link rel="preload" as="image" href="./sei.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -101,6 +102,8 @@
             id="splash-sei-img"
             src="./sei.png"
             alt="星（せい）"
+            decoding="sync"
+            fetchpriority="high"
             class="w-full h-full object-contain select-none pointer-events-none sei-breath"
           />
         </div>
@@ -198,6 +201,8 @@
                   id="play-sei-img"
                   src="./sei.png"
                   alt="星（せい）"
+                  decoding="sync"
+                  fetchpriority="high"
                   class="w-full h-full object-contain select-none pointer-events-none sei-breath"
                 />
               </div>
@@ -242,14 +247,14 @@
             type="button"
             class="py-3 px-3 rounded-[20px] bg-white border-2 border-[var(--line-soft)] hover:border-amber-400 active:scale-[0.98] shadow-[0_4px_14px_rgba(15,23,42,0.04)] flex items-center justify-center transition"
           >
-            <span class="text-sm font-black text-amber-600">← 偽（嘘）</span>
+            <span class="text-sm font-black text-amber-600">偽</span>
           </button>
           <button
             id="btn-true"
             type="button"
             class="py-3 px-3 rounded-[20px] bg-white border-2 border-[var(--line-soft)] hover:border-emerald-500 active:scale-[0.98] shadow-[0_4px_14px_rgba(15,23,42,0.04)] flex items-center justify-center transition"
           >
-            <span class="text-sm font-black text-emerald-600">真（本当）→</span>
+            <span class="text-sm font-black text-emerald-600">真</span>
           </button>
         </div>
 
@@ -821,7 +826,7 @@
       stopTimers();
       QUESTIONS = drawRoundQuestions(ROUND_SIZE);
       state.index = 0; state.score = 0; state.streak = 0; state.maxStreak = 0; state.results = [];
-      els.streakBadge.textContent = '0連続';
+      els.streakBadge.textContent = '連続 0';
       els.syncModal.classList.add('hidden');
       renderQuestion();
       showToast('内蔵60問に戻しました');
@@ -851,7 +856,7 @@
         stopTimers();
         QUESTIONS = drawRoundQuestions(ROUND_SIZE);
         state.index = 0; state.score = 0; state.streak = 0; state.maxStreak = 0; state.results = [];
-        els.streakBadge.textContent = '0連続';
+        els.streakBadge.textContent = '連続 0';
         els.syncModal.classList.add('hidden');
         renderQuestion();
         showToast(`${normalized.length}問を同期しました`);
