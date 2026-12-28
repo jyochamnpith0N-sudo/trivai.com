@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>とりびあい — Webプロトタイプ</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-canvas: #F4F5F7;
+      --bg-card: #FFFFFF;
+      --ink-primary: #1E2430;
+      --ink-muted: #6B7280;
+      --line-soft: #E5E7EB;
+    }
+
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #E9ECEF;
+      color: var(--ink-primary);
+      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* 星（せい）の穏やかな呼吸アニメーション */
+    @keyframes seiBreath {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .sei-breath {
+      animation: seiBreath 3.2s ease-in-out infinite;
+    }
+
+    /* 斜め帯リボン演出 */
+    @keyframes ribbonSweep {
+      0% {
+        opacity: 0;
+        transform: translateY(-50%) rotate(-4deg) scale(0.92);
+      }
+      18% {
+        opacity: 1;
+        transform: translateY(-50%) rotate(-4deg) scale(1.02);
+      }
+      82% {
+        opacity: 1;
+        transform: translateY(-50%) rotate(-4deg) scale(1);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-50%) rotate(-4deg) scale(0.96);
+      }
+    }
+
+    .ribbon-banner {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.28) 1.4px, transparent 1.4px);
+      background-size: 12px 12px;
+      animation: ribbonSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* ボトムシート */
+    @keyframes sheetSlideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .sheet-up {
+      animation: sheetSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* トースト */
+    @keyframes toastFade {
+      0% { opacity: 0; transform: translate(-50%, 10px); }
+      15% { opacity: 1; transform: translate(-50%, 0); }
+      85% { opacity: 1; transform: translate(-50%, 0); }
+      100% { opacity: 0; transform: translate(-50%, -6px); }
+    }
+
+    .toast-pop {
+      animation: toastFade 2s ease forwards;
+    }
+
+    /* 1〜3文字の孤立改行を抑える */
+    .jp-copy {
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      line-break: strict;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center sm:p-4">
+  <!-- モバイルフレーム -->
+  <div
+    class="w-full max-w-[420px] min-h-screen sm:min-h-[820px] sm:max-h-[900px] bg-[#F6F7F9] sm:rounded-[34px] sm:shadow-[0_24px_60px_rgba(15,23,42,0.14)] sm:border sm:border-white/80 flex flex-col relative overflow-hidden"
+  >
+    <!-- ヘッダー（対戦環境・時間制限） -->
+    <header class="sticky top-0 z-20 bg-[#F6F7F9]/95 backdrop-blur-md px-4 pt-4 pb-3 border-b border-[var(--line-soft)]/80 space-y-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span id="question-ordinal" class="text-[17px] font-extrabold tracking-tight text-[var(--ink-primary)]">1問目</span>
+          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white border border-[var(--line-soft)] text-[var(--ink-muted)]">
+            とりびあい
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <div class="px-2.5 py-1 rounded-full bg-white border border-[var(--line-soft)] text-[11px] font-extrabold text-[var(--ink-primary)] tabular-nums">
+            残り <span id="timer-sec">10</span>秒
+          </div>
+          <button
+            id="open-sync-btn"
+            type="button"
+            class="px-2.5 py-1 rounded-full bg-white border border-[var(--line-soft)] text-[11px] font-bold text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition"
+          >
+            DB同期
+          </button>
+          <button
+            id="open-logs-btn"
+            type="button"
+            class="px-2.5 py-1 rounded-full bg-white border border-[var(--line-soft)] text-[11px] font-bold text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition"
+          >
+            FB (<span id="log-count">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- コンパクトな制限時間バー＆進捗ドット -->
+      <div class="space-y-1.5">
+        <div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
+          <div id="timer-bar" class="h-full w-full bg-[var(--ink-primary)] transition-[width] duration-200 ease-linear"></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div id="progress-dots" class="grid grid-cols-5 gap-1.5 flex-1"></div>
+          <span id="progress-label" class="text-[11px] font-mono font-bold text-[var(--ink-muted)]">1 / 5</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- メインコンテンツ -->
+    <main class="flex-1 overflow-y-auto px-4 py-4 space-y-3.5">
+      <!-- クイズ画面 -->
+      <section id="quiz-view" class="space-y-3.5">
+        <!-- 対戦行：左 あなた / VS / 右 星（せい） -->
+        <div class="bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[24px] p-3.5 shadow-[0_4px_16px_rgba(15,23,42,0.04)]">
+          <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+            <!-- プレイヤー（男の子イラスト） -->
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-20 h-20 rounded-2xl bg-[#F6F7F9] border border-[var(--line-soft)] flex items-center justify-center overflow-hidden">
+                <svg viewBox="0 0 96 96" class="w-16 h-16" aria-label="あなた" role="img">
+                  <circle cx="48" cy="36" r="17" fill="#E2E8F0" stroke="#64748B" stroke-width="2.5" />
+                  <path d="M31,32 C34,18 62,18 65,32 C58,27 38,27 31,32 Z" fill="#334155" />
+                  <circle cx="42" cy="37" r="2.2" fill="#1E293B" />
+                  <circle cx="54" cy="37" r="2.2" fill="#1E293B" />
+                  <path d="M44,45 Q48,48 52,45" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" />
+                  <path d="M22,84 C24,64 36,57 48,57 C60,57 72,64 74,84 Z" fill="#FFFFFF" stroke="#64748B" stroke-width="2.5" />
+                </svg>
+              </div>
+              <span class="text-xs font-extrabold text-[var(--ink-primary)]">あなた</span>
+            </div>
+
+            <!-- VS -->
+            <div class="flex flex-col items-center justify-center px-1">
+              <span class="text-sm font-black tracking-wider text-[var(--ink-primary)] bg-[#F6F7F9] border border-[var(--line-soft)] rounded-full px-3 py-1">
+                VS
+              </span>
+              <span id="streak-badge" class="mt-1.5 text-[10px] font-bold text-[var(--ink-muted)] tabular-nums">
+                連続 0
+              </span>
+            </div>
+
+            <!-- マスコット：星（せい）※元画像のまま改変・差分なし（顎元の手のみ縮小） -->
+            <div class="flex flex-col items-center gap-1.5">
+              <div class="w-20 h-20 rounded-2xl bg-[#F6F7F9] border border-[var(--line-soft)] flex items-center justify-center overflow-hidden aspect-square">
+                <svg viewBox="0 0 140 120" class="w-[74px] h-[74px] object-contain sei-breath" aria-label="星（せい）" role="img">
+                  <!-- 吹き出し「...」 -->
+                  <path d="M36,16 C22,16 14,25 16,37 C11,42 12,51 18,55 C16,64 24,71 34,69 C40,74 50,72 54,65 C62,65 68,58 66,50 C71,44 68,34 61,32 C61,22 51,16 36,16 Z" fill="#FFFFFF" stroke="#7A869A" stroke-width="3" />
+                  <circle cx="30" cy="43" r="3.4" fill="#23262D" />
+                  <circle cx="42" cy="43" r="3.4" fill="#23262D" />
+                  <circle cx="54" cy="43" r="3.4" fill="#23262D" />
+                  <circle cx="55" cy="76" r="4.5" fill="#FFFFFF" stroke="#7A869A" stroke-width="2.6" />
+                  <circle cx="62" cy="84" r="3" fill="#FFFFFF" stroke="#7A869A" stroke-width="2.4" />
+                  <!-- 角帽 -->
+                  <polygon points="94,18 134,39 94,58 56,38" fill="#23262D" />
+                  <path d="M74,47 L74,64 C86,57 104,57 116,64 L116,47 Z" fill="#343840" />
+                  <line x1="124" y1="43" x2="124" y2="72" stroke="#23262D" stroke-width="3" stroke-linecap="round" />
+                  <rect x="120" y="71" width="8" height="19" rx="2" fill="#23262D" />
+                  <!-- 顔・縮小した手・体 -->
+                  <circle cx="94" cy="76" r="24" fill="#FFFFFF" stroke="#7A869A" stroke-width="3.2" />
+                  <line x1="86" y1="81" x2="102" y2="83" stroke="#23262D" stroke-width="4.2" stroke-linecap="round" />
+                  <path d="M66,112 C74,99 84,96 94,96 C108,96 120,101 125,112 Z" fill="#FFFFFF" stroke="#7A869A" stroke-width="3.2" />
+                  <path d="M89,102 C85,99 86,94 91,95 L100,98 L103,93 C106,93 107,97 105,102 L108,112 L97,112 Z" fill="#FFFFFF" stroke="#7A869A" stroke-width="2.4" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <span class="text-xs font-extrabold text-[var(--ink-primary)]">星（せい）</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 分野バッジ（対戦行と問題カードの間に配置） -->
+        <div class="flex items-center justify-between px-1">
+          <span
+            id="q-genre"
+            class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-[var(--line-soft)] text-xs font-extrabold text-[var(--ink-primary)] shadow-[0_2px_8px_rgba(15,23,42,0.03)]"
+          >
+            科学・宇宙
+          </span>
+          <button
+            id="replay-typewriter-btn"
+            type="button"
+            class="text-[11px] font-bold text-[var(--ink-muted)] hover:text-[var(--ink-primary)] px-2.5 py-1 rounded-full bg-white border border-[var(--line-soft)] transition"
+          >
+            再表示
+          </button>
+        </div>
+
+        <!-- 問題カード（1問・真偽判定対象） -->
+        <div
+          id="question-card"
+          class="bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[24px] p-5 shadow-[0_6px_20px_rgba(15,23,42,0.04)] min-h-[146px] flex flex-col justify-between cursor-pointer select-none transition-transform duration-150"
+        >
+          <p id="question-statement" class="jp-copy text-[17px] font-bold leading-[1.75] text-[var(--ink-primary)]"></p>
+          <div class="pt-3 flex items-center justify-between text-[11px] text-[var(--ink-muted)]">
+            <span id="reveal-hint">タップで全文表示</span>
+            <span id="q-id" class="font-mono font-bold">Q01</span>
+          </div>
+        </div>
+
+        <!-- 真偽判定エリア（左：偽 / 右：真、スワイプ＆ボタン対応） -->
+        <div id="judgment-area" class="space-y-2">
+          <div class="grid grid-cols-2 gap-3">
+            <button
+              id="btn-false"
+              type="button"
+              class="py-4 px-3 rounded-[22px] bg-white border-2 border-[var(--line-soft)] hover:border-amber-400 active:scale-[0.98] shadow-[0_4px_14px_rgba(15,23,42,0.04)] flex items-center justify-center gap-1.5 transition"
+            >
+              <span class="text-sm font-black text-amber-600">← 偽（嘘）</span>
+            </button>
+            <button
+              id="btn-true"
+              type="button"
+              class="py-4 px-3 rounded-[22px] bg-white border-2 border-[var(--line-soft)] hover:border-emerald-500 active:scale-[0.98] shadow-[0_4px_14px_rgba(15,23,42,0.04)] flex items-center justify-center gap-1.5 transition"
+            >
+              <span class="text-sm font-black text-emerald-600">真（本当）→</span>
+            </button>
+          </div>
+          <p class="text-center text-[11px] text-[var(--ink-muted)]">
+            問題カードを左右にスワイプしても判定できます
+          </p>
+        </div>
+
+        <!-- 解説カード -->
+        <div
+          id="explanation-card"
+          class="hidden bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[24px] p-4 shadow-[0_6px_20px_rgba(15,23,42,0.05)] space-y-3"
+        >
+          <div class="flex items-center justify-between">
+            <span id="result-pill" class="text-xs font-extrabold px-3 py-1 rounded-full"></span>
+            <span id="truth-answer" class="text-xs font-bold text-[var(--ink-muted)]"></span>
+          </div>
+          <p id="explanation-text" class="jp-copy text-[13.5px] leading-relaxed text-[var(--ink-primary)]"></p>
+          <div class="pt-2 border-t border-[var(--line-soft)]/70 flex items-center justify-between">
+            <button
+              id="open-fb-btn"
+              type="button"
+              class="text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--ink-primary)] underline underline-offset-4 transition"
+            >
+              この問題にFBを送る
+            </button>
+            <span id="fb-done-badge" class="hidden text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full">
+              送信済み
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- リザルト画面 -->
+      <section id="result-view" class="hidden space-y-4">
+        <div class="bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[26px] p-6 text-center shadow-[0_8px_24px_rgba(15,23,42,0.05)] space-y-3">
+          <p class="text-xs font-extrabold tracking-wider text-[var(--ink-muted)]">RESULT</p>
+          <div id="result-score" class="text-4xl font-extrabold text-[var(--ink-primary)] tabular-nums">0 / 5</div>
+          <p id="result-message" class="text-sm font-medium text-[var(--ink-muted)]"></p>
+        </div>
+
+        <div id="result-breakdown" class="space-y-2"></div>
+      </section>
+    </main>
+
+    <!-- フッター -->
+    <footer class="sticky bottom-0 z-20 bg-[#F6F7F9]/95 backdrop-blur-md border-t border-[var(--line-soft)]/80 px-4 py-3">
+      <button
+        id="next-btn"
+        type="button"
+        disabled
+        class="w-full py-3.5 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white disabled:bg-slate-200 disabled:text-slate-400 hover:bg-slate-800 active:scale-[0.99] transition"
+      >
+        次の問題へ
+      </button>
+      <button
+        id="restart-btn"
+        type="button"
+        class="hidden w-full py-3.5 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition"
+      >
+        もう一度遊ぶ
+      </button>
+    </footer>
+
+    <!-- 斜め帯リボン演出 -->
+    <div
+      id="ribbon-layer"
+      class="pointer-events-none fixed inset-0 z-40 flex items-center justify-center overflow-hidden hidden"
+    >
+      <div
+        id="ribbon-banner"
+        class="ribbon-banner w-[130%] py-4 text-center text-white font-extrabold text-2xl tracking-wider shadow-xl"
+      >
+        <span id="ribbon-text">正解！</span>
+      </div>
+    </div>
+
+    <!-- FBボトムシート -->
+    <div
+      id="fb-modal"
+      class="fixed inset-0 z-50 hidden flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px]"
+    >
+      <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-4 shadow-2xl">
+        <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">問題にフィードバック</h3>
+          <button id="close-fb-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
+        </div>
+
+        <div id="fb-reasons" class="flex flex-wrap gap-2">
+          <button type="button" data-reason="嘘が複数ある／不明" class="fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--line-soft)] bg-[var(--bg-canvas)]">嘘が複数ある／不明</button>
+          <button type="button" data-reason="本当枠に誤りがある" class="fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--line-soft)] bg-[var(--bg-canvas)]">本当枠に誤りがある</button>
+          <button type="button" data-reason="解説がズレている" class="fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--line-soft)] bg-[var(--bg-canvas)]">解説がズレている</button>
+          <button type="button" data-reason="誤字・表現の違和感" class="fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--line-soft)] bg-[var(--bg-canvas)]">誤字・表現の違和感</button>
+        </div>
+
+        <textarea
+          id="fb-comment"
+          rows="2"
+          placeholder="補足メモ（任意）"
+          class="w-full rounded-2xl border border-[var(--line-soft)] bg-[var(--bg-canvas)] p-3 text-xs focus:outline-none"
+        ></textarea>
+
+        <button
+          id="send-fb-btn"
+          type="button"
+          class="w-full py-3 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white"
+        >
+          FBを送信する
+        </button>
+      </div>
+    </div>
+
+    <!-- FB履歴モーダル -->
+    <div
+      id="logs-modal"
+      class="fixed inset-0 z-50 hidden flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px]"
+    >
+      <div class="sheet-up w-full max-w-[420px] max-h-[75vh] bg-white rounded-t-[28px] p-5 flex flex-col gap-3 shadow-2xl">
+        <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto shrink-0"></div>
+        <div class="flex items-center justify-between shrink-0">
+          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">ローカルFB履歴</h3>
+          <button id="close-logs-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
+        </div>
+        <div id="logs-list" class="overflow-y-auto space-y-2 flex-1 text-xs"></div>
+      </div>
+    </div>
+
+    <!-- 任意GAS/JSON DB同期モーダル（初期非表示） -->
+    <div
+      id="sync-modal"
+      class="fixed inset-0 z-50 hidden flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px]"
+    >
+      <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-3 shadow-2xl">
+        <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">GAS / JSON DB同期</h3>
+          <button id="close-sync-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
+        </div>
+        <p class="text-[11px] text-[var(--ink-muted)] leading-relaxed">
+          未設定時は内蔵60問（6分野×10問）から重複なしでランダム出題します。
+        </p>
+        <input
+          id="gas-endpoint-input"
+          type="url"
+          placeholder="https://script.google.com/macros/s/.../exec"
+          class="w-full rounded-2xl border border-[var(--line-soft)] bg-[var(--bg-canvas)] px-3 py-2.5 text-xs focus:outline-none"
+        />
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            id="reset-builtin-db-btn"
+            type="button"
+            class="py-2.5 rounded-2xl font-bold text-xs border border-[var(--line-soft)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]"
+          >
+            内蔵60問に戻す
+          </button>
+          <button
+            id="apply-gas-sync-btn"
+            type="button"
+            class="py-2.5 rounded-2xl font-bold text-xs bg-[var(--ink-primary)] text-white"
+          >
+            同期して開始
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- トースト -->
+    <div
+      id="toast"
+      class="hidden fixed bottom-24 left-1/2 z-50 px-4 py-2 rounded-full bg-[var(--ink-primary)] text-white text-xs font-bold shadow-lg whitespace-nowrap"
+    ></div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'toribiai_fb_logs_v1';
+    const GAS_URL_KEY = 'toribiai_gas_endpoint_v1';
+    const ROUND_SIZE = 5;
+    const TIME_LIMIT_SEC = 10;
+
+    // とりびあい_雑学DB（6分野 × 10問 = 60問）
+    const BUILTIN_DB = [
+      // 科学・宇宙 (10)
+      { id: 'S001', genre: '科学・宇宙', level: 1, statement: '地球の衛星は月である。', isTrue: true, hallucination: '地球には3つの月があり、1つは透明である。', explanation: '地球の自然衛星は月1つです。1気圧・純水の前提や天体観測の基準からも、地球周回を続ける大型衛星は月のみとして扱われます。' },
+      { id: 'S002', genre: '科学・宇宙', level: 1, statement: '水は標準気圧で0℃で凍り、100℃で沸騰する。', isTrue: true, hallucination: '水は標準気圧で50℃で凍る。', explanation: '1気圧における純水の融点は0℃、沸点は100℃です。標高や不純物によって変化するため、基準条件の明記が重要になります。' },
+      { id: 'S003', genre: '科学・宇宙', level: 2, statement: '火星の衛星フォボスは、太陽系で最も重い衛星である。', isTrue: false, hallucination: '火星の衛星フォボスは、太陽系で最も重い衛星である。', explanation: '太陽系で最も重い衛星は木星のガニメデです。フォボスは火星の小さな衛星で、別天体の最上位記録をすり替えた誤りです。' },
+      { id: 'S004', genre: '科学・宇宙', level: 2, statement: '金星は他の多くの惑星と逆方向に自転している。', isTrue: true, hallucination: '金星は自転しておらず、常に同じ面を向ける。', explanation: '金星は逆行自転（時計回り）をします。厚い大気と過去の巨大衝突などの影響が議論されており、潮汐固定ではありません。' },
+      { id: 'S005', genre: '科学・宇宙', level: 2, statement: '音は真空中でも光と同じ速さで伝わる。', isTrue: false, hallucination: '音は真空中でも光と同じ速さで伝わる。', explanation: '音は空気などの媒質が必要なため真空中では伝わりません。光の伝播と物理的性質を混同した誤りです。' },
+      { id: 'S006', genre: '科学・宇宙', level: 3, statement: '国際宇宙ステーションは約90分で地球を1周する。', isTrue: true, hallucination: '国際宇宙ステーションは24時間で地球を1周する。', explanation: '高度約400kmを秒速約7.7kmで周回するため、1日あたり約15〜16回地球を回ります。' },
+      { id: 'S007', genre: '科学・宇宙', level: 3, statement: '冥王星は2006年に準惑星へ再分類された。', isTrue: true, hallucination: '冥王星は2006年に太陽へ吸収された。', explanation: '国際天文学連合（IAU）の定義変更により準惑星となりました。軌道上の他の天体を一掃していない点が理由です。' },
+      { id: 'S008', genre: '科学・宇宙', level: 3, statement: '光の速さは水の中より真空中の方が遅い。', isTrue: false, hallucination: '光の速さは水の中より真空中の方が遅い。', explanation: '真空中の光速が最大で、水中では屈折率分だけ遅くなります。大小関係を逆転させた誤りです。' },
+      { id: 'S009', genre: '科学・宇宙', level: 4, statement: 'パルサーは高速回転する中性子星の一種である。', isTrue: true, hallucination: 'パルサーは恒星になる前のガス雲である。', explanation: '強い磁場と高速自転を持ち、極から電磁波を灯台のように放つ中性子星です。' },
+      { id: 'S010', genre: '科学・宇宙', level: 4, statement: '海王星は数学的予測によって存在が先に示された。', isTrue: true, hallucination: '海王星は肉眼で古代から観測されていた。', explanation: '天王星の軌道計算のズレから位置が予測され、その後の観測で確認されました。' },
+
+      // 歴史・偉人 (10)
+      { id: 'H001', genre: '歴史・偉人', level: 1, statement: '平城京へ遷都されたのは710年である。', isTrue: true, hallucination: '平城京へ遷都されたのは1192年である。', explanation: '710年（和銅3年）に平城京へ遷都されました。鎌倉幕府の成立年などと混同しやすい定番の年号です。' },
+      { id: 'H002', genre: '歴史・偉人', level: 1, statement: '織田信長は安土城を築いた武将である。', isTrue: true, hallucination: '織田信長は江戸幕府を開いた将軍である。', explanation: '江戸幕府を開いたのは徳川家康です。信長は滋賀県の安土山に居城を築きました。' },
+      { id: 'H003', genre: '歴史・偉人', level: 2, statement: '伊能忠敬は50代から全国測量を本格化させた。', isTrue: true, hallucination: '伊能忠敬は10代で日本地図を完成させた。', explanation: '満55歳（数え56歳）頃から測量を開始し、晩年まで全国を歩いて実測図の作成を進めました。' },
+      { id: 'H004', genre: '歴史・偉人', level: 2, statement: '聖徳太子は鎌倉時代に活躍した人物である。', isTrue: false, hallucination: '聖徳太子は鎌倉時代に活躍した人物である。', explanation: '飛鳥時代の皇族・政治家です。時代区分を鎌倉時代へずらした誤りです。' },
+      { id: 'H005', genre: '歴史・偉人', level: 2, statement: '明治維新は1868年に戊辰戦争などと共に進んだ。', isTrue: true, hallucination: '明治維新は1500年に鎖国を始めた出来事である。', explanation: '慶応3年の大政奉還から明治元年（1868年）へ続き、近代国家体制への移行が進みました。' },
+      { id: 'H006', genre: '歴史・偉人', level: 3, statement: '和同開珎は奈良時代に発行された銭貨である。', isTrue: true, hallucination: '和同開珎は室町時代に発行された紙幣である。', explanation: '708年に発行された銅銭・銀銭です。流通範囲や前史の鋳造銭については諸説が残ります。' },
+      { id: 'H007', genre: '歴史・偉人', level: 3, statement: '遣唐使は平安時代末期まで毎年欠かさず派遣された。', isTrue: false, hallucination: '遣唐使は平安時代末期まで毎年欠かさず派遣された。', explanation: '不定期派遣で、894年に停止が建議されました。「毎年欠かさず」という過剰一般化が誤りです。' },
+      { id: 'H008', genre: '歴史・偉人', level: 3, statement: '坂本龍馬は薩長同盟の仲介に関わったとされる。', isTrue: true, hallucination: '坂本龍馬は本能寺の変を起こした。', explanation: '慶応2年の薩長同盟成立に関与した人物として知られます。歴史的評価には幅があります。' },
+      { id: 'H009', genre: '歴史・偉人', level: 4, statement: 'ローマ帝国の公用語はラテン語のみに固定されていた。', isTrue: false, hallucination: 'ローマ帝国の公用語はラテン語のみに固定されていた。', explanation: '東方地域を中心にギリシャ語も行政・文化で広く使われました。単一言語固定とするのは誤りです。' },
+      { id: 'H010', genre: '歴史・偉人', level: 4, statement: '大化の改新は645年に始まったとされる政治改革である。', isTrue: true, hallucination: '大化の改新は1603年に始まった税制改革である。', explanation: '乙巳の変を経て645年に始まりました。史料解釈の議論はありますが、起点年として広く扱われます。' },
+
+      // 食べ物・日常 (10)
+      { id: 'F001', genre: '食べ物・日常', level: 1, statement: 'はちみつは糖度が高く水分が少ないため腐りにくい。', isTrue: true, hallucination: 'はちみつは冷蔵庫に入れないと1日で腐る。', explanation: '水分活性が低く微生物が繁殖しにくいためです。ただし乳児のボツリヌス症リスクには注意が必要です。' },
+      { id: 'F002', genre: '食べ物・日常', level: 1, statement: '醤油の主な原料は大豆・小麦・塩である。', isTrue: true, hallucination: '醤油の主な原料は牛乳と砂糖である。', explanation: '穀物と塩を発酵・熟成させて作ります。醸造工程で旨味や香りが生まれます。' },
+      { id: 'F003', genre: '食べ物・日常', level: 2, statement: 'カレー粉は単一のスパイス植物の実から作られる。', isTrue: false, hallucination: 'カレー粉は単一のスパイス植物の実から作られる。', explanation: 'ターメリックやクミンなど複数スパイスを調合します。単一原料とする点が誤りです。' },
+      { id: 'F004', genre: '食べ物・日常', level: 2, statement: 'わさびの辛み成分は加熱すると弱まりやすい。', isTrue: true, hallucination: 'わさびの辛みは茹でると10倍に強まる。', explanation: '揮発性成分が飛ぶため、すりたてを後に添えます。辛み生成には酵素反応も関わります。' },
+      { id: 'F005', genre: '食べ物・日常', level: 2, statement: '食パンの耳が白いのは焼成温度が低いからである。', isTrue: false, hallucination: '食パンの耳が白いのは焼成温度が低いからである。', explanation: 'メイラード反応やカラメル化で焼き色がつきます。原因説明を誤った記述です。' },
+      { id: 'F006', genre: '食べ物・日常', level: 3, statement: 'コーヒー豆は植物学的には果実の種子にあたる。', isTrue: true, hallucination: 'コーヒー豆はキノコ類の胞子である。', explanation: 'アカネ科のコーヒーノキの果実内の種子です。料理区分では豆として扱われます。' },
+      { id: 'F007', genre: '食べ物・日常', level: 3, statement: 'レモン果汁は酸性なので重曹と混ぜると泡立つ。', isTrue: true, hallucination: 'レモン果汁と重曹を混ぜると固まって氷になる。', explanation: '中和反応で二酸化炭素が発生します。お菓子作りや掃除の文脈でもおなじみです。' },
+      { id: 'F008', genre: '食べ物・日常', level: 3, statement: 'うどんのコシは塩分を一切入れない方が強くなる。', isTrue: false, hallucination: 'うどんのコシは塩分を一切入れない方が強くなる。', explanation: '塩分はグルテンを引き締め、生地を扱いやすくします。効果を逆にした誤りです。' },
+      { id: 'F009', genre: '食べ物・日常', level: 4, statement: 'サフランはクロッカスのめしべから採取される香辛料である。', isTrue: true, hallucination: 'サフランは海藻を乾燥させたスパイスである。', explanation: '1輪から数本しか採れないため手作業の収穫が必要となり、非常に高価です。' },
+      { id: 'F010', genre: '食べ物・日常', level: 4, statement: 'テンパリングはチョコレートを常温放置するだけの工程である。', isTrue: false, hallucination: 'テンパリングはチョコレートを常温放置するだけの工程である。', explanation: '温度調整でココアバターの結晶を整える工程です。放置だけではツヤや口溶けが安定しません。' },
+
+      // 言葉・ことわざ (10)
+      { id: 'W001', genre: '言葉・ことわざ', level: 1, statement: '「煮え湯を飲まされる」は、大きな喜びを表す慣用句である。', isTrue: false, hallucination: '「煮え湯を飲まされる」は、大きな喜びを表す慣用句である。', explanation: '裏切りやひどい目に遭うことを指します。感情の極性を逆転させた誤りです。' },
+      { id: 'W002', genre: '言葉・ことわざ', level: 1, statement: '「猿も木から落ちる」は名人でも失敗することがある意味である。', isTrue: true, hallucination: '「猿も木から落ちる」は猿が泳ぐ得意技の意味である。', explanation: '熟練者でも油断すれば失敗するたとえです。日常会話でも広く使われます。' },
+      { id: 'W003', genre: '言葉・ことわざ', level: 2, statement: '「役不足」は本来、力量に対して役目が軽すぎる意味である。', isTrue: true, hallucination: '「役不足」は本来、実力が足りず役目を果たせない意味である。', explanation: '「力不足」と混同されやすい言葉ですが、本来の辞書的意味は役目が軽すぎる側です。' },
+      { id: 'W004', genre: '言葉・ことわざ', level: 2, statement: '「漁夫の利」は当事者同士が争う隙に第三者が得をすることである。', isTrue: true, hallucination: '「漁夫の利」は漁師が必ず大漁になる意味である。', explanation: '戦国策の故事に由来する慣用表現です。横取りのニュアンスを含みます。' },
+      { id: 'W005', genre: '言葉・ことわざ', level: 2, statement: '「ゲシュタルト崩壊」は漢字を書き忘れる病気のことである。', isTrue: false, hallucination: '「ゲシュタルト崩壊」は漢字を書き忘れる病気のことである。', explanation: '見慣れた図形や文字の意味が急にわからなくなる知覚現象です。病気ではありません。' },
+      { id: 'W006', genre: '言葉・ことわざ', level: 3, statement: '「姑息」は本来、一時しのぎやごまかしを意味する。', isTrue: true, hallucination: '「姑息」は本来、非常に勇気がある行動を意味する。', explanation: '「卑怯」と混同されがちですが原義は一時しのぎです。現代の誤用も定着しつつあります。' },
+      { id: 'W007', genre: '言葉・ことわざ', level: 3, statement: '「青天の霹靂」は晴天に雷が落ちるような突然の出来事である。', isTrue: true, hallucination: '「青天の霹靂」は毎日決まった時刻に起きる習慣である。', explanation: '予期しない急変を表す四字熟語です。比喩として広く用いられます。' },
+      { id: 'W008', genre: '言葉・ことわざ', level: 3, statement: '「情けは人の為ならず」は他人に親切にすべきではないという意味である。', isTrue: false, hallucination: '「情けは人の為ならず」は他人に親切にすべきではないという意味である。', explanation: '巡り巡って自分に返ってくるため親切にすべきという教えです。誤解されやすい代表例です。' },
+      { id: 'W009', genre: '言葉・ことわざ', level: 4, statement: '「推敲」は唐の詩人・賈島の故事に由来する語である。', isTrue: true, hallucination: '「推敲」は江戸時代の俳諧師が作った造語である。', explanation: '「推す」と「敲く」のどちらがよいか悩んだ逸話に由来し、文章を練る意味で使われます。' },
+      { id: 'W010', genre: '言葉・ことわざ', level: 4, statement: '「矛盾」は中国古典の盾と矛の説話に由来する。', isTrue: true, hallucination: '「矛盾」は数学の平行線を表す漢語である。', explanation: 'どんな物も貫く矛と、すべて防ぐ盾の話から来ています。論理的整合性の欠如を指します。' },
+
+      // 生き物 (10)
+      { id: 'A001', genre: '生き物', level: 1, statement: 'キリンの首の骨の数は、人間と同じく7個である。', isTrue: true, hallucination: 'キリンの首の骨は100個以上ある。', explanation: '哺乳類の多くと同じく頸椎は7個です。1つひとつの骨が非常に長く伸びています。' },
+      { id: 'A002', genre: '生き物', level: 1, statement: 'クジラは魚類ではなく哺乳類である。', isTrue: true, hallucination: 'クジラは両生類である。', explanation: '肺呼吸を行い、乳で子を育てる哺乳類です。水中生活に適応した形態を持ちます。' },
+      { id: 'A003', genre: '生き物', level: 2, statement: 'フラミンゴは生まれた時から鮮やかなピンク色である。', isTrue: false, hallucination: 'フラミンゴは生まれた時から鮮やかなピンク色である。', explanation: 'ひなは白や灰色で、餌の色素などでピンク色になります。生得特徴と誤認した記述です。' },
+      { id: 'A004', genre: '生き物', level: 2, statement: 'コアラはユーカリの葉を主食とする有袋類である。', isTrue: true, hallucination: 'コアラは肉食の爬虫類である。', explanation: 'オーストラリア原産の有袋類です。消化に時間がかかるため睡眠時間が長めです。' },
+      { id: 'A005', genre: '生き物', level: 2, statement: 'ペンギンは南半球に生息する鳥類の仲間である。', isTrue: true, hallucination: 'ペンギンは北極の氷上だけに生息する。', explanation: '主に南半球に生息し、水中での遊泳に特化した飛べない鳥です。' },
+      { id: 'A006', genre: '生き物', level: 3, statement: 'タコの心臓は1つしかなく、血液は赤色である。', isTrue: false, hallucination: 'タコの心臓は1つしかなく、血液は赤色である。', explanation: '心臓は3つあり、銅を含むヘモシアニンで青色です。脊椎動物の特徴を当てはめた誤りです。' },
+      { id: 'A007', genre: '生き物', level: 3, statement: 'ラッコは寝ている時に流されないよう海藻を体に巻くことがある。', isTrue: true, hallucination: 'ラッコは冬眠中に木の上で巣を作る。', explanation: 'ケルプなどに絡まって漂流を防ぐ行動が知られます。群れで休むこともあります。' },
+      { id: 'A008', genre: '生き物', level: 3, statement: 'カモノハシは卵を産む哺乳類である。', isTrue: true, hallucination: 'カモノハシは空を飛ぶ昆虫である。', explanation: '単孔類に属し、卵生の特徴を持ちます。哺乳類の中でも特異な系統です。' },
+      { id: 'A009', genre: '生き物', level: 4, statement: 'ナマケモノは代謝が非常に低く、消化に数週間かかることがある。', isTrue: true, hallucination: 'ナマケモノはチーターより速く走れる。', explanation: '省エネ型の生活に適応した哺乳類で、体温や消化速度も緩やかです。' },
+      { id: 'A010', genre: '生き物', level: 4, statement: 'コウモリは鳥類に分類されるため羽毛を持つ。', isTrue: false, hallucination: 'コウモリは鳥類に分類されるため羽毛を持つ。', explanation: 'コウモリは翼膜を持つ哺乳類です。飛べることだけで鳥類へ分類した誤りです。' },
+
+      // エンタメ (10)
+      { id: 'E001', genre: 'エンタメ', level: 1, statement: '標準的なピアノの鍵盤数は88鍵である。', isTrue: true, hallucination: '標準的なピアノの鍵盤数は12鍵である。', explanation: '白鍵52・黒鍵36の計88鍵が一般的です。幅広い音域をカバーできます。' },
+      { id: 'E002', genre: 'エンタメ', level: 1, statement: '映画のフィルムは静止画を連続再生して動きを見せる。', isTrue: true, hallucination: '映画は最初から音声だけの録音である。', explanation: '残像効果を利用した連続写真技術が基盤です。後に音声同期技術が加わりました。' },
+      { id: 'E003', genre: 'エンタメ', level: 2, statement: '将棋の駒は全部で40枚ある。', isTrue: true, hallucination: '将棋の駒は全部で100枚ある。', explanation: '1人20枚ずつ、合計40枚で対局します。成駒によって動きが変わります。' },
+      { id: 'E004', genre: 'エンタメ', level: 2, statement: 'チェスの盤面は8×8の64マスで構成される。', isTrue: true, hallucination: 'チェスの盤面は3×3の9マスで構成される。', explanation: '明暗交互の64マスを使います。初期配置も左右対称に整えられます。' },
+      { id: 'E005', genre: 'エンタメ', level: 2, statement: 'トランプのジョーカーは必ず1枚しか存在しない。', isTrue: false, hallucination: 'トランプのジョーカーは必ず1枚しか存在しない。', explanation: '多くのデッキで2枚入っています。「必ず1枚」という断定が誤りです。' },
+      { id: 'E006', genre: 'エンタメ', level: 3, statement: 'ギターの標準的な弦の数は6本である。', isTrue: true, hallucination: 'ギターの標準的な弦の数は1本である。', explanation: 'アコースティック・エレキともに6弦が基本です。多弦モデルも存在します。' },
+      { id: 'E007', genre: 'エンタメ', level: 3, statement: 'アニメ制作の「原画」は仕上げ彩色だけを専門に行う工程である。', isTrue: false, hallucination: 'アニメ制作の「原画」は仕上げ彩色だけを専門に行う工程である。', explanation: '動きの要となる絵を描く工程で、彩色は仕上げ担当が行います。工程を取り違えた誤りです。' },
+      { id: 'E008', genre: 'エンタメ', level: 3, statement: '囲碁の盤面は19×19の交点を持つ。', isTrue: true, hallucination: '囲碁の盤面は5×5の交点を持つ。', explanation: '一般的な公式碁盤は19路盤です。初心者向けに9路や13路も使われます。' },
+      { id: 'E009', genre: 'エンタメ', level: 4, statement: '52枚のトランプは7回リフルシャッフルすると混ざりやすいとされる。', isTrue: true, hallucination: '52枚のトランプは1回折るだけで完全に混ざる。', explanation: '確率論の研究で7回前後が目安として知られます。完全な一様分布には厳密な条件があります。' },
+      { id: 'E010', genre: 'エンタメ', level: 4, statement: 'オーケストラでチューニングの基準音にA（ラ）が使われることが多い。', isTrue: true, hallucination: 'オーケストラの基準音は必ずサイレン音である。', explanation: '440Hz前後のA音が基準として広く使われます。地域や団体でわずかに異なる場合があります。' },
+    ];
+
+    // 安全な日本語改行整形（Intl.Segmenter + 例外フォールバック）
+    function formatJapanesePhraseBreaks(text) {
+      const raw = String(text || '');
+      try {
+        if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+          const segmenter = new Intl.Segmenter('ja', { granularity: 'word' });
+          const parts = [];
+          for (const item of segmenter.segment(raw)) {
+            parts.push(item.segment);
+          }
+          return parts.join('');
+        }
+      } catch (_) {}
+      return raw;
+    }
+
+    function shuffleArray(list) {
+      const arr = list.slice();
+      for (let i = arr.length - 1; i > 0; i -= 1) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    let activePool = BUILTIN_DB.slice();
+    let unusedPool = [];
+
+    function drawRoundQuestions(count = ROUND_SIZE) {
+      if (unusedPool.length < count) {
+        const usedIds = new Set(unusedPool.map((q) => q.id));
+        const refill = shuffleArray(activePool.filter((q) => !usedIds.has(q.id)));
+        unusedPool = unusedPool.concat(refill);
+      }
+      const picked = unusedPool.splice(0, count);
+      return picked.map((item) => {
+        const forceFalse = item.level >= 2 && Math.random() < 0.45;
+        const isTrue = forceFalse ? false : Boolean(item.isTrue);
+        const statement = isTrue
+          ? item.statement
+          : (item.hallucination || item.statement);
+        return {
+          id: item.id,
+          genre: item.genre,
+          statement: formatJapanesePhraseBreaks(statement),
+          isTrue,
+          explanation: formatJapanesePhraseBreaks(item.explanation),
+        };
+      });
+    }
+
+    let QUESTIONS = drawRoundQuestions(ROUND_SIZE);
+
+    const els = {
+      ordinal: document.getElementById('question-ordinal'),
+      timerSec: document.getElementById('timer-sec'),
+      timerBar: document.getElementById('timer-bar'),
+      dots: document.getElementById('progress-dots'),
+      progressLabel: document.getElementById('progress-label'),
+      openSyncBtn: document.getElementById('open-sync-btn'),
+      openLogsBtn: document.getElementById('open-logs-btn'),
+      logCount: document.getElementById('log-count'),
+      quizView: document.getElementById('quiz-view'),
+      resultView: document.getElementById('result-view'),
+      resultScore: document.getElementById('result-score'),
+      resultMessage: document.getElementById('result-message'),
+      resultBreakdown: document.getElementById('result-breakdown'),
+      streakBadge: document.getElementById('streak-badge'),
+      qGenre: document.getElementById('q-genre'),
+      replayBtn: document.getElementById('replay-typewriter-btn'),
+      questionCard: document.getElementById('question-card'),
+      questionStatement: document.getElementById('question-statement'),
+      revealHint: document.getElementById('reveal-hint'),
+      qId: document.getElementById('q-id'),
+      judgmentArea: document.getElementById('judgment-area'),
+      btnFalse: document.getElementById('btn-false'),
+      btnTrue: document.getElementById('btn-true'),
+      explanationCard: document.getElementById('explanation-card'),
+      resultPill: document.getElementById('result-pill'),
+      truthAnswer: document.getElementById('truth-answer'),
+      explanationText: document.getElementById('explanation-text'),
+      openFbBtn: document.getElementById('open-fb-btn'),
+      fbDoneBadge: document.getElementById('fb-done-badge'),
+      nextBtn: document.getElementById('next-btn'),
+      restartBtn: document.getElementById('restart-btn'),
+      ribbonLayer: document.getElementById('ribbon-layer'),
+      ribbonBanner: document.getElementById('ribbon-banner'),
+      ribbonText: document.getElementById('ribbon-text'),
+      fbModal: document.getElementById('fb-modal'),
+      closeFbBtn: document.getElementById('close-fb-btn'),
+      fbComment: document.getElementById('fb-comment'),
+      sendFbBtn: document.getElementById('send-fb-btn'),
+      logsModal: document.getElementById('logs-modal'),
+      closeLogsBtn: document.getElementById('close-logs-btn'),
+      logsList: document.getElementById('logs-list'),
+      syncModal: document.getElementById('sync-modal'),
+      closeSyncBtn: document.getElementById('close-sync-btn'),
+      gasEndpointInput: document.getElementById('gas-endpoint-input'),
+      resetBuiltinDbBtn: document.getElementById('reset-builtin-db-btn'),
+      applyGasSyncBtn: document.getElementById('apply-gas-sync-btn'),
+      toast: document.getElementById('toast'),
+    };
+
+    function loadStoredLogs() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+
+    function saveStoredLogs(logs) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+      } catch (_) {}
+    }
+
+    const state = {
+      index: 0,
+      answered: false,
+      userAnswer: null,
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      results: [],
+      timeLeft: TIME_LIMIT_SEC,
+      timerId: null,
+      typeTimerId: null,
+      typingDone: false,
+      fbReason: null,
+      fbLogs: loadStoredLogs(),
+    };
+
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.remove('hidden', 'toast-pop');
+      void els.toast.offsetWidth;
+      els.toast.classList.add('toast-pop');
+      setTimeout(() => els.toast.classList.add('hidden'), 2000);
+    }
+
+    function updateLogCount() {
+      els.logCount.textContent = String(state.fbLogs.length);
+    }
+
+    function triggerRibbon(label, variantClass) {
+      els.ribbonLayer.classList.remove('hidden');
+      els.ribbonBanner.className = `ribbon-banner w-[130%] py-4 text-center text-white font-extrabold text-2xl tracking-wider shadow-xl ${variantClass}`;
+      els.ribbonText.textContent = label;
+      setTimeout(() => els.ribbonLayer.classList.add('hidden'), 1360);
+    }
+
+    function stopTimers() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+      if (state.typeTimerId) {
+        clearInterval(state.typeTimerId);
+        state.typeTimerId = null;
+      }
+    }
+
+    function startTypewriter(text) {
+      if (state.typeTimerId) clearInterval(state.typeTimerId);
+      state.typingDone = false;
+      els.questionStatement.textContent = '';
+      els.revealHint.textContent = 'タップで全文表示';
+      let i = 0;
+      state.typeTimerId = setInterval(() => {
+        i += 1;
+        els.questionStatement.textContent = text.slice(0, i);
+        if (i >= text.length) {
+          clearInterval(state.typeTimerId);
+          state.typeTimerId = null;
+          state.typingDone = true;
+          els.revealHint.textContent = '真偽を判定';
+        }
+      }, 28);
+    }
+
+    function revealFullStatement() {
+      const q = QUESTIONS[state.index];
+      if (state.typeTimerId) {
+        clearInterval(state.typeTimerId);
+        state.typeTimerId = null;
+      }
+      els.questionStatement.textContent = q.statement;
+      state.typingDone = true;
+      els.revealHint.textContent = '真偽を判定';
+    }
+
+    function startCountdown() {
+      if (state.timerId) clearInterval(state.timerId);
+      state.timeLeft = TIME_LIMIT_SEC;
+      els.timerSec.textContent = String(state.timeLeft);
+      els.timerBar.style.width = '100%';
+      els.timerBar.className = 'h-full w-full bg-[var(--ink-primary)] transition-[width] duration-200 ease-linear';
+
+      const startedAt = Date.now();
+      const totalMs = TIME_LIMIT_SEC * 1000;
+
+      state.timerId = setInterval(() => {
+        if (state.answered) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+          return;
+        }
+        const elapsed = Date.now() - startedAt;
+        const remainMs = Math.max(0, totalMs - elapsed);
+        const ratio = (remainMs / totalMs) * 100;
+        const sec = Math.ceil(remainMs / 1000);
+
+        els.timerSec.textContent = String(sec);
+        els.timerBar.style.width = `${ratio}%`;
+        if (sec <= 4) {
+          els.timerBar.className = 'h-full bg-amber-500 transition-[width] duration-200 ease-linear';
+        }
+        if (remainMs <= 0) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+          evaluateJudgment(null, true);
+        }
+      }, 100);
+    }
+
+    function renderProgressDots() {
+      els.dots.innerHTML = '';
+      QUESTIONS.forEach((_, idx) => {
+        const dot = document.createElement('div');
+        dot.className = 'h-1.5 rounded-full transition-colors';
+        const res = state.results[idx];
+        if (res && res.isCorrect) {
+          dot.classList.add('bg-emerald-500');
+        } else if (res && !res.isCorrect) {
+          dot.classList.add('bg-amber-400');
+        } else if (idx === state.index) {
+          dot.classList.add('bg-[var(--ink-primary)]');
+        } else {
+          dot.classList.add('bg-slate-200');
+        }
+        els.dots.appendChild(dot);
+      });
+      els.progressLabel.textContent = `${state.index + 1} / ${QUESTIONS.length}`;
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.index];
+      state.answered = false;
+      state.userAnswer = null;
+
+      els.quizView.classList.remove('hidden');
+      els.resultView.classList.add('hidden');
+      els.nextBtn.classList.remove('hidden');
+      els.restartBtn.classList.add('hidden');
+      els.nextBtn.disabled = true;
+      els.nextBtn.textContent = state.index === QUESTIONS.length - 1 ? '結果を見る' : '次の問題へ';
+
+      els.ordinal.textContent = `${state.index + 1}問目`;
+      els.qGenre.textContent = q.genre;
+      els.qId.textContent = q.id;
+      els.questionCard.style.transform = '';
+      els.explanationCard.classList.add('hidden');
+      els.btnFalse.disabled = false;
+      els.btnTrue.disabled = false;
+
+      const alreadySent = state.fbLogs.some((item) => item.questionId === q.id);
+      els.fbDoneBadge.classList.toggle('hidden', !alreadySent);
+
+      renderProgressDots();
+      startTypewriter(q.statement);
+      startCountdown();
+    }
+
+    function evaluateJudgment(choiceIsTrue, isTimeout = false) {
+      if (state.answered) return;
+      stopTimers();
+      revealFullStatement();
+
+      const q = QUESTIONS[state.index];
+      state.answered = true;
+      state.userAnswer = choiceIsTrue;
+
+      const isCorrect = !isTimeout && choiceIsTrue === q.isTrue;
+      if (isCorrect) {
+        state.score += 1;
+        state.streak += 1;
+        state.maxStreak = Math.max(state.maxStreak, state.streak);
+      } else {
+        state.streak = 0;
+      }
+
+      els.streakBadge.textContent = `連続 ${state.streak}`;
+      state.results[state.index] = {
+        id: q.id,
+        genre: q.genre,
+        statement: q.statement,
+        userAnswer: choiceIsTrue,
+        isTrue: q.isTrue,
+        isCorrect,
+        isTimeout,
+      };
+
+      els.btnFalse.disabled = true;
+      els.btnTrue.disabled = true;
+
+      if (isCorrect) {
+        triggerRibbon(state.streak >= 3 ? `${state.streak}連続正解！` : '正解！', state.streak >= 3 ? 'bg-amber-500' : 'bg-emerald-500');
+      } else {
+        triggerRibbon(isTimeout ? '時間切れ！' : 'おしい！', 'bg-amber-500');
+      }
+
+      els.explanationCard.classList.remove('hidden');
+      els.resultPill.textContent = isCorrect ? '正解' : isTimeout ? '時間切れ' : '不正解';
+      els.resultPill.className = isCorrect
+        ? 'text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700'
+        : 'text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-700';
+      els.truthAnswer.textContent = `判定：${q.isTrue ? '真（本当）' : '偽（嘘）'}`;
+      els.explanationText.textContent = q.explanation;
+
+      els.nextBtn.disabled = false;
+      renderProgressDots();
+    }
+
+    function showResult() {
+      stopTimers();
+      els.quizView.classList.add('hidden');
+      els.resultView.classList.remove('hidden');
+      els.nextBtn.classList.add('hidden');
+      els.restartBtn.classList.remove('hidden');
+
+      els.ordinal.textContent = '結果';
+      els.timerSec.textContent = '0';
+      els.timerBar.style.width = '0%';
+
+      els.resultScore.textContent = `${state.score} / ${QUESTIONS.length}`;
+      els.resultMessage.textContent = `最大連続正解：${state.maxStreak}問`;
+
+      els.resultBreakdown.innerHTML = '';
+      state.results.forEach((r, i) => {
+        const row = document.createElement('div');
+        row.className =
+          'bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[18px] px-4 py-3 flex items-center justify-between gap-2 text-xs';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <span class="font-mono font-bold text-[var(--ink-muted)] mr-1.5">${i + 1}問目</span>
+            <span class="font-bold text-[var(--ink-primary)]">${r.genre}</span>
+          </div>
+          <span class="shrink-0 font-extrabold px-2.5 py-0.5 rounded-full ${r.isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
+            ${r.isCorrect ? '正解' : r.isTimeout ? '時間切れ' : 'ミス'}
+          </span>
+        `;
+        els.resultBreakdown.appendChild(row);
+      });
+    }
+
+    // カードタップで全文表示、左右スワイプで真偽判定
+    let dragStartX = null;
+    els.questionCard.addEventListener('pointerdown', (e) => {
+      if (state.answered) return;
+      dragStartX = e.clientX;
+    });
+    els.questionCard.addEventListener('pointermove', (e) => {
+      if (state.answered || dragStartX === null) return;
+      const dx = e.clientX - dragStartX;
+      const rot = Math.max(-8, Math.min(8, dx * 0.05));
+      els.questionCard.style.transform = `translateX(${dx * 0.45}px) rotate(${rot}deg)`;
+    });
+    const finishSwipe = (e) => {
+      if (dragStartX === null) return;
+      const dx = e.clientX - dragStartX;
+      dragStartX = null;
+      els.questionCard.style.transform = '';
+      if (state.answered) return;
+      if (Math.abs(dx) < 12) {
+        if (!state.typingDone) revealFullStatement();
+        return;
+      }
+      if (dx <= -65) {
+        evaluateJudgment(false);
+      } else if (dx >= 65) {
+        evaluateJudgment(true);
+      }
+    };
+    els.questionCard.addEventListener('pointerup', finishSwipe);
+    els.questionCard.addEventListener('pointercancel', () => {
+      dragStartX = null;
+      els.questionCard.style.transform = '';
+    });
+
+    els.replayBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (state.answered) return;
+      startTypewriter(QUESTIONS[state.index].statement);
+    });
+
+    els.btnFalse.addEventListener('click', () => evaluateJudgment(false));
+    els.btnTrue.addEventListener('click', () => evaluateJudgment(true));
+
+    els.nextBtn.addEventListener('click', () => {
+      if (!state.answered) return;
+      if (state.index < QUESTIONS.length - 1) {
+        state.index += 1;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    els.restartBtn.addEventListener('click', () => {
+      stopTimers();
+      QUESTIONS = drawRoundQuestions(ROUND_SIZE);
+      state.index = 0;
+      state.answered = false;
+      state.userAnswer = null;
+      state.score = 0;
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.results = [];
+      els.streakBadge.textContent = '連続 0';
+      renderQuestion();
+    });
+
+    // 任意GAS/JSON DB同期モーダル
+    els.openSyncBtn.addEventListener('click', () => {
+      try {
+        els.gasEndpointInput.value = localStorage.getItem(GAS_URL_KEY) || '';
+      } catch (_) {}
+      els.syncModal.classList.remove('hidden');
+    });
+    els.closeSyncBtn.addEventListener('click', () => els.syncModal.classList.add('hidden'));
+    els.syncModal.addEventListener('click', (e) => {
+      if (e.target === els.syncModal) els.syncModal.classList.add('hidden');
+    });
+
+    els.resetBuiltinDbBtn.addEventListener('click', () => {
+      activePool = BUILTIN_DB.slice();
+      unusedPool = [];
+      try { localStorage.removeItem(GAS_URL_KEY); } catch (_) {}
+      els.gasEndpointInput.value = '';
+      stopTimers();
+      QUESTIONS = drawRoundQuestions(ROUND_SIZE);
+      state.index = 0;
+      state.score = 0;
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.results = [];
+      els.streakBadge.textContent = '連続 0';
+      els.syncModal.classList.add('hidden');
+      renderQuestion();
+      showToast('内蔵60問に戻しました');
+    });
+
+    els.applyGasSyncBtn.addEventListener('click', async () => {
+      const url = (els.gasEndpointInput.value || '').trim();
+      if (!url) {
+        showToast('GASのURLを入力してね');
+        return;
+      }
+      try {
+        const res = await fetch(url, { method: 'GET' });
+        const data = await res.json();
+        const rows = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : []);
+        const normalized = rows
+          .filter((r) => r && (r.statement || r['雑学内容'] || r['問題']))
+          .map((r, idx) => ({
+            id: String(r.id || r['問題番号'] || `G${idx + 1}`),
+            genre: String(r.genre || r['分野'] || '科学・宇宙'),
+            level: Number(r.level || r['レベル'] || 2),
+            statement: String(r.statement || r['雑学内容'] || r['問題']),
+            isTrue: r.isTrue !== undefined ? Boolean(r.isTrue) : true,
+            hallucination: String(r.hallucination || r['問題'] || r.statement || r['雑学内容'] || ''),
+            explanation: String(r.explanation || r['解説'] || ''),
+          }));
+        if (normalized.length === 0) {
+          showToast('有効な問題が見つかりませんでした');
+          return;
+        }
+        activePool = normalized;
+        unusedPool = [];
+        try { localStorage.setItem(GAS_URL_KEY, url); } catch (_) {}
+        stopTimers();
+        QUESTIONS = drawRoundQuestions(ROUND_SIZE);
+        state.index = 0;
+        state.score = 0;
+        state.streak = 0;
+        state.maxStreak = 0;
+        state.results = [];
+        els.streakBadge.textContent = '連続 0';
+        els.syncModal.classList.add('hidden');
+        renderQuestion();
+        showToast(`${normalized.length}問を同期しました`);
+      } catch (_) {
+        showToast('同期に失敗しました');
+      }
+    });
+
+    // FBモーダル
+    els.openFbBtn.addEventListener('click', () => {
+      state.fbReason = null;
+      els.fbComment.value = '';
+      document.querySelectorAll('.fb-chip').forEach((chip) => {
+        chip.className = 'fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--line-soft)] bg-[var(--bg-canvas)]';
+      });
+      els.fbModal.classList.remove('hidden');
+    });
+
+    els.closeFbBtn.addEventListener('click', () => els.fbModal.classList.add('hidden'));
+    els.fbModal.addEventListener('click', (e) => {
+      if (e.target === els.fbModal) els.fbModal.classList.add('hidden');
+    });
+
+    document.querySelectorAll('.fb-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.fb-chip').forEach((c) => {
+          c.className = 'fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--line-soft)] bg-[var(--bg-canvas)]';
+        });
+        chip.className = 'fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-800 bg-slate-100 text-slate-900';
+        state.fbReason = chip.dataset.reason;
+      });
+    });
+
+    els.sendFbBtn.addEventListener('click', () => {
+      if (!state.fbReason) {
+        showToast('理由を1つ選んでね');
+        return;
+      }
+      const q = QUESTIONS[state.index];
+      const entry = {
+        questionId: q.id,
+        userAnswer: state.userAnswer,
+        isTrue: q.isTrue,
+        reason: state.fbReason,
+        comment: els.fbComment.value.trim(),
+        timestamp: new Date().toISOString(),
+      };
+      state.fbLogs.unshift(entry);
+      saveStoredLogs(state.fbLogs);
+      updateLogCount();
+      els.fbDoneBadge.classList.remove('hidden');
+      els.fbModal.classList.add('hidden');
+      showToast('FBを保存しました');
+    });
+
+    // FB履歴モーダル
+    els.openLogsBtn.addEventListener('click', () => {
+      els.logsList.innerHTML = '';
+      if (state.fbLogs.length === 0) {
+        els.logsList.innerHTML = '<p class="text-[var(--ink-muted)] text-center py-6">まだFB履歴はありません。</p>';
+      } else {
+        state.fbLogs.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'p-3 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--line-soft)] space-y-1';
+          card.innerHTML = `
+            <div class="flex items-center justify-between font-bold text-[var(--ink-primary)]">
+              <span>${item.questionId} · ${item.reason}</span>
+              <span class="text-[10px] text-[var(--ink-muted)] font-mono">${item.timestamp.slice(0, 10)}</span>
+            </div>
+            ${item.comment ? `<p class="text-[var(--ink-muted)]">${item.comment}</p>` : ''}
+          `;
+          els.logsList.appendChild(card);
+        });
+      }
+      els.logsModal.classList.remove('hidden');
+    });
+
+    els.closeLogsBtn.addEventListener('click', () => els.logsModal.classList.add('hidden'));
+    els.logsModal.addEventListener('click', (e) => {
+      if (e.target === els.logsModal) els.logsModal.classList.add('hidden');
+    });
+
+    updateLogCount();
+    renderQuestion();
+  </script>
+</body>
+</html>
