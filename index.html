@@ -191,7 +191,7 @@
                 VS
               </span>
               <span id="streak-badge" class="mt-1 text-[10px] font-bold text-[var(--ink-muted)] tabular-nums">
-                連続 0
+                0連続
               </span>
             </div>
 
@@ -717,7 +717,7 @@
         state.streak = 0;
       }
 
-      els.streakBadge.textContent = `連続 ${state.streak}`;
+      els.streakBadge.textContent = `${state.streak}連続`;
       state.results[state.index] = {
         id: q.id,
         genre: q.genre,
@@ -808,7 +808,7 @@
       state.streak = 0;
       state.maxStreak = 0;
       state.results = [];
-      els.streakBadge.textContent = '連続 0';
+      els.streakBadge.textContent = '0連続';
       renderQuestion();
     });
 
@@ -826,7 +826,7 @@
       stopTimers();
       QUESTIONS = drawRoundQuestions(ROUND_SIZE);
       state.index = 0; state.score = 0; state.streak = 0; state.maxStreak = 0; state.results = [];
-      els.streakBadge.textContent = '連続 0';
+      els.streakBadge.textContent = '0連続';
       els.syncModal.classList.add('hidden');
       renderQuestion();
       showToast('内蔵60問に戻しました');
@@ -856,7 +856,7 @@
         stopTimers();
         QUESTIONS = drawRoundQuestions(ROUND_SIZE);
         state.index = 0; state.score = 0; state.streak = 0; state.maxStreak = 0; state.results = [];
-        els.streakBadge.textContent = '連続 0';
+        els.streakBadge.textContent = '0連続';
         els.syncModal.classList.add('hidden');
         renderQuestion();
         showToast(`${normalized.length}問を同期しました`);
