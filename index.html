@@ -74,9 +74,10 @@
       animation: toastFade 2s ease forwards;
     }
 
+    /* 日本語の自然な文節改行 */
     .jp-copy {
-      word-break: keep-all;
-      overflow-wrap: anywhere;
+      word-break: auto-phrase;
+      overflow-wrap: break-word;
       line-break: strict;
     }
   </style>
@@ -736,7 +737,7 @@
       els.resultPill.className = isCorrect
         ? 'text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700'
         : 'text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-700';
-      els.truthAnswer.textContent = `判定：${q.isTrue ? '真（本当）' : '偽（嘘）'}`;
+      els.truthAnswer.textContent = `判定：${q.isTrue ? '真' : '偽'}`;
       els.explanationText.textContent = q.explanation;
 
       renderProgressDots();
@@ -820,7 +821,7 @@
       stopTimers();
       QUESTIONS = drawRoundQuestions(ROUND_SIZE);
       state.index = 0; state.score = 0; state.streak = 0; state.maxStreak = 0; state.results = [];
-      els.streakBadge.textContent = '連続 0';
+      els.streakBadge.textContent = '0連続';
       els.syncModal.classList.add('hidden');
       renderQuestion();
       showToast('内蔵60問に戻しました');
@@ -850,7 +851,7 @@
         stopTimers();
         QUESTIONS = drawRoundQuestions(ROUND_SIZE);
         state.index = 0; state.score = 0; state.streak = 0; state.maxStreak = 0; state.results = [];
-        els.streakBadge.textContent = '連続 0';
+        els.streakBadge.textContent = '0連続';
         els.syncModal.classList.add('hidden');
         renderQuestion();
         showToast(`${normalized.length}問を同期しました`);
