@@ -963,11 +963,11 @@
       // スコアに応じてリザルト画面のせい画像を切り替え
       let resultImg = './arms.PNG';
       if (state.score >= 5) {
-        resultImg = './clap.PNG';
+        resultImg = './happy.PNG';
       } else if (state.score === 4) {
-        resultImg = './surprise.PNG';
+        resultImg = './amazed.PNG';
       } else if (state.score === 3) {
-        resultImg = './nod.PNG';
+        resultImg = './check.PNG';
       }
       els.resultSeiImg.onerror = () => {
         els.resultSeiImg.onerror = null;
