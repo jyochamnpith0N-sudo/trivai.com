@@ -61,7 +61,7 @@
       100% { opacity: 0; transform: translateY(-50%) rotate(-4deg) scale(0.95); }
     }
     .ribbon-banner {
-      background-image: radial-gradient(rgba(255, 255, 255, 0.28) 1.4px, transparent 1.4px);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.24) 1.4px, transparent 1.4px);
       background-size: 12px 12px;
       animation: ribbonSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
@@ -69,20 +69,20 @@
     /* 連続バッジのポップ＆発光アニメーション */
     @keyframes streakPop {
       0% { transform: scale(1); }
-      35% { transform: scale(1.28); }
+      35% { transform: scale(1.26); }
       70% { transform: scale(0.95); }
       100% { transform: scale(1); }
     }
     .streak-pop {
-      animation: streakPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: streakPop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes streakGlow {
-      0%, 100% { box-shadow: 0 0 10px rgba(245, 158, 11, 0.55); }
-      50% { box-shadow: 0 0 20px rgba(239, 68, 68, 0.85); }
+      0%, 100% { box-shadow: 0 0 12px rgba(217, 70, 239, 0.55), 0 0 24px rgba(245, 158, 11, 0.35); }
+      50% { box-shadow: 0 0 22px rgba(244, 63, 94, 0.85), 0 0 36px rgba(99, 102, 241, 0.55); }
     }
     .streak-glow {
-      animation: streakGlow 1.2s ease-in-out infinite;
+      animation: streakGlow 1.15s ease-in-out infinite;
     }
 
     /* 画面シェイク（高連続時） */
@@ -94,24 +94,24 @@
       80% { transform: translate(2px, 1px); }
     }
     .shake-light {
-      animation: frameShakeLight 0.32s ease-in-out;
+      animation: frameShakeLight 0.3s ease-in-out;
     }
 
     @keyframes frameShakeStrong {
       0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      15% { transform: translate(-5px, 3px) rotate(-0.6deg); }
-      30% { transform: translate(5px, -3px) rotate(0.6deg); }
-      45% { transform: translate(-4px, -2px) rotate(-0.4deg); }
-      60% { transform: translate(4px, 2px) rotate(0.4deg); }
+      15% { transform: translate(-5px, 3px) rotate(-0.5deg); }
+      30% { transform: translate(5px, -3px) rotate(0.5deg); }
+      45% { transform: translate(-4px, -2px) rotate(-0.3deg); }
+      60% { transform: translate(4px, 2px) rotate(0.3deg); }
       80% { transform: translate(-2px, 1px) rotate(0deg); }
     }
     .shake-strong {
-      animation: frameShakeStrong 0.42s ease-in-out;
+      animation: frameShakeStrong 0.4s ease-in-out;
     }
 
     /* フラッシュ演出（5連続以上） */
     @keyframes screenFlash {
-      0% { opacity: 0.72; }
+      0% { opacity: 0.65; }
       100% { opacity: 0; }
     }
     .flash-pop {
@@ -275,10 +275,10 @@
               <span class="text-sm font-black tracking-wider text-[var(--ink-primary)] bg-[#F6F7F9] border border-[var(--line-soft)] rounded-full px-3 py-1">
                 VS
               </span>
-              <!-- 目立つ連続バッジ -->
+              <!-- カラー強調の連続バッジ -->
               <span
                 id="streak-badge"
-                class="inline-flex items-center justify-center gap-1 px-3 py-1 rounded-full text-xs font-black tracking-tight tabular-nums bg-slate-100 text-slate-600 border border-slate-200 transition-all duration-200"
+                class="inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[13px] font-black tracking-tight tabular-nums bg-slate-100 text-slate-500 border border-slate-200 transition-all duration-200"
               >
                 0連続
               </span>
@@ -400,7 +400,7 @@
     </main>
 
     <!-- フラッシュ＆パーティクル演出レイヤー -->
-    <div id="flash-layer" class="pointer-events-none absolute inset-0 z-30 bg-amber-200/70 hidden"></div>
+    <div id="flash-layer" class="pointer-events-none absolute inset-0 z-30 bg-gradient-to-br from-amber-300/60 via-fuchsia-400/50 to-indigo-400/60 hidden"></div>
     <div id="fx-layer" class="pointer-events-none absolute inset-0 z-40 overflow-hidden"></div>
 
     <!-- リボン演出 -->
@@ -703,25 +703,25 @@
       els.logCount.textContent = String(state.fbLogs.length);
     }
 
-    // 連続バッジの見た目を連続数に応じて段階的にリッチにする
+    // 連続バッジ：絵文字なし、色と光だけで段階的に強調
     function updateStreakBadge(streak, animate = false) {
-      const base = 'inline-flex items-center justify-center gap-1 px-3 py-1 rounded-full text-xs font-black tracking-tight tabular-nums transition-all duration-200';
-      let styleClass = 'bg-slate-100 text-slate-600 border border-slate-200';
-      let label = `${streak}連続`;
+      const base = 'inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[13px] font-black tracking-tight tabular-nums transition-all duration-200';
+      let styleClass = 'bg-slate-100 text-slate-500 border border-slate-200';
 
-      if (streak === 1 || streak === 2) {
-        styleClass = 'bg-emerald-500 text-white shadow-[0_3px_10px_rgba(16,185,129,0.35)]';
-        label = `${streak}連続`;
-      } else if (streak === 3 || streak === 4) {
-        styleClass = 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-[0_4px_14px_rgba(245,158,11,0.5)]';
-        label = `🔥 ${streak}連続`;
+      if (streak === 1) {
+        styleClass = 'bg-emerald-500 text-white shadow-[0_3px_10px_rgba(16,185,129,0.38)]';
+      } else if (streak === 2) {
+        styleClass = 'bg-gradient-to-r from-teal-500 to-sky-500 text-white shadow-[0_4px_12px_rgba(14,165,233,0.42)]';
+      } else if (streak === 3) {
+        styleClass = 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-[0_4px_16px_rgba(245,158,11,0.55)]';
+      } else if (streak === 4) {
+        styleClass = 'bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 text-white shadow-[0_4px_20px_rgba(244,63,94,0.65)]';
       } else if (streak >= 5) {
-        styleClass = 'bg-gradient-to-r from-amber-400 via-rose-500 to-fuchsia-600 text-white streak-glow';
-        label = `👑 ${streak}連続`;
+        styleClass = 'bg-gradient-to-r from-amber-400 via-fuchsia-500 to-indigo-600 text-white streak-glow';
       }
 
       els.streakBadge.className = `${base} ${styleClass}`;
-      els.streakBadge.textContent = label;
+      els.streakBadge.textContent = `${streak}連続`;
 
       if (animate && streak > 0) {
         els.streakBadge.classList.remove('streak-pop');
@@ -780,23 +780,23 @@
       setTimeout(() => els.ribbonLayer.classList.add('hidden'), 1360);
     }
 
-    // 連続正解数に応じて演出を段階的に派手にする
+    // 連続正解数に応じて色・光・パーティクルを段階的に派手にする
     function triggerStreakCelebration(streak) {
       if (streak === 1) {
         triggerRibbon('正解！', 'bg-emerald-500 text-2xl');
       } else if (streak === 2) {
-        triggerRibbon('2連続正解！', 'bg-gradient-to-r from-emerald-500 to-teal-500 text-2xl');
-        spawnConfetti(14, ['#10B981', '#34D399', '#A7F3D0', '#FBBF24']);
+        triggerRibbon('2連続正解！', 'bg-gradient-to-r from-teal-500 to-sky-500 text-2xl shadow-[0_0_20px_rgba(14,165,233,0.45)]');
+        spawnConfetti(14, ['#14B8A6', '#0EA5E9', '#38BDF8', '#FFFFFF']);
       } else if (streak === 3) {
-        triggerRibbon('🔥 3連続正解！', 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 text-[26px] shadow-[0_0_28px_rgba(245,158,11,0.6)]');
+        triggerRibbon('3連続正解！', 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 text-[26px] shadow-[0_0_28px_rgba(245,158,11,0.6)]');
         spawnConfetti(28, ['#F59E0B', '#F97316', '#FDE047', '#FFFFFF']);
       } else if (streak === 4) {
-        triggerRibbon('🔥🔥 4連続正解!!', 'bg-gradient-to-r from-orange-500 via-rose-500 to-amber-500 text-[28px] shadow-[0_0_34px_rgba(244,63,94,0.65)]');
-        spawnConfetti(42, ['#F43F5E', '#FB923C', '#FACC15', '#38BDF8', '#FFFFFF']);
+        triggerRibbon('4連続正解!!', 'bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 text-[28px] shadow-[0_0_34px_rgba(244,63,94,0.65)]');
+        spawnConfetti(42, ['#F43F5E', '#EC4899', '#FB923C', '#FACC15', '#FFFFFF']);
         triggerFrameEffect('light');
       } else {
-        triggerRibbon(`👑 ${streak}連続正解!!!`, 'bg-gradient-to-r from-amber-400 via-rose-500 to-fuchsia-600 text-[30px] shadow-[0_0_42px_rgba(217,70,239,0.75)]');
-        spawnConfetti(65, ['#FACC15', '#F43F5E', '#D946EF', '#38BDF8', '#10B981', '#FFFFFF']);
+        triggerRibbon(`${streak}連続正解!!!`, 'bg-gradient-to-r from-amber-400 via-fuchsia-500 to-indigo-600 text-[30px] shadow-[0_0_44px_rgba(217,70,239,0.75)]');
+        spawnConfetti(65, ['#FACC15', '#F43F5E', '#D946EF', '#6366F1', '#38BDF8', '#FFFFFF']);
         triggerFrameEffect('strong');
       }
     }
