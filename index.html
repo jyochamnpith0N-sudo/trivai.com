@@ -385,6 +385,14 @@
       <section id="result-view" class="hidden space-y-4">
         <div class="bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[26px] p-6 text-center shadow-[0_8px_24px_rgba(15,23,42,0.05)] space-y-3">
           <p class="text-xs font-extrabold tracking-wider text-[var(--ink-muted)]">RESULT</p>
+          <div class="w-32 h-32 mx-auto rounded-[24px] bg-[#F6F7F9] border border-[var(--line-soft)] flex items-center justify-center p-2 overflow-hidden">
+            <img
+              id="result-sei-img"
+              src="./sei.PNG"
+              alt="星（せい）"
+              class="w-full h-full object-contain select-none pointer-events-none sei-breath"
+            />
+          </div>
           <div id="result-score" class="text-4xl font-extrabold text-[var(--ink-primary)] tabular-nums">0 / 5</div>
           <p id="result-message" class="text-sm font-medium text-[var(--ink-muted)]"></p>
           <button
@@ -619,6 +627,7 @@
       logCount: document.getElementById('log-count'),
       quizView: document.getElementById('quiz-view'),
       resultView: document.getElementById('result-view'),
+      resultSeiImg: document.getElementById('result-sei-img'),
       resultScore: document.getElementById('result-score'),
       resultMessage: document.getElementById('result-message'),
       resultBreakdown: document.getElementById('result-breakdown'),
@@ -950,6 +959,21 @@
       stopTimers();
       els.quizView.classList.add('hidden');
       els.resultView.classList.remove('hidden');
+
+      // スコアに応じてリザルト画面のせい画像を切り替え
+      let resultImg = './arms.PNG';
+      if (state.score >= 5) {
+        resultImg = './clap.PNG';
+      } else if (state.score === 4) {
+        resultImg = './surprise.PNG';
+      } else if (state.score === 3) {
+        resultImg = './nod.PNG';
+      }
+      els.resultSeiImg.onerror = () => {
+        els.resultSeiImg.onerror = null;
+        els.resultSeiImg.src = './sei.PNG';
+      };
+      els.resultSeiImg.src = resultImg;
 
       els.ordinal.textContent = '結果';
       els.timerSec.textContent = '0';
