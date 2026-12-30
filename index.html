@@ -327,19 +327,22 @@
       </div>
     </div>
 
-    <!-- ランキングモーダル -->
+    <!-- ランキングモーダル（問題数×正答率＋最高連続傾斜） -->
     <div id="ranking-modal" class="fixed inset-0 z-50 hidden flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px]">
-      <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-4 shadow-2xl">
+      <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-3 shadow-2xl max-h-[82dvh] overflow-y-auto">
         <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">ランキング（準備中・仮表示）</h3>
+          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">ランキング</h3>
           <button id="close-ranking-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
         </div>
+        <p class="text-[10.5px] font-bold text-[var(--ink-muted)] bg-blue-50/70 border border-blue-100 rounded-xl px-3 py-2 text-center">
+          スコア ＝ 問題数 × 正答率 × (1 + 最高連続 × 0.05) × 10
+        </p>
         <div id="ranking-list" class="space-y-2 text-xs"></div>
       </div>
     </div>
 
-    <!-- フレンドモーダル（IDコピー＆ID追加機能付き） -->
+    <!-- フレンドモーダル -->
     <div id="friend-modal" class="fixed inset-0 z-50 hidden flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px]">
       <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-4 shadow-2xl max-h-[82dvh] overflow-y-auto">
         <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
@@ -348,7 +351,6 @@
           <button id="close-friend-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
         </div>
 
-        <!-- 自分のIDカード -->
         <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2">
           <div>
             <p class="text-[10px] font-bold text-emerald-700">あなたのプレイヤーID</p>
@@ -359,7 +361,6 @@
           </button>
         </div>
 
-        <!-- IDでフレンド追加 -->
         <div class="flex items-center gap-2">
           <input id="friend-id-input" type="text" maxlength="12" placeholder="例：TRB-1234" class="flex-1 rounded-2xl border-2 border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[14px] font-mono font-bold uppercase text-[var(--ink-primary)] focus:outline-none focus:border-emerald-500 focus:bg-white transition" />
           <button id="friend-add-btn" type="button" class="px-4 py-2.5 rounded-2xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 active:scale-95 transition shrink-0">
@@ -367,7 +368,6 @@
           </button>
         </div>
 
-        <!-- フレンド一覧 -->
         <div class="space-y-1.5">
           <p class="text-[11px] font-bold text-[var(--ink-muted)] px-1">フレンド一覧</p>
           <div id="friend-list" class="space-y-2 text-xs"></div>
@@ -560,6 +560,14 @@
     const TIME_LIMIT_SEC = 10;
     const LOAD_DURATION_MS = 2200;
 
+    // ランキングスコア計算（解いた問題数 × 正答率 × 最高連続傾斜）
+    function calcRankingScore(totalQ, totalCorrect, maxStreak) {
+      if (!totalQ || totalQ <= 0) return 0;
+      const accuracy = totalCorrect / totalQ;
+      const streakMultiplier = 1 + (maxStreak * 0.05);
+      return Math.round(totalQ * accuracy * streakMultiplier * 10);
+    }
+
     // 効果音エンジン（Web Audio API：ピンポン／ぶぶー）
     let audioCtx = null;
     function getAudioCtx() {
@@ -573,11 +581,10 @@
       const ctx = getAudioCtx();
       if (!ctx) return;
       const now = ctx.currentTime;
-      const notes = [
-        { freq: 880, start: 0, dur: 0.14 },     // ピン（A5）
-        { freq: 1174.66, start: 0.12, dur: 0.28 }, // ポン（D6）
-      ];
-      notes.forEach(({ freq, start, dur }) => {
+      [
+        { freq: 880, start: 0, dur: 0.14 },
+        { freq: 1174.66, start: 0.12, dur: 0.28 },
+      ].forEach(({ freq, start, dur }) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
@@ -595,11 +602,10 @@
       const ctx = getAudioCtx();
       if (!ctx) return;
       const now = ctx.currentTime;
-      const notes = [
+      [
         { freq: 180, start: 0, dur: 0.16 },
         { freq: 155, start: 0.18, dur: 0.26 },
-      ];
-      notes.forEach(({ freq, start, dur }) => {
+      ].forEach(({ freq, start, dur }) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sawtooth';
@@ -614,13 +620,11 @@
       });
     }
 
-    // プレイヤーID生成＆保存
     function loadOrCreatePlayerId() {
       try {
         const existing = (localStorage.getItem(PLAYER_ID_KEY) || '').trim();
         if (existing) return existing;
-        const num = String(Math.floor(1000 + Math.random() * 9000));
-        const id = `TRB-${num}`;
+        const id = `TRB-${Math.floor(1000 + Math.random() * 9000)}`;
         localStorage.setItem(PLAYER_ID_KEY, id);
         return id;
       } catch (_) {
@@ -643,7 +647,6 @@
       try { localStorage.setItem(FRIENDS_KEY, JSON.stringify(list)); } catch (_) {}
     }
 
-    // Apex風レベル計算（減算なし・1レベルごとに必要XPが30ずつ増加）
     function calcLevelFromStats(stats) {
       let xp = (stats.totalCorrect * 25) + (stats.games * 30);
       let level = 1;
@@ -1006,17 +1009,47 @@
     els.closeGenreBtn.addEventListener('click', () => els.genreModal.classList.add('hidden'));
     els.genreModal.addEventListener('click', (e) => { if (e.target === els.genreModal) els.genreModal.classList.add('hidden'); });
 
+    // ランキング描画（解いた問題数 × 正答率 × 最高連続正解数の傾斜）
     els.homeRankingBtn.addEventListener('click', () => {
-      const acc = state.stats.totalQ > 0 ? Math.round((state.stats.totalCorrect / state.stats.totalQ) * 100) : 0;
-      const dummy = [
-        { name: '雑学キング', score: 94 }, { name: '星読みマスター', score: 88 },
-        { name: `${state.playerName || 'あなた'}（あなた）`, score: acc, isMe: true }, { name: '豆知識ハンター', score: 71 },
-      ].sort((a, b) => b.score - a.score);
+      const s = state.stats;
+      const entries = [
+        { name: '雑学キング', totalQ: 120, totalCorrect: 108, maxStreak: 12, isMe: false },
+        { name: '星読みマスター', totalQ: 80, totalCorrect: 70, maxStreak: 9, isMe: false },
+        { name: '豆知識ハンター', totalQ: 50, totalCorrect: 38, maxStreak: 6, isMe: false },
+        {
+          name: `${state.playerName || 'あなた'}（あなた）`,
+          totalQ: s.totalQ,
+          totalCorrect: s.totalCorrect,
+          maxStreak: s.maxStreak,
+          isMe: true,
+        },
+      ].map((e) => ({
+        ...e,
+        acc: e.totalQ > 0 ? Math.round((e.totalCorrect / e.totalQ) * 100) : 0,
+        score: calcRankingScore(e.totalQ, e.totalCorrect, e.maxStreak),
+        mult: (1 + e.maxStreak * 0.05).toFixed(2),
+      })).sort((a, b) => b.score - a.score);
+
       els.rankingList.innerHTML = '';
-      dummy.forEach((row, idx) => {
+      entries.forEach((row, idx) => {
         const card = document.createElement('div');
-        card.className = `p-3 rounded-2xl border flex items-center justify-between ${row.isMe ? 'bg-blue-50 border-blue-300' : 'bg-slate-50 border-slate-200'}`;
-        card.innerHTML = `<div class="flex items-center gap-2.5"><span class="w-6 text-center font-black text-blue-700">${idx + 1}位</span><span class="font-bold text-[var(--ink-primary)]">${row.name}</span></div><span class="font-black text-[var(--ink-primary)] tabular-nums">${row.score}%</span>`;
+        card.className = `p-3 rounded-2xl border flex items-center justify-between gap-2 ${
+          row.isMe ? 'bg-blue-50 border-blue-300' : 'bg-slate-50 border-slate-200'
+        }`;
+        const rankColor = idx === 0 ? 'text-amber-500' : idx === 1 ? 'text-slate-500' : idx === 2 ? 'text-orange-600' : 'text-blue-700';
+        card.innerHTML = `
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 text-center font-black ${rankColor} shrink-0">${idx + 1}位</span>
+            <div class="min-w-0">
+              <p class="font-bold text-[var(--ink-primary)] truncate">${row.name}</p>
+              <p class="text-[10px] text-[var(--ink-muted)] tabular-nums">${row.totalQ}問・正答率${row.acc}%・最高${row.maxStreak}連続 (×${row.mult})</p>
+            </div>
+          </div>
+          <div class="text-right shrink-0">
+            <span class="font-black text-sm text-[var(--ink-primary)] tabular-nums">${row.score}</span>
+            <span class="text-[10px] font-bold text-[var(--ink-muted)] ml-0.5">pt</span>
+          </div>
+        `;
         els.rankingList.appendChild(card);
       });
       els.rankingModal.classList.remove('hidden');
@@ -1044,7 +1077,6 @@
       });
     }
 
-    // リザルト画像生成（せいを削除し、RESULT と プレイヤー名 Lv.○ の間にプレイヤーアイコンを配置）
     async function buildShareImageBlob() {
       const canvas = document.createElement('canvas');
       canvas.width = 1080;
@@ -1083,7 +1115,6 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
-      // 1. 「とりびあい」→ 下に「RESULT」
       ctx.fillStyle = '#0F172A';
       ctx.font = '900 54px "Noto Sans JP", sans-serif';
       ctx.fillText('とりびあい', 540, 178);
@@ -1096,7 +1127,6 @@
       ctx.font = '900 24px "Inter", "Noto Sans JP", sans-serif';
       ctx.fillText('R E S U L T', 540, 245);
 
-      // 2. RESULT と プレイヤー名 の間にプレイヤーアイコンを配置
       const avatarObj = AVATAR_LIST.find((a) => a.id === state.avatarId) || AVATAR_LIST[0];
       const avatarImg = await loadCanvasImage(avatarObj.src);
       const iconSize = 188;
@@ -1130,7 +1160,6 @@
       ctx.roundRect(iconX, iconY, iconSize, iconSize, 32);
       ctx.stroke();
 
-      // 3. プレイヤーネーム（大きく）＋ Lvバッジ
       const pName = state.playerName || 'あなた';
       const lvText = `Lv.${calcLevelFromStats(state.stats).level}`;
       ctx.font = '900 66px "Noto Sans JP", sans-serif';
@@ -1159,7 +1188,6 @@
       ctx.textAlign = 'center';
       ctx.fillText(lvText, lvX + lvBadgeW / 2, 589);
 
-      // 4. スコアボックス（大きく中央）
       ctx.fillStyle = rate >= 1 ? '#FFFBEB' : '#F8FAFC';
       ctx.beginPath();
       ctx.roundRect(140, 678, 800, 310, 44);
@@ -1172,7 +1200,6 @@
       ctx.font = '900 196px "Inter", "Noto Sans JP", sans-serif';
       ctx.fillText(`${state.score} / ${QUESTIONS.length}`, 540, 833);
 
-      // 5. 最大連続正解バッジ
       const streakStr = `最大連続正解：${state.maxStreak}問`;
       ctx.font = '900 36px "Noto Sans JP", sans-serif';
       const stW = ctx.measureText(streakStr).width + 72;
@@ -1186,7 +1213,6 @@
       ctx.fillStyle = '#C2410C';
       ctx.fillText(streakStr, 540, 1070);
 
-      // 6. 正誤ドットバー
       const boxW = QUESTIONS.length > 5 ? 58 : 78;
       const boxGap = QUESTIONS.length > 5 ? 14 : 20;
       const totalBarW = QUESTIONS.length * boxW + (QUESTIONS.length - 1) * boxGap;
