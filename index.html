@@ -198,11 +198,10 @@
       class="app-bg absolute inset-0 z-50 flex flex-col items-center justify-center px-8 py-12 transition-opacity duration-500"
     >
       <div class="w-full flex flex-col items-center gap-8">
-        <h1 class="text-[38px] font-black tracking-[0.06em] bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent leading-none">
+        <h1 class="text-[38px] font-black tracking-[0.06em] text-[var(--ink-primary)] leading-none">
           とりびあい
         </h1>
 
-        <!-- 読み込み完了まで透明にして途中表示を防ぐ -->
         <div class="w-40 h-40 rounded-[32px] bg-white border-2 border-blue-200/80 shadow-[0_12px_32px_rgba(37,99,235,0.14)] flex items-center justify-center p-3 overflow-hidden">
           <img
             id="splash-sei-img"
@@ -245,7 +244,7 @@
           />
         </div>
         <div class="text-center space-y-1">
-          <h2 id="name-setup-title" class="text-xl font-black tracking-tight text-blue-700">はじめまして！</h2>
+          <h2 id="name-setup-title" class="text-xl font-black tracking-tight text-[var(--ink-primary)]">はじめまして！</h2>
           <p id="name-setup-desc" class="text-xs text-[var(--ink-muted)] leading-relaxed">
             対戦に使うプレイヤー名を入力してね<br />（空欄のままでも自動で名前がつきます）
           </p>
@@ -276,14 +275,14 @@
     >
       <div class="w-full max-w-[348px] bg-white border border-blue-100 rounded-[28px] p-5 shadow-[0_14px_34px_rgba(37,99,235,0.1)] flex flex-col items-center gap-3.5 my-auto">
         <div class="text-center space-y-1">
-          <h2 class="text-[19px] font-black tracking-tight text-blue-700">キャラクターを選ぼう</h2>
+          <h2 class="text-[19px] font-black tracking-tight text-[var(--ink-primary)]">キャラクターを選ぼう</h2>
           <p class="text-xs text-[var(--ink-muted)]">あとからでも選び直せます</p>
         </div>
 
         <div id="avatar-grid" class="w-full grid grid-cols-2 gap-3"></div>
 
         <p class="text-xs text-[var(--ink-muted)]">
-          選択中：<span id="avatar-selected-label" class="font-extrabold text-blue-700">探偵</span>
+          選択中：<span id="avatar-selected-label" class="font-extrabold text-[var(--ink-primary)]">探偵</span>
         </p>
 
         <button
@@ -347,7 +346,7 @@
       class="app-bg hidden absolute inset-0 z-30 flex flex-col px-5 pt-6 pb-6 overflow-y-auto"
     >
       <div class="flex items-center justify-between mb-2">
-        <span class="text-[20px] font-black tracking-[0.04em] bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+        <span class="text-[20px] font-black tracking-[0.04em] text-[var(--ink-primary)]">
           とりびあい
         </span>
         <button
@@ -448,7 +447,7 @@
       <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-4 shadow-2xl">
         <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-amber-600">分野を選んで10問チャレンジ</h3>
+          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">分野を選んで10問チャレンジ</h3>
           <button id="close-genre-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
         </div>
         <div id="genre-grid" class="grid grid-cols-2 gap-2.5"></div>
@@ -460,7 +459,7 @@
       <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-4 shadow-2xl">
         <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-blue-700">ランキング（準備中・仮表示）</h3>
+          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">ランキング（準備中・仮表示）</h3>
           <button id="close-ranking-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
         </div>
         <div id="ranking-list" class="space-y-2 text-xs"></div>
@@ -472,7 +471,7 @@
       <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-4 shadow-2xl">
         <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-emerald-700">フレンド（準備中・仮表示）</h3>
+          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">フレンド（準備中・仮表示）</h3>
           <button id="close-friend-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
         </div>
         <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-bold text-center">
@@ -496,7 +495,7 @@
       <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-4 shadow-2xl">
         <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-blue-700">プロフィール</h3>
+          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">プロフィール</h3>
           <button id="close-profile-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
         </div>
 
@@ -539,7 +538,7 @@
     <header id="app-header" class="hidden shrink-0 bg-white/85 backdrop-blur-md px-4 pt-3.5 pb-2.5 border-b border-blue-100 space-y-2">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-          <span id="question-ordinal" class="text-[17px] font-black tracking-tight text-blue-700">1問目</span>
+          <span id="question-ordinal" class="text-[17px] font-black tracking-tight text-[var(--ink-primary)]">1問目</span>
           <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700">
             とりびあい
           </span>
@@ -755,7 +754,7 @@
       <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-4 shadow-2xl">
         <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-blue-700">問題にフィードバック</h3>
+          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">問題にフィードバック</h3>
           <button id="close-fb-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
         </div>
         <div id="fb-reasons" class="flex flex-wrap gap-2">
@@ -773,6 +772,9 @@
   </div>
 
   <script>
+    // GASでスプレッドシートをWebアプリ化したURLをここに入れると最新DBを自動取得します（空欄なら内蔵DBで動作）
+    const GAS_DB_URL = '';
+
     const STORAGE_KEY = 'toribiai_fb_logs_v1';
     const PLAYER_NAME_KEY = 'toribiai_player_name_v1';
     const PLAYER_NAME_CHANGED_KEY = 'toribiai_player_name_changed_v1';
@@ -833,47 +835,50 @@
     }
     preloadAllImages();
 
-    const BUILTIN_DB = [
+    // 「チュートリアル問題」タブから厳選5問（真3・偽2）
+    let TUTORIAL_DB = [
+      { id: 'T001', genre: '科学・宇宙', level: 1, statement: '金星は地球と同じ向きではなく、逆向きに自転している。', isTrue: true, explanation: '金星は公転向きと逆の時計回り（東から西）に自転している。' },
+      { id: 'T002', genre: '歴史・偉人', level: 1, statement: '江戸時代は1600年の関ヶ原の戦いの直後に徳川家康が初代将軍となり始まった。', isTrue: false, explanation: '1600年は関ヶ原の戦いの年。徳川家康が征夷大将軍に任命され江戸幕府を開いたのは1603年。' },
+      { id: 'T003', genre: '食べ物・日常', level: 1, statement: 'コーヒー豆は「豆」ではなく、コーヒーノキという植物の実の「種」である。', isTrue: true, explanation: 'アカネ科のコーヒーノキの果実（コーヒーチェリー）の中にある種子を精製・焙煎したもの。' },
+      { id: 'T004', genre: '言葉・ことわざ', level: 1, statement: '「役不足」の辞書的な本来の意味は「能力が低くて与えられた仕事ができないこと」である。', isTrue: false, explanation: '本来の意味は「本人の実力に対して、役目が軽すぎること」。実力が足りない意味は「力不足」。' },
+      { id: 'T005', genre: '生き物', level: 1, statement: 'キリンの首の骨（頸椎）の数は、人間と同じ7個である。', isTrue: true, explanation: '多くの哺乳類と同様、頸椎は7個。1つひとつの骨が長く伸びている。' },
+    ];
+
+    // 通常出題用DB（チュートリアル5問を除いた精査済みプール。GAS_DB_URL設定時はスプレッドシート150問で上書き）
+    let MAIN_DB = [
       // 科学・宇宙
       { id: 'S001', genre: '科学・宇宙', level: 1, statement: '地球の自然衛星は月1つだけである。', isTrue: true, hallucination: '地球の自然衛星は月と火星の2つである。', explanation: '地球の自然衛星は月1つだけです。火星は太陽を公転する別の惑星です。' },
       { id: 'S002', genre: '科学・宇宙', level: 1, statement: '水は1気圧で0℃で凍り、100℃で沸騰する。', isTrue: true, hallucination: '水は1気圧で0℃で凍り、90℃で沸騰する。', explanation: '1気圧における純水の融点は0℃、沸点は100℃です。標高が高いと沸点は下がります。' },
-      { id: 'S003', genre: '科学・宇宙', level: 2, statement: '火星の衛星フォボスは、太陽系で最も重い衛星である。', isTrue: false, hallucination: '火星の衛星フォボスは、太陽系で最も重い衛星である。', explanation: '太陽系で最も大きい・重い衛星は木星のガニメデです。' },
-      { id: 'S004', genre: '科学・宇宙', level: 2, statement: '金星は他の多くの惑星と逆方向に自転している。', isTrue: true, hallucination: '金星は自転しておらず、地球と同じ方向に公転だけしている。', explanation: '金星は逆行自転（時計回り）をします。太陽が西から昇る計算になります。' },
+      { id: 'S004', genre: '科学・宇宙', level: 2, statement: '火星の衛星フォボスは、太陽系で最も重い衛星である。', isTrue: false, hallucination: '火星の衛星フォボスは、太陽系で最も重い衛星である。', explanation: '太陽系で最も大きい・重い衛星は木星のガニメデです。' },
       { id: 'S005', genre: '科学・宇宙', level: 2, statement: '音は真空中でも光と同じ速さで伝わる。', isTrue: false, hallucination: '音は真空中でも光と同じ速さで伝わる。', explanation: '音は空気などの媒質が必要なため、真空中では伝わりません。' },
       { id: 'S006', genre: '科学・宇宙', level: 3, statement: '国際宇宙ステーションは約90分で地球を1周する。', isTrue: true, hallucination: '国際宇宙ステーションは約24時間で地球を1周する。', explanation: '高度約400kmを秒速約7.7kmで周回するため、約90分（1日約16周）で地球を回ります。' },
       { id: 'S007', genre: '科学・宇宙', level: 3, statement: '冥王星は2006年に準惑星へ再分類された。', isTrue: true, hallucination: '冥王星は2006年に小惑星へ再分類された。', explanation: '国際天文学連合（IAU）の定義変更により「準惑星」となりました。' },
       { id: 'S008', genre: '科学・宇宙', level: 3, statement: '光の速さは水の中より真空中の方が遅い。', isTrue: false, hallucination: '光の速さは水の中より真空中の方が遅い。', explanation: '光の速さは真空中が最大で、水中では屈折率の分だけ遅くなります。' },
       { id: 'S009', genre: '科学・宇宙', level: 4, statement: 'パルサーは高速回転する中性子星の一種である。', isTrue: true, hallucination: 'パルサーは恒星になる前のガス雲である。', explanation: '強い磁場と高速自転を持ち、電磁波を規則的に放つ中性子星です。' },
       { id: 'S010', genre: '科学・宇宙', level: 4, statement: '海王星は数学的予測によって存在が先に示された。', isTrue: true, hallucination: '海王星は肉眼での古代観測によって発見された。', explanation: '天王星の軌道計算のズレから位置が予測され、後に望遠鏡の観測で確認されました。' },
-
       // 歴史・偉人
-      { id: 'H001', genre: '歴史・偉人', level: 1, statement: '平城京へ遷都されたのは710年である。', isTrue: true, hallucination: '平城京へ遷都されたのは794年である。', explanation: '平城京遷都は710年です。794年は平安京への遷都です。' },
-      { id: 'H002', genre: '歴史・偉人', level: 1, statement: '織田信長は安土城を築いた武将である。', isTrue: true, hallucination: '織田信長は大阪城を築いた武将である。', explanation: '織田信長が築いたのは安土城です。大阪城（大坂城）を築いたのは豊臣秀吉です。' },
-      { id: 'H003', genre: '歴史・偉人', level: 2, statement: '伊能忠敬は50代から全国測量を本格化させた。', isTrue: true, hallucination: '伊能忠敬は30代から全国測量を本格化させた。', explanation: '満55歳頃から全国測量を開始し、実測による日本地図を作成しました。' },
-      { id: 'H004', genre: '歴史・偉人', level: 2, statement: '聖徳太子は鎌倉時代に活躍した人物である。', isTrue: false, hallucination: '聖徳太子は鎌倉時代に活躍した人物である。', explanation: '聖徳太子は飛鳥時代の皇族・政治家です。' },
-      { id: 'H005', genre: '歴史・偉人', level: 2, statement: '明治維新は1868年に戊辰戦争などと共に進んだ。', isTrue: true, hallucination: '明治維新は1853年のペリー来航の年に完了した。', explanation: '1853年はペリー来航の年で、明治元年は1868年です。' },
-      { id: 'H006', genre: '歴史・偉人', level: 3, statement: '和同開珎は奈良時代に発行された銭貨である。', isTrue: true, hallucination: '和同開珎は室町時代に発行された銭貨である。', explanation: '708年（和銅元年）に発行された銅銭・銀銭です。' },
-      { id: 'H007', genre: '歴史・偉人', level: 3, statement: '遣唐使は平安時代末期まで毎年欠かさず派遣された。', isTrue: false, hallucination: '遣唐使は平安時代末期まで毎年欠かさず派遣された。', explanation: '遣唐使は不定期派遣で、894年に菅原道真の建議で停止されました。' },
-      { id: 'H008', genre: '歴史・偉人', level: 3, statement: '坂本龍馬は薩長同盟の仲介に関わったとされる。', isTrue: true, hallucination: '坂本龍馬は安政の大獄を主導した人物である。', explanation: '安政の大獄を主導したのは井伊直弼です。龍馬は薩長同盟の成立に関与しました。' },
-      { id: 'H009', genre: '歴史・偉人', level: 4, statement: 'ローマ帝国の公用語はラテン語のみに固定されていた。', isTrue: false, hallucination: 'ローマ帝国の公用語はラテン語のみに固定されていた。', explanation: '東方地域を中心にギリシャ語も行政や文化で広く使われました。' },
-      { id: 'H010', genre: '歴史・偉人', level: 4, statement: '大化の改新は645年に始まったとされる政治改革である。', isTrue: true, hallucination: '大化の改新は604年に始まったとされる政治改革である。', explanation: '604年は十七条の憲法が制定されたとされる年で、大化の改新は645年です。' },
-
+      { id: 'H002', genre: '歴史・偉人', level: 1, statement: '平城京へ遷都されたのは710年である。', isTrue: true, hallucination: '平城京へ遷都されたのは794年である。', explanation: '平城京遷都は710年です。794年は平安京への遷都です。' },
+      { id: 'H003', genre: '歴史・偉人', level: 1, statement: '織田信長は安土城を築いた武将である。', isTrue: true, hallucination: '織田信長は大阪城を築いた武将である。', explanation: '織田信長が築いたのは安土城です。大阪城（大坂城）を築いたのは豊臣秀吉です。' },
+      { id: 'H004', genre: '歴史・偉人', level: 2, statement: '伊能忠敬は50代から全国測量を本格化させた。', isTrue: true, hallucination: '伊能忠敬は30代から全国測量を本格化させた。', explanation: '満55歳頃から全国測量を開始し、実測による日本地図を作成しました。' },
+      { id: 'H005', genre: '歴史・偉人', level: 2, statement: '聖徳太子は鎌倉時代に活躍した人物である。', isTrue: false, hallucination: '聖徳太子は鎌倉時代に活躍した人物である。', explanation: '聖徳太子は飛鳥時代の皇族・政治家です。' },
+      { id: 'H006', genre: '歴史・偉人', level: 2, statement: '明治維新は1868年に戊辰戦争などと共に進んだ。', isTrue: true, hallucination: '明治維新は1853年のペリー来航の年に完了した。', explanation: '1853年はペリー来航の年で、明治元年は1868年です。' },
+      { id: 'H007', genre: '歴史・偉人', level: 3, statement: '和同開珎は奈良時代に発行された銭貨である。', isTrue: true, hallucination: '和同開珎は室町時代に発行された銭貨である。', explanation: '708年（和銅元年）に発行された銅銭・銀銭です。' },
+      { id: 'H008', genre: '歴史・偉人', level: 3, statement: '遣唐使は平安時代末期まで毎年欠かさず派遣された。', isTrue: false, hallucination: '遣唐使は平安時代末期まで毎年欠かさず派遣された。', explanation: '遣唐使は不定期派遣で、894年に菅原道真の建議で停止されました。' },
+      { id: 'H009', genre: '歴史・偉人', level: 3, statement: '坂本龍馬は薩長同盟の仲介に関わったとされる。', isTrue: true, hallucination: '坂本龍馬は安政の大獄を主導した人物である。', explanation: '安政の大獄を主導したのは井伊直弼です。龍馬は薩長同盟の成立に関与しました。' },
+      { id: 'H010', genre: '歴史・偉人', level: 4, statement: 'ローマ帝国の公用語はラテン語のみに固定されていた。', isTrue: false, hallucination: 'ローマ帝国の公用語はラテン語のみに固定されていた。', explanation: '東方地域を中心にギリシャ語も行政や文化で広く使われました。' },
       // 食べ物・日常
       { id: 'F001', genre: '食べ物・日常', level: 1, statement: 'はちみつは糖度が高く水分が少ないため腐りにくい。', isTrue: true, hallucination: 'はちみつは未開封でも常温で1か月ほどで腐る。', explanation: '水分活性が低く微生物が繁殖しにくいため、長期間保存できます。' },
-      { id: 'F002', genre: '食べ物・日常', level: 1, statement: '醤油の主な原料は大豆・小麦・塩である。', isTrue: true, hallucination: '醤油の主な原料は大豆・米・砂糖である。', explanation: '一般的な濃口醤油の主原料は大豆・小麦・塩です。' },
-      { id: 'F003', genre: '食べ物・日常', level: 2, statement: 'カレー粉は単一のスパイス植物の実から作られる。', isTrue: false, hallucination: 'カレー粉は単一のスパイス植物の実から作られる。', explanation: 'ターメリックやクミンなど複数のスパイスを調合して作ります。' },
-      { id: 'F004', genre: '食べ物・日常', level: 2, statement: 'わさびの辛み成分は加熱すると弱まりやすい。', isTrue: true, hallucination: 'わさびの辛み成分は加熱すると強まりやすい。', explanation: '辛み成分は揮発性が高く熱で飛ぶため、すりたてを後に添えます。' },
-      { id: 'F005', genre: '食べ物・日常', level: 2, statement: '食パンの耳が茶色いのは焼き色がつく化学反応によるものである。', isTrue: true, hallucination: '食パンの耳が白いのは焼成温度が低いからである。', explanation: 'メイラード反応やカラメル化によって香ばしい焼き色がつきます。' },
-      { id: 'F006', genre: '食べ物・日常', level: 3, statement: 'コーヒー豆は植物学的には果実の種子にあたる。', isTrue: true, hallucination: 'コーヒー豆は植物学的には根を乾燥させたものである。', explanation: 'アカネ科のコーヒーノキの果実（コーヒーチェリー）の中の種子です。' },
+      { id: 'F003', genre: '食べ物・日常', level: 1, statement: '醤油の主な原料は大豆・小麦・塩である。', isTrue: true, hallucination: '醤油の主な原料は大豆・米・砂糖である。', explanation: '一般的な濃口醤油の主原料は大豆・小麦・塩です。' },
+      { id: 'F004', genre: '食べ物・日常', level: 2, statement: 'カレー粉は単一のスパイス植物の実から作られる。', isTrue: false, hallucination: 'カレー粉は単一のスパイス植物の実から作られる。', explanation: 'ターメリックやクミンなど複数のスパイスを調合して作ります。' },
+      { id: 'F005', genre: '食べ物・日常', level: 2, statement: 'わさびの辛み成分は加熱すると弱まりやすい。', isTrue: true, hallucination: 'わさびの辛み成分は加熱すると強まりやすい。', explanation: '辛み成分は揮発性が高く熱で飛ぶため、すりたてを後に添えます。' },
+      { id: 'F006', genre: '食べ物・日常', level: 2, statement: '食パンの耳が茶色いのは焼き色がつく化学反応によるものである。', isTrue: true, hallucination: '食パンの耳が白いのは焼成温度が低いからである。', explanation: 'メイラード反応やカラメル化によって香ばしい焼き色がつきます。' },
       { id: 'F007', genre: '食べ物・日常', level: 3, statement: 'レモン果汁は酸性なので重曹と混ぜると泡立つ。', isTrue: true, hallucination: 'レモン果汁はアルカリ性なので重曹と混ぜても反応しない。', explanation: '酸性のクエン酸とアルカリ性の重曹が中和反応を起こし、二酸化炭素が発生します。' },
       { id: 'F008', genre: '食べ物・日常', level: 3, statement: 'うどんのコシは塩分を一切入れない方が強くなる。', isTrue: false, hallucination: 'うどんのコシは塩分を一切入れない方が強くなる。', explanation: '塩分はグルテンを引き締め、うどんのコシを強くします。' },
       { id: 'F009', genre: '食べ物・日常', level: 4, statement: 'サフランはクロッカスのめしべから採取される香辛料である。', isTrue: true, hallucination: 'サフランはクロッカスの根を乾燥させた香辛料である。', explanation: '1輪の花から数本しか採れない「めしべ」を使うため非常に高価です。' },
       { id: 'F010', genre: '食べ物・日常', level: 4, statement: 'テンパリングはチョコレートを常温放置するだけの工程である。', isTrue: false, hallucination: 'テンパリングはチョコレートを常温放置するだけの工程である。', explanation: '温度を厳密に調整してココアバターの結晶を整える工程です。' },
-
       // 言葉・ことわざ
       { id: 'W001', genre: '言葉・ことわざ', level: 1, statement: '「煮え湯を飲まされる」は、大きな喜びを表す慣用句である。', isTrue: false, hallucination: '「煮え湯を飲まされる」は、大きな喜びを表す慣用句である。', explanation: '信用していた人に裏切られ、ひどい目に遭うことを指します。' },
-      { id: 'W002', genre: '言葉・ことわざ', level: 1, statement: '「猿も木から落ちる」は名人でも失敗することがある意味である。', isTrue: true, hallucination: '「猿も木から落ちる」は誰でも努力すれば上達する意味である。', explanation: '熟練者でも油断すれば失敗するたとえです。' },
-      { id: 'W003', genre: '言葉・ことわざ', level: 2, statement: '「役不足」は本来、力量に対して役目が軽すぎる意味である。', isTrue: true, hallucination: '「役不足」は本来、実力が足りず役目を果たせない意味である。', explanation: '本来の辞書的意味は「役目が軽すぎる」側です。「力不足」と混同されやすい語です。' },
+      { id: 'W003', genre: '言葉・ことわざ', level: 1, statement: '「猿も木から落ちる」は名人でも失敗することがある意味である。', isTrue: true, hallucination: '「猿も木から落ちる」は誰でも努力すれば上達する意味である。', explanation: '熟練者でも油断すれば失敗するたとえです。' },
       { id: 'W004', genre: '言葉・ことわざ', level: 2, statement: '「漁夫の利」は当事者同士が争う隙に第三者が得をすることである。', isTrue: true, hallucination: '「漁夫の利」は当事者同士が協力して全員が得をすることである。', explanation: '『戦国策』の故事に由来し、争いの隙に第三者が利益を得る意味です。' },
       { id: 'W005', genre: '言葉・ことわざ', level: 2, statement: '「ゲシュタルト崩壊」は漢字を書き忘れる病気のことである。', isTrue: false, hallucination: '「ゲシュタルト崩壊」は漢字を書き忘れる病気のことである。', explanation: '見慣れた文字や図形の意味が急にわからなくなる知覚現象です。病気ではありません。' },
       { id: 'W006', genre: '言葉・ことわざ', level: 3, statement: '「姑息」は本来、一時しのぎやごまかしを意味する。', isTrue: true, hallucination: '「姑息」は本来、計画的で用意周到なことを意味する。', explanation: '原義は「一時しのぎ」です。現代では「卑怯」の意味でも使われがちです。' },
@@ -881,11 +886,9 @@
       { id: 'W008', genre: '言葉・ことわざ', level: 3, statement: '「情けは人の為ならず」は他人に親切にすべきではないという意味である。', isTrue: false, hallucination: '「情けは人の為ならず」は他人に親切にすべきではないという意味である。', explanation: '巡り巡って自分に返ってくるため、親切にすべきだという教えです。' },
       { id: 'W009', genre: '言葉・ことわざ', level: 4, statement: '「推敲」は唐の詩人・賈島の故事に由来する語である。', isTrue: true, hallucination: '「推敲」は江戸時代の俳諧師・松尾芭蕉が作った語である。', explanation: '「推す」と「敲く」のどちらが良いか悩んだ唐の詩人・賈島の逸話に由来します。' },
       { id: 'W010', genre: '言葉・ことわざ', level: 4, statement: '「矛盾」は中国古典の盾と矛の説話に由来する。', isTrue: true, hallucination: '「矛盾」は古代ギリシャの論理学書に由来する。', explanation: '中国古典『韓非子』の「どんな盾も突き通す矛と、どんな矛も防ぐ盾」の説話が由来です。' },
-
       // 生き物
-      { id: 'A001', genre: '生き物', level: 1, statement: 'キリンの首の骨の数は、人間と同じく7個である。', isTrue: true, hallucination: 'キリンの首の骨の数は、人間の2倍の14個である。', explanation: '哺乳類の多くと同じく頸椎は7個です。1つひとつの骨が長く伸びています。' },
-      { id: 'A002', genre: '生き物', level: 1, statement: 'クジラは魚類ではなく哺乳類である。', isTrue: true, hallucination: 'クジラはエラ呼吸をする大型の魚類である。', explanation: '肺呼吸を行い、乳で子を育てる哺乳類です。' },
-      { id: 'A003', genre: '生き物', level: 2, statement: 'フラミンゴは生まれた時から鮮やかなピンク色である。', isTrue: false, hallucination: 'フラミンゴは生まれた時から鮮やかなピンク色である。', explanation: 'ひなは白や灰色で、餌に含まれる色素（アスタキサンチンなど）でピンク色になります。' },
+      { id: 'A001', genre: '生き物', level: 1, statement: 'クジラは魚類ではなく哺乳類である。', isTrue: true, hallucination: 'クジラはエラ呼吸をする大型の魚類である。', explanation: '肺呼吸を行い、乳で子を育てる哺乳類です。' },
+      { id: 'A002', genre: '生き物', level: 2, statement: 'フラミンゴは生まれた時から鮮やかなピンク色である。', isTrue: false, hallucination: 'フラミンゴは生まれた時から鮮やかなピンク色である。', explanation: 'ひなは白や灰色で、餌に含まれる色素（アスタキサンチンなど）でピンク色になります。' },
       { id: 'A004', genre: '生き物', level: 2, statement: 'コアラはユーカリの葉を主食とする有袋類である。', isTrue: true, hallucination: 'コアラはユーカリの葉を主食とする霊長類である。', explanation: 'お腹に袋を持つオーストラリア原産の有袋類です。' },
       { id: 'A005', genre: '生き物', level: 2, statement: 'ペンギンは南半球に生息する鳥類の仲間である。', isTrue: true, hallucination: 'ペンギンは北極圏を中心に生息する鳥類である。', explanation: '主に南半球に生息する、水中を泳ぐことに特化した鳥類です。' },
       { id: 'A006', genre: '生き物', level: 3, statement: 'タコの心臓は1つしかなく、血液は赤色である。', isTrue: false, hallucination: 'タコの心臓は1つしかなく、血液は赤色である。', explanation: 'タコの心臓は3つあり、銅を含むヘモシアニンにより血液は青色です。' },
@@ -893,7 +896,6 @@
       { id: 'A008', genre: '生き物', level: 3, statement: 'カモノハシは卵を産む哺乳類である。', isTrue: true, hallucination: 'カモノハシは卵を産む両生類である。', explanation: '単孔類に属し、卵を産んで母乳で子を育てる珍しい哺乳類です。' },
       { id: 'A009', genre: '生き物', level: 4, statement: 'ナマケモノは代謝が非常に低く、消化に数週間かかることがある。', isTrue: true, hallucination: 'ナマケモノは代謝が非常に高く、1日に体重の半分以上を食べる。', explanation: '省エネ型の生活に適応しており、胃の中の葉の消化に数週間かかることもあります。' },
       { id: 'A010', genre: '生き物', level: 4, statement: 'コウモリは鳥類に分類されるため羽毛を持つ。', isTrue: false, hallucination: 'コウモリは鳥類に分類されるため羽毛を持つ。', explanation: 'コウモリは皮膚が伸びた翼膜を持つ哺乳類です。' },
-
       // エンタメ
       { id: 'E001', genre: 'エンタメ', level: 1, statement: '標準的なピアノの鍵盤数は88鍵である。', isTrue: true, hallucination: '標準的なピアノの鍵盤数は76鍵である。', explanation: '白鍵52・黒鍵36の計88鍵が標準的です。' },
       { id: 'E002', genre: 'エンタメ', level: 1, statement: '映画のフィルムは静止画を連続再生して動きを見せる。', isTrue: true, hallucination: '一般的な映画は1秒間に6コマの静止画で上映される。', explanation: '一般的な映画は1秒間に24コマの静止画を連続再生し、残像効果で動きに見せます。' },
@@ -906,6 +908,24 @@
       { id: 'E009', genre: 'エンタメ', level: 4, statement: '52枚のトランプは7回リフルシャッフルすると混ざりやすいとされる。', isTrue: true, hallucination: '52枚のトランプは3回リフルシャッフルすると完全に混ざるとされる。', explanation: '確率論の研究では、約7回のリフルシャッフルで十分にランダム化される目安が示されています。' },
       { id: 'E010', genre: 'エンタメ', level: 4, statement: 'オーケストラでチューニングの基準音にA（ラ）が使われることが多い。', isTrue: true, hallucination: 'オーケストラでチューニングの基準音にC（ド）が使われることが多い。', explanation: '一般的に440Hz〜442HzのA（ラ）の音が基準として広く使われます。' },
     ];
+
+    // GASから最新DBを読み込む（設定されている場合）
+    async function syncExternalDB() {
+      if (!GAS_DB_URL) return;
+      try {
+        const res = await fetch(GAS_DB_URL);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data.tutorial) && data.tutorial.length >= 5) {
+          TUTORIAL_DB = data.tutorial;
+        }
+        if (Array.isArray(data.questions) && data.questions.length > 0) {
+          MAIN_DB = data.questions;
+        }
+      } catch (_) {
+        // 通信エラー時は内蔵DBでそのまま続行
+      }
+    }
 
     function formatJapanesePhraseBreaks(text) {
       const raw = String(text || '');
@@ -929,10 +949,21 @@
       return arr;
     }
 
+    function drawTutorialQuestions() {
+      return shuffleArray(TUTORIAL_DB).slice(0, INTRO_ROUND_SIZE).map((item) => ({
+        id: item.id,
+        genre: item.genre,
+        level: item.level || 1,
+        statement: formatJapanesePhraseBreaks(item.statement),
+        isTrue: Boolean(item.isTrue),
+        explanation: formatJapanesePhraseBreaks(item.explanation),
+      }));
+    }
+
     function drawRoundQuestions(count = STANDARD_ROUND_SIZE, genreFilter = null) {
       const source = genreFilter
-        ? BUILTIN_DB.filter((q) => q.genre === genreFilter)
-        : BUILTIN_DB;
+        ? MAIN_DB.filter((q) => q.genre === genreFilter)
+        : MAIN_DB;
       const picked = shuffleArray(source).slice(0, count);
 
       let falseCount = 0;
@@ -960,7 +991,7 @@
       });
     }
 
-    let QUESTIONS = drawRoundQuestions(INTRO_ROUND_SIZE);
+    let QUESTIONS = drawTutorialQuestions();
 
     const els = {
       appFrame: document.getElementById('app-frame'),
@@ -1228,10 +1259,9 @@
 
     els.startIntroBtn.addEventListener('click', () => {
       els.introScreen.classList.add('hidden');
-      startNewRound(INTRO_ROUND_SIZE, null);
+      startTutorialRound();
     });
 
-    // ホーム画面のボタン操作
     els.homeRandomPlayBtn.addEventListener('click', () => {
       els.homeScreen.classList.add('hidden');
       startNewRound(STANDARD_ROUND_SIZE, null);
@@ -1452,14 +1482,21 @@
       openNameSetup(true);
     });
 
+    // 連続バッジ：2連続ごとに色・光が段階アップ（1-2 / 3-4 / 5-6 / 7-8 / 9+）
     function updateStreakBadge(streak, animate = false) {
       const base = 'inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[13px] font-black tracking-tight tabular-nums transition-all duration-200';
       let styleClass = 'bg-slate-100 text-slate-500 border border-slate-200';
-      if (streak === 1) styleClass = 'bg-emerald-500 text-white shadow-[0_3px_10px_rgba(16,185,129,0.38)]';
-      else if (streak === 2) styleClass = 'bg-gradient-to-r from-teal-500 to-sky-500 text-white shadow-[0_4px_12px_rgba(14,165,233,0.42)]';
-      else if (streak === 3) styleClass = 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-[0_4px_16px_rgba(245,158,11,0.55)]';
-      else if (streak === 4) styleClass = 'bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 text-white shadow-[0_4px_20px_rgba(244,63,94,0.65)]';
-      else if (streak >= 5) styleClass = 'bg-gradient-to-r from-amber-400 via-fuchsia-500 to-indigo-600 text-white streak-glow';
+      if (streak >= 1 && streak <= 2) {
+        styleClass = 'bg-emerald-500 text-white shadow-[0_3px_10px_rgba(16,185,129,0.38)]';
+      } else if (streak >= 3 && streak <= 4) {
+        styleClass = 'bg-gradient-to-r from-teal-500 to-sky-500 text-white shadow-[0_4px_12px_rgba(14,165,233,0.42)]';
+      } else if (streak >= 5 && streak <= 6) {
+        styleClass = 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-[0_4px_16px_rgba(245,158,11,0.55)]';
+      } else if (streak >= 7 && streak <= 8) {
+        styleClass = 'bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 text-white shadow-[0_4px_20px_rgba(244,63,94,0.65)]';
+      } else if (streak >= 9) {
+        styleClass = 'bg-gradient-to-r from-amber-400 via-fuchsia-500 to-indigo-600 text-white streak-glow';
+      }
       els.streakBadge.className = `${base} ${styleClass}`;
       els.streakBadge.textContent = `${streak}連続`;
       if (animate && streak > 0) {
@@ -1510,22 +1547,23 @@
       setTimeout(() => els.ribbonLayer.classList.add('hidden'), 960);
     }
 
+    // 10問に合わせて2連続ごとにモーション変化（1-2 / 3-4 / 5-6 / 7-8 / 9+）
     function triggerStreakCelebration(streak) {
-      if (streak === 1) {
-        triggerRibbon('正解！', 'bg-emerald-500 text-2xl');
-      } else if (streak === 2) {
-        triggerRibbon('2連続正解！', 'bg-gradient-to-r from-teal-500 to-sky-500 text-2xl shadow-[0_0_20px_rgba(14,165,233,0.45)]');
-        spawnConfetti(14, ['#14B8A6', '#0EA5E9', '#38BDF8', '#FFFFFF']);
-      } else if (streak === 3) {
-        triggerRibbon('3連続正解！', 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 text-[26px] shadow-[0_0_28px_rgba(245,158,11,0.6)]');
-        spawnConfetti(28, ['#F59E0B', '#F97316', '#FDE047', '#FFFFFF']);
-      } else if (streak === 4) {
-        triggerRibbon('4連続正解!!', 'bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 text-[28px] shadow-[0_0_34px_rgba(244,63,94,0.65)]');
-        spawnConfetti(42, ['#F43F5E', '#EC4899', '#FB923C', '#FACC15', '#FFFFFF']);
+      if (streak <= 2) {
+        triggerRibbon(streak === 1 ? '正解！' : '2連続正解！', 'bg-emerald-500 text-2xl');
+      } else if (streak <= 4) {
+        triggerRibbon(`${streak}連続正解！`, 'bg-gradient-to-r from-teal-500 to-sky-500 text-2xl shadow-[0_0_20px_rgba(14,165,233,0.45)]');
+        spawnConfetti(16, ['#14B8A6', '#0EA5E9', '#38BDF8', '#FFFFFF']);
+      } else if (streak <= 6) {
+        triggerRibbon(`${streak}連続正解！`, 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 text-[26px] shadow-[0_0_28px_rgba(245,158,11,0.6)]');
+        spawnConfetti(30, ['#F59E0B', '#F97316', '#FDE047', '#FFFFFF']);
+      } else if (streak <= 8) {
+        triggerRibbon(`${streak}連続正解!!`, 'bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 text-[28px] shadow-[0_0_34px_rgba(244,63,94,0.65)]');
+        spawnConfetti(45, ['#F43F5E', '#EC4899', '#FB923C', '#FACC15', '#FFFFFF']);
         triggerFrameEffect('light');
       } else {
         triggerRibbon(`${streak}連続正解!!!`, 'bg-gradient-to-r from-amber-400 via-fuchsia-500 to-indigo-600 text-[30px] shadow-[0_0_44px_rgba(217,70,239,0.75)]');
-        spawnConfetti(65, ['#FACC15', '#F43F5E', '#D946EF', '#6366F1', '#38BDF8', '#FFFFFF']);
+        spawnConfetti(68, ['#FACC15', '#F43F5E', '#D946EF', '#6366F1', '#38BDF8', '#FFFFFF']);
         triggerFrameEffect('strong');
       }
     }
@@ -1600,6 +1638,22 @@
         els.dots.appendChild(dot);
       });
       els.progressLabel.textContent = `${state.index + 1} / ${len}`;
+    }
+
+    function startTutorialRound() {
+      stopTimers();
+      state.currentRoundSize = INTRO_ROUND_SIZE;
+      state.currentGenreFilter = null;
+      QUESTIONS = drawTutorialQuestions();
+      state.index = 0;
+      state.answered = false;
+      state.userAnswer = null;
+      state.score = 0;
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.results = [];
+      updateStreakBadge(0, false);
+      renderQuestion();
     }
 
     function startNewRound(count = STANDARD_ROUND_SIZE, genreFilter = null) {
@@ -1834,6 +1888,7 @@
     });
 
     function startSplashAndBoot() {
+      syncExternalDB();
       updateStreakBadge(0, false);
       applyPlayerNameToUI(state.playerName);
       applyPlayerAvatarToUI(state.avatarId);
