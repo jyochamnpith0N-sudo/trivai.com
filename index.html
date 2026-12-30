@@ -275,8 +275,8 @@
         </button>
       </div>
 
-      <div class="flex-1 flex flex-col items-center justify-center gap-5 -mt-2">
-        <div class="flex flex-col items-center gap-3">
+      <div class="flex-1 flex flex-col items-center justify-center gap-3.5 -mt-2">
+        <div class="flex flex-col items-center gap-2.5">
           <button id="home-avatar-btn" type="button" title="タップしてキャラクターを変更" class="w-36 h-36 rounded-[34px] bg-white border-[3px] border-blue-200 shadow-[0_14px_34px_rgba(37,99,235,0.16)] overflow-hidden p-1 hover:border-blue-500 active:scale-95 transition">
             <img id="home-player-img" src="./detective.jpeg" alt="プレイヤーアイコン" class="w-full h-full object-cover rounded-[28px] select-none pointer-events-none" />
           </button>
@@ -303,24 +303,24 @@
         </div>
       </div>
 
-      <div class="w-full space-y-2.5 pt-4">
+      <div class="w-full space-y-2.5 pt-3">
         <div class="grid grid-cols-2 gap-2.5">
-          <button id="home-genre-play-btn" type="button" class="btn-secondary py-3.5 px-3 rounded-[20px] font-black text-[14px] tracking-wide active:scale-[0.98] transition flex items-center justify-center gap-2">
+          <button id="home-genre-play-btn" type="button" class="btn-secondary py-3 px-3 rounded-[22px] font-black text-[13.5px] tracking-wide active:scale-[0.98] transition flex flex-col items-center justify-center gap-1.5">
             <!-- 分野別：4マス角丸グリッド -->
-            <svg class="w-5 h-5 shrink-0 opacity-95" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.25" />
-              <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
-              <rect x="3.5" y="13.5" width="7" height="7" rx="2" />
-              <rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.25" />
+            <svg class="w-8 h-8 shrink-0 drop-shadow-sm" viewBox="0 0 40 40" fill="none">
+              <rect x="4" y="4" width="14" height="14" rx="4" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="2.6" />
+              <rect x="22" y="4" width="14" height="14" rx="4" stroke="currentColor" stroke-width="2.6" />
+              <rect x="4" y="22" width="14" height="14" rx="4" stroke="currentColor" stroke-width="2.6" />
+              <rect x="22" y="22" width="14" height="14" rx="4" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="2.6" />
             </svg>
             <span>分野別10問</span>
           </button>
-          <button id="home-random-play-btn" type="button" class="btn-primary py-3.5 px-3 rounded-[20px] font-black text-[14px] tracking-wide active:scale-[0.98] transition flex items-center justify-center gap-2">
+          <button id="home-random-play-btn" type="button" class="btn-primary py-3 px-3 rounded-[22px] font-black text-[13.5px] tracking-wide active:scale-[0.98] transition flex flex-col items-center justify-center gap-1.5">
             <!-- ランダム：オシャレな「？」バッジ -->
-            <svg class="w-5 h-5 shrink-0 opacity-95" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.18" />
-              <path d="M9.4 9.2a2.6 2.6 0 1 1 3.7 2.4c-.7.35-1.1.9-1.1 1.7v.3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
-              <circle cx="12" cy="16.9" r="1.25" fill="currentColor" />
+            <svg class="w-8 h-8 shrink-0 drop-shadow-sm" viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="16" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.6" />
+              <path d="M15.4 15.2a4.6 4.6 0 1 1 6.6 4.2c-1.2.6-2 1.6-2 3v.6" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+              <circle cx="20" cy="28.8" r="2.1" fill="currentColor" />
             </svg>
             <span>ランダム10問</span>
           </button>
@@ -577,7 +577,6 @@
     const TIME_LIMIT_SEC = 10;
     const LOAD_DURATION_MS = 2200;
 
-    // ランキングスコア計算（解いた問題数 × 正答率 × 最高連続傾斜）
     function calcRankingScore(totalQ, totalCorrect, maxStreak) {
       if (!totalQ || totalQ <= 0) return 0;
       const accuracy = totalCorrect / totalQ;
@@ -585,7 +584,6 @@
       return Math.round(totalQ * accuracy * streakMultiplier * 10);
     }
 
-    // 効果音エンジン（Web Audio API：ピンポン／ぶぶー）
     let audioCtx = null;
     function getAudioCtx() {
       const AC = window.AudioContext || window.webkitAudioContext;
@@ -1026,7 +1024,6 @@
     els.closeGenreBtn.addEventListener('click', () => els.genreModal.classList.add('hidden'));
     els.genreModal.addEventListener('click', (e) => { if (e.target === els.genreModal) els.genreModal.classList.add('hidden'); });
 
-    // ランキング描画（解いた問題数 × 正答率 × 最高連続正解数の傾斜）
     els.homeRankingBtn.addEventListener('click', () => {
       const s = state.stats;
       const entries = [
@@ -1407,7 +1404,6 @@
       state.results = [];
       updateStreakBadge(0, false);
       renderQuestion();
-      // 通信は裏側でだけ実行（次のラウンド用に最新化・待ち時間ゼロ）
       syncExternalDB(true);
     }
 
