@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-title" content="とりびあい" />
   <!-- iPhoneでホーム画面から開いたときにブラウザのバーを隠す -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#F6F7F9" />
+  <meta name="theme-color" content="#EFF6FF" />
   <!-- 画像の事前プリロード（ラグ対策） -->
   <link rel="preload" as="image" href="./sei.PNG" />
   <link rel="preload" as="image" href="./arm.PNG" />
@@ -25,11 +25,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-canvas: #F4F5F7;
+      --bg-canvas: #F5F7FC;
       --bg-card: #FFFFFF;
-      --ink-primary: #1E2430;
-      --ink-muted: #6B7280;
-      --line-soft: #E5E7EB;
+      --ink-primary: #1E293B;
+      --ink-muted: #64748B;
+      --line-soft: #DCE4F2;
+      --brand-blue: #2563EB;
+      --brand-indigo: #4F46E5;
+      --brand-star: #F59E0B;
     }
 
     * {
@@ -38,12 +41,25 @@
     }
 
     html, body {
-      background-color: #E9ECEF;
+      background: linear-gradient(160deg, #E0ECFF 0%, #F7F5EE 55%, #EBF2FF 100%);
       color: var(--ink-primary);
       font-family: 'Noto Sans JP', 'Inter', sans-serif;
       overflow-x: hidden;
       overscroll-behavior-y: none;
       -webkit-text-size-adjust: 100%;
+    }
+
+    .app-bg {
+      background: linear-gradient(180deg, #EFF6FF 0%, #F8FAFC 45%, #FFFBEB 100%);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.05);
     }
 
     @keyframes seiBreath {
@@ -165,19 +181,19 @@
 <body class="min-h-screen flex items-center justify-center sm:p-4">
   <div
     id="app-frame"
-    class="w-full max-w-[420px] h-[100dvh] sm:h-[min(820px,92dvh)] bg-[#F6F7F9] sm:rounded-[34px] sm:shadow-[0_24px_60px_rgba(15,23,42,0.14)] sm:border sm:border-white/80 flex flex-col relative overflow-hidden"
+    class="app-bg w-full max-w-[420px] h-[100dvh] sm:h-[min(820px,92dvh)] sm:rounded-[34px] sm:shadow-[0_24px_60px_rgba(37,99,235,0.16)] sm:border sm:border-white/90 flex flex-col relative overflow-hidden"
   >
     <!-- 起動画面（スプラッシュ / now loading） -->
     <div
       id="splash-screen"
-      class="absolute inset-0 z-50 bg-[#F6F7F9] flex flex-col items-center justify-center px-8 py-12 transition-opacity duration-500"
+      class="app-bg absolute inset-0 z-50 flex flex-col items-center justify-center px-8 py-12 transition-opacity duration-500"
     >
       <div class="w-full flex flex-col items-center gap-8">
-        <h1 class="text-[36px] font-black tracking-[0.06em] text-[var(--ink-primary)] leading-none">
+        <h1 class="text-[38px] font-black tracking-[0.06em] bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent leading-none">
           とりびあい
         </h1>
 
-        <div class="w-40 h-40 rounded-[32px] bg-white border border-[var(--line-soft)] shadow-[0_8px_24px_rgba(15,23,42,0.06)] flex items-center justify-center p-3 overflow-hidden">
+        <div class="w-40 h-40 rounded-[32px] bg-white border-2 border-blue-200/80 shadow-[0_12px_32px_rgba(37,99,235,0.14)] flex items-center justify-center p-3 overflow-hidden">
           <img
             id="splash-sei-img"
             src="./sei.PNG"
@@ -190,15 +206,15 @@
 
         <div class="w-full max-w-[260px] space-y-2.5 mt-1">
           <div class="flex items-center justify-between px-0.5">
-            <span id="loading-label" class="text-xs font-extrabold tracking-[0.08em] text-[var(--ink-muted)] loading-pulse">
+            <span id="loading-label" class="text-xs font-extrabold tracking-[0.08em] text-blue-600 loading-pulse">
               now loading...
             </span>
-            <span id="loading-percent" class="text-xs font-mono font-bold text-[var(--ink-primary)] tabular-nums">
+            <span id="loading-percent" class="text-xs font-mono font-bold text-indigo-700 tabular-nums">
               0%
             </span>
           </div>
-          <div class="w-full h-2 rounded-full bg-slate-200 overflow-hidden">
-            <div id="loading-bar" class="h-full w-0 bg-[var(--ink-primary)] transition-[width] duration-75 ease-linear rounded-full"></div>
+          <div class="w-full h-2.5 rounded-full bg-blue-100 overflow-hidden">
+            <div id="loading-bar" class="h-full w-0 bg-gradient-to-r from-blue-500 via-indigo-500 to-amber-400 transition-[width] duration-75 ease-linear rounded-full"></div>
           </div>
         </div>
       </div>
@@ -207,10 +223,10 @@
     <!-- 初回ユーザー名入力画面（変更は1回のみ） -->
     <div
       id="name-setup-screen"
-      class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-7 py-10 overflow-y-auto"
+      class="app-bg hidden absolute inset-0 z-40 flex flex-col items-center justify-center px-7 py-10 overflow-y-auto"
     >
-      <div class="w-full bg-white border border-[var(--line-soft)] rounded-[28px] p-6 shadow-[0_10px_30px_rgba(15,23,42,0.06)] flex flex-col items-center gap-5 my-auto">
-        <div class="w-24 h-24 rounded-[24px] bg-[#F6F7F9] border border-[var(--line-soft)] flex items-center justify-center p-2 overflow-hidden">
+      <div class="w-full bg-white border border-blue-100 rounded-[28px] p-6 shadow-[0_14px_34px_rgba(37,99,235,0.1)] flex flex-col items-center gap-5 my-auto">
+        <div class="w-24 h-24 rounded-[24px] bg-blue-50 border border-blue-200/70 flex items-center justify-center p-2 overflow-hidden">
           <img
             src="./sei.PNG"
             alt="星（せい）"
@@ -218,7 +234,7 @@
           />
         </div>
         <div class="text-center space-y-1">
-          <h2 id="name-setup-title" class="text-xl font-black tracking-tight text-[var(--ink-primary)]">はじめまして！</h2>
+          <h2 id="name-setup-title" class="text-xl font-black tracking-tight text-blue-700">はじめまして！</h2>
           <p id="name-setup-desc" class="text-xs text-[var(--ink-muted)] leading-relaxed">
             対戦に使うプレイヤー名を入力してね<br />（ユーザー名はあと1回のみ変更できます）
           </p>
@@ -229,12 +245,12 @@
             type="text"
             maxlength="12"
             placeholder="例：じょっちゃん"
-            class="w-full rounded-2xl border border-[var(--line-soft)] bg-[var(--bg-canvas)] px-4 py-3 text-[16px] font-bold text-center text-[var(--ink-primary)] focus:outline-none focus:border-[var(--ink-primary)] transition"
+            class="w-full rounded-2xl border-2 border-blue-100 bg-blue-50/40 px-4 py-3 text-[16px] font-bold text-center text-[var(--ink-primary)] focus:outline-none focus:border-blue-500 focus:bg-white transition"
           />
           <button
             id="start-with-name-btn"
             type="button"
-            class="w-full py-3 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition"
+            class="btn-primary w-full py-3 rounded-2xl font-extrabold text-sm active:scale-[0.99] transition"
           >
             キャラクターを選ぶ
           </button>
@@ -245,39 +261,38 @@
     <!-- キャラクター（アイコン）選択画面（6枚を横2×縦3でちょうど収まるサイズ） -->
     <div
       id="avatar-setup-screen"
-      class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-4 py-4 overflow-y-auto"
+      class="app-bg hidden absolute inset-0 z-40 flex flex-col items-center justify-center px-4 py-4 overflow-y-auto"
     >
-      <div class="w-full max-w-[348px] bg-white border border-[var(--line-soft)] rounded-[28px] p-5 shadow-[0_10px_30px_rgba(15,23,42,0.06)] flex flex-col items-center gap-3.5 my-auto">
+      <div class="w-full max-w-[348px] bg-white border border-blue-100 rounded-[28px] p-5 shadow-[0_14px_34px_rgba(37,99,235,0.1)] flex flex-col items-center gap-3.5 my-auto">
         <div class="text-center space-y-1">
-          <h2 class="text-[19px] font-black tracking-tight text-[var(--ink-primary)]">キャラクターを選ぼう</h2>
+          <h2 class="text-[19px] font-black tracking-tight text-blue-700">キャラクターを選ぼう</h2>
           <p class="text-xs text-[var(--ink-muted)]">あとからでも選び直せます</p>
         </div>
 
         <div id="avatar-grid" class="w-full grid grid-cols-2 gap-3"></div>
 
         <p class="text-xs text-[var(--ink-muted)]">
-          選択中：<span id="avatar-selected-label" class="font-bold text-[var(--ink-primary)]">探偵</span>
+          選択中：<span id="avatar-selected-label" class="font-extrabold text-blue-700">探偵</span>
         </p>
 
         <button
           id="confirm-avatar-btn"
           type="button"
-          class="w-full py-3 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition"
+          class="btn-primary w-full py-3 rounded-2xl font-extrabold text-sm active:scale-[0.99] transition"
         >
           次へ
         </button>
       </div>
     </div>
 
-    <!-- ゲーム概要の説明画面（セリフの先頭が画面の真ん中あたりに来るバランス） -->
+    <!-- ゲーム概要の説明画面 -->
     <div
       id="intro-screen"
-      class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-5 py-8 overflow-y-auto"
+      class="app-bg hidden absolute inset-0 z-40 flex flex-col items-center justify-center px-5 py-8 overflow-y-auto"
     >
       <div class="w-full flex flex-col items-center gap-6 pt-6 my-auto">
-        <!-- せい（腕組み） -->
         <div class="relative flex flex-col items-center">
-          <div class="w-56 h-56 rounded-[36px] bg-white border border-[var(--line-soft)] shadow-[0_14px_34px_rgba(15,23,42,0.08)] flex items-center justify-center p-3 overflow-hidden">
+          <div class="w-56 h-56 rounded-[36px] bg-white border-2 border-amber-200 shadow-[0_16px_36px_rgba(245,158,11,0.16)] flex items-center justify-center p-3 overflow-hidden">
             <img
               id="intro-sei-img"
               src="./arm.PNG"
@@ -285,13 +300,12 @@
               class="w-full h-full object-contain select-none pointer-events-none sei-breath"
             />
           </div>
-          <span class="-mt-3 px-4 py-1 rounded-full bg-[var(--ink-primary)] text-white text-[11px] font-black tracking-wider shadow-md">
+          <span class="-mt-3 px-4 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-white text-[11px] font-black tracking-wider shadow-md">
             星（せい）
           </span>
         </div>
 
-        <!-- セリフ欄 -->
-        <div class="w-full bg-white border border-[var(--line-soft)] rounded-[28px] p-6 shadow-[0_10px_28px_rgba(15,23,42,0.06)] space-y-5">
+        <div class="w-full bg-white border border-blue-100 rounded-[28px] p-6 shadow-[0_14px_34px_rgba(37,99,235,0.1)] space-y-5">
           <p class="text-[15px] font-bold leading-[2] text-[var(--ink-primary)] text-center">
             僕はAIの星(せい)だよ。<br />
             僕が出す雑学が本当か嘘かを<br />
@@ -299,17 +313,16 @@
             まずは5問チャレンジしよう！
           </p>
 
-          <!-- ミニルールチップ -->
           <div class="flex items-center justify-center gap-2">
-            <span class="px-3 py-1 rounded-full bg-[#F6F7F9] border border-[var(--line-soft)] text-[11px] font-bold text-[var(--ink-muted)]">1問10秒</span>
-            <span class="px-3 py-1 rounded-full bg-[#F6F7F9] border border-[var(--line-soft)] text-[11px] font-bold text-[var(--ink-muted)]">真・偽の2択</span>
-            <span class="px-3 py-1 rounded-full bg-[#F6F7F9] border border-[var(--line-soft)] text-[11px] font-bold text-[var(--ink-muted)]">全5問</span>
+            <span class="px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-[11px] font-bold text-blue-700">1問10秒</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-700">真・偽の2択</span>
+            <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-700">全5問</span>
           </div>
 
           <button
             id="start-intro-btn"
             type="button"
-            class="w-full py-3.5 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition shadow-[0_6px_16px_rgba(30,36,48,0.18)]"
+            class="btn-primary w-full py-3.5 rounded-2xl font-extrabold text-sm active:scale-[0.99] transition"
           >
             5問チャレンジをはじめる
           </button>
@@ -320,28 +333,28 @@
     <!-- ホーム画面 -->
     <div
       id="home-screen"
-      class="hidden absolute inset-0 z-30 bg-[#F6F7F9] flex flex-col px-5 pt-6 pb-6 overflow-y-auto"
+      class="app-bg hidden absolute inset-0 z-30 flex flex-col px-5 pt-6 pb-6 overflow-y-auto"
     >
-      <!-- トップバー -->
       <div class="flex items-center justify-between mb-2">
-        <span class="text-[18px] font-black tracking-[0.04em] text-[var(--ink-primary)]">とりびあい</span>
+        <span class="text-[20px] font-black tracking-[0.04em] bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+          とりびあい
+        </span>
         <button
           id="home-profile-btn"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[var(--line-soft)] text-[11px] font-extrabold text-[var(--ink-primary)] shadow-[0_2px_8px_rgba(15,23,42,0.04)] active:scale-95 transition"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-blue-200 text-[11px] font-extrabold text-blue-700 shadow-[0_2px_8px_rgba(37,99,235,0.08)] active:scale-95 transition"
         >
           プロフィール
         </button>
       </div>
 
-      <!-- 中央プロフィールエリア（キャラが真ん中より少し上、その下にプレイヤーネーム） -->
       <div class="flex-1 flex flex-col items-center justify-center gap-5 -mt-4">
         <div class="flex flex-col items-center gap-3">
           <button
             id="home-avatar-btn"
             type="button"
             title="タップしてキャラクターを変更"
-            class="w-36 h-36 rounded-[34px] bg-white border-2 border-[var(--line-soft)] shadow-[0_12px_32px_rgba(15,23,42,0.08)] overflow-hidden p-1 hover:border-[var(--ink-primary)] active:scale-95 transition"
+            class="w-36 h-36 rounded-[34px] bg-white border-[3px] border-blue-200 shadow-[0_14px_34px_rgba(37,99,235,0.16)] overflow-hidden p-1 hover:border-blue-500 active:scale-95 transition"
           >
             <img
               id="home-player-img"
@@ -360,35 +373,33 @@
             >
               あなた
             </button>
-            <span id="home-avatar-label" class="px-3 py-0.5 rounded-full bg-white border border-[var(--line-soft)] text-[11px] font-bold text-[var(--ink-muted)]">
+            <span id="home-avatar-label" class="px-3 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-extrabold text-amber-700">
               探偵
             </span>
           </div>
         </div>
 
-        <!-- 戦績ミニカード -->
         <div class="w-full grid grid-cols-3 gap-2.5">
-          <div class="bg-white border border-[var(--line-soft)] rounded-[20px] py-3 px-2 text-center shadow-[0_4px_14px_rgba(15,23,42,0.04)]">
-            <p class="text-[10px] font-bold text-[var(--ink-muted)]">正答率</p>
+          <div class="bg-white border border-blue-100 rounded-[20px] py-3 px-2 text-center shadow-[0_4px_14px_rgba(37,99,235,0.06)]">
+            <p class="text-[10px] font-bold text-blue-600">正答率</p>
             <p id="stat-accuracy" class="text-[18px] font-black text-[var(--ink-primary)] tabular-nums mt-0.5">0%</p>
           </div>
-          <div class="bg-white border border-[var(--line-soft)] rounded-[20px] py-3 px-2 text-center shadow-[0_4px_14px_rgba(15,23,42,0.04)]">
-            <p class="text-[10px] font-bold text-[var(--ink-muted)]">最高連続</p>
+          <div class="bg-white border border-amber-200/80 rounded-[20px] py-3 px-2 text-center shadow-[0_4px_14px_rgba(245,158,11,0.08)]">
+            <p class="text-[10px] font-bold text-amber-600">最高連続</p>
             <p id="stat-max-streak" class="text-[18px] font-black text-[var(--ink-primary)] tabular-nums mt-0.5">0問</p>
           </div>
-          <div class="bg-white border border-[var(--line-soft)] rounded-[20px] py-3 px-2 text-center shadow-[0_4px_14px_rgba(15,23,42,0.04)]">
-            <p class="text-[10px] font-bold text-[var(--ink-muted)]">累計正解</p>
+          <div class="bg-white border border-emerald-200/80 rounded-[20px] py-3 px-2 text-center shadow-[0_4px_14px_rgba(16,185,129,0.08)]">
+            <p class="text-[10px] font-bold text-emerald-600">累計正解</p>
             <p id="stat-total-correct" class="text-[18px] font-black text-[var(--ink-primary)] tabular-nums mt-0.5">0問</p>
           </div>
         </div>
       </div>
 
-      <!-- 下部アクション -->
       <div class="w-full space-y-2.5 pt-4">
         <button
           id="home-play-btn"
           type="button"
-          class="w-full py-4 rounded-[22px] font-black text-[15px] tracking-wide bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition shadow-[0_8px_22px_rgba(30,36,48,0.2)]"
+          class="btn-primary w-full py-4 rounded-[22px] font-black text-[15px] tracking-wide active:scale-[0.99] transition"
         >
           5問チャレンジを遊ぶ
         </button>
@@ -396,14 +407,14 @@
           <button
             id="home-change-avatar-btn"
             type="button"
-            class="py-3 rounded-[18px] font-extrabold text-xs bg-white border border-[var(--line-soft)] text-[var(--ink-primary)] hover:border-slate-400 active:scale-[0.98] transition"
+            class="py-3 rounded-[18px] font-extrabold text-xs bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 active:scale-[0.98] transition"
           >
             キャラ変更
           </button>
           <button
             id="home-open-intro-btn"
             type="button"
-            class="py-3 rounded-[18px] font-extrabold text-xs bg-white border border-[var(--line-soft)] text-[var(--ink-primary)] hover:border-slate-400 active:scale-[0.98] transition"
+            class="py-3 rounded-[18px] font-extrabold text-xs bg-white border border-amber-200 text-amber-700 hover:bg-amber-50 active:scale-[0.98] transition"
           >
             ルール説明
           </button>
@@ -416,39 +427,39 @@
       <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-4 shadow-2xl">
         <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">プロフィール</h3>
+          <h3 class="text-base font-extrabold text-blue-700">プロフィール</h3>
           <button id="close-profile-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
         </div>
 
-        <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--line-soft)]">
+        <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-blue-50/70 border border-blue-100">
           <img
             id="profile-avatar-img"
             src="./detective.jpeg"
             alt="アイコン"
-            class="w-14 h-14 rounded-2xl object-cover border border-[var(--line-soft)] bg-white"
+            class="w-14 h-14 rounded-2xl object-cover border-2 border-white shadow-sm bg-white"
           />
           <div class="min-w-0 flex-1">
             <p id="profile-name" class="text-base font-black text-[var(--ink-primary)] truncate">あなた</p>
-            <p id="profile-avatar-text" class="text-xs font-bold text-[var(--ink-muted)]">探偵</p>
+            <p id="profile-avatar-text" class="text-xs font-bold text-blue-600">探偵</p>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5 text-center">
-          <div class="p-3 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--line-soft)]">
+          <div class="p-3 rounded-2xl bg-slate-50 border border-[var(--line-soft)]">
             <p class="text-[11px] font-bold text-[var(--ink-muted)]">プレイ回数</p>
             <p id="profile-games" class="text-lg font-black text-[var(--ink-primary)] tabular-nums">0回</p>
           </div>
-          <div class="p-3 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--line-soft)]">
+          <div class="p-3 rounded-2xl bg-slate-50 border border-[var(--line-soft)]">
             <p class="text-[11px] font-bold text-[var(--ink-muted)]">解答した問題数</p>
             <p id="profile-total-q" class="text-lg font-black text-[var(--ink-primary)] tabular-nums">0問</p>
           </div>
         </div>
 
         <div class="grid grid-cols-2 gap-2.5">
-          <button id="profile-edit-name-btn" type="button" class="py-3 rounded-2xl font-extrabold text-xs border border-[var(--line-soft)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+          <button id="profile-edit-name-btn" type="button" class="py-3 rounded-2xl font-extrabold text-xs border border-blue-200 bg-blue-50 text-blue-700">
             名前を変更
           </button>
-          <button id="profile-edit-avatar-btn" type="button" class="py-3 rounded-2xl font-extrabold text-xs bg-[var(--ink-primary)] text-white">
+          <button id="profile-edit-avatar-btn" type="button" class="btn-primary py-3 rounded-2xl font-extrabold text-xs">
             キャラを変更
           </button>
         </div>
@@ -456,27 +467,27 @@
     </div>
 
     <!-- ヘッダー（初回ロード中・設定中はhiddenでチラつき防止） -->
-    <header id="app-header" class="hidden shrink-0 bg-[#F6F7F9]/95 backdrop-blur-md px-4 pt-3.5 pb-2.5 border-b border-[var(--line-soft)]/80 space-y-2">
+    <header id="app-header" class="hidden shrink-0 bg-white/85 backdrop-blur-md px-4 pt-3.5 pb-2.5 border-b border-blue-100 space-y-2">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-          <span id="question-ordinal" class="text-[17px] font-extrabold tracking-tight text-[var(--ink-primary)]">1問目</span>
-          <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white border border-[var(--line-soft)] text-[var(--ink-muted)]">
+          <span id="question-ordinal" class="text-[17px] font-black tracking-tight text-blue-700">1問目</span>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700">
             とりびあい
           </span>
         </div>
 
-        <div class="px-4 py-1.5 rounded-full bg-white border-2 border-[var(--ink-primary)]/15 shadow-[0_2px_10px_rgba(15,23,42,0.06)] text-[14px] font-black text-[var(--ink-primary)] tabular-nums tracking-tight">
+        <div class="px-4 py-1.5 rounded-full bg-white border-2 border-blue-200 shadow-[0_2px_10px_rgba(37,99,235,0.1)] text-[14px] font-black text-blue-700 tabular-nums tracking-tight">
           残り <span id="timer-sec" class="text-[16px]">10</span>秒
         </div>
       </div>
 
       <div class="space-y-1">
-        <div class="w-full h-1.5 rounded-full bg-slate-200 overflow-hidden">
-          <div id="timer-bar" class="h-full w-full bg-[var(--ink-primary)] transition-[width] duration-200 ease-linear"></div>
+        <div class="w-full h-2 rounded-full bg-blue-100 overflow-hidden">
+          <div id="timer-bar" class="h-full w-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-[width] duration-200 ease-linear"></div>
         </div>
         <div class="flex items-center gap-2">
           <div id="progress-dots" class="grid grid-cols-5 gap-1.5 flex-1"></div>
-          <span id="progress-label" class="text-[11px] font-mono font-bold text-[var(--ink-muted)]">1 / 5</span>
+          <span id="progress-label" class="text-[11px] font-mono font-bold text-blue-600">1 / 5</span>
         </div>
       </div>
     </header>
@@ -485,14 +496,14 @@
     <main id="app-main" class="hidden flex-1 overflow-y-auto px-4 py-3 space-y-3">
       <section id="quiz-view" class="hidden space-y-3">
         <!-- 対戦行：左 あなた / VS / 右 星（せい） -->
-        <div class="bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[22px] p-3 shadow-[0_4px_16px_rgba(15,23,42,0.04)]">
+        <div class="bg-white border border-blue-100 rounded-[22px] p-3 shadow-[0_4px_16px_rgba(37,99,235,0.06)]">
           <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <div class="flex flex-col items-center gap-1">
               <button
                 id="player-avatar-btn"
                 type="button"
                 title="タップしてキャラクターを変更"
-                class="w-16 h-16 rounded-2xl bg-[#F6F7F9] border border-[var(--line-soft)] flex items-center justify-center overflow-hidden hover:border-[var(--ink-primary)] transition"
+                class="w-16 h-16 rounded-2xl bg-blue-50 border-2 border-blue-200 flex items-center justify-center overflow-hidden hover:border-blue-500 transition"
               >
                 <img
                   id="play-player-img"
@@ -512,7 +523,7 @@
             </div>
 
             <div class="flex flex-col items-center justify-center px-1 gap-1.5">
-              <span class="text-sm font-black tracking-wider text-[var(--ink-primary)] bg-[#F6F7F9] border border-[var(--line-soft)] rounded-full px-3 py-1">
+              <span class="text-sm font-black tracking-wider text-blue-700 bg-blue-50 border border-blue-200 rounded-full px-3 py-1">
                 VS
               </span>
               <span
@@ -524,7 +535,7 @@
             </div>
 
             <div class="flex flex-col items-center gap-1">
-              <div class="w-16 h-16 rounded-2xl bg-[#F6F7F9] border border-[var(--line-soft)] flex items-center justify-center overflow-hidden p-1.5">
+              <div class="w-16 h-16 rounded-2xl bg-amber-50 border-2 border-amber-200 flex items-center justify-center overflow-hidden p-1.5">
                 <img
                   id="play-sei-img"
                   src="./sei.PNG"
@@ -534,7 +545,7 @@
                   class="w-full h-full object-contain select-none pointer-events-none sei-breath"
                 />
               </div>
-              <span class="text-xs font-extrabold text-[var(--ink-primary)]">星（せい）</span>
+              <span class="text-xs font-extrabold text-amber-700">星（せい）</span>
             </div>
           </div>
         </div>
@@ -543,7 +554,7 @@
         <div class="flex items-center gap-2 px-1">
           <span
             id="q-genre"
-            class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-[var(--line-soft)] text-xs font-extrabold text-[var(--ink-primary)] shadow-[0_2px_8px_rgba(15,23,42,0.03)]"
+            class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-blue-200 text-xs font-extrabold text-blue-700 shadow-[0_2px_8px_rgba(37,99,235,0.06)]"
           >
             科学・宇宙
           </span>
@@ -558,7 +569,7 @@
         <!-- 問題カード（タップで全文表示） -->
         <div
           id="question-card"
-          class="bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[22px] p-4 shadow-[0_6px_20px_rgba(15,23,42,0.04)] min-h-[118px] flex flex-col justify-between cursor-pointer select-none"
+          class="bg-white border border-blue-100 rounded-[22px] p-4 shadow-[0_6px_20px_rgba(37,99,235,0.06)] min-h-[118px] flex flex-col justify-between cursor-pointer select-none"
         >
           <p id="question-statement" class="jp-copy text-[16.5px] font-bold leading-[1.7] text-[var(--ink-primary)]"></p>
           <div class="pt-2.5 flex items-center text-[11px] text-[var(--ink-muted)]">
@@ -571,35 +582,35 @@
           <button
             id="btn-false"
             type="button"
-            class="py-3 px-3 rounded-[20px] bg-white border-2 border-[var(--line-soft)] hover:border-amber-400 active:scale-[0.98] shadow-[0_4px_14px_rgba(15,23,42,0.04)] flex items-center justify-center transition"
+            class="py-3.5 px-3 rounded-[20px] bg-amber-50 border-2 border-amber-300 hover:bg-amber-100 active:scale-[0.98] shadow-[0_4px_14px_rgba(245,158,11,0.14)] flex items-center justify-center transition"
           >
-            <span class="text-sm font-black text-amber-600">偽</span>
+            <span class="text-base font-black text-amber-700">偽</span>
           </button>
           <button
             id="btn-true"
             type="button"
-            class="py-3 px-3 rounded-[20px] bg-white border-2 border-[var(--line-soft)] hover:border-emerald-500 active:scale-[0.98] shadow-[0_4px_14px_rgba(15,23,42,0.04)] flex items-center justify-center transition"
+            class="py-3.5 px-3 rounded-[20px] bg-emerald-50 border-2 border-emerald-300 hover:bg-emerald-100 active:scale-[0.98] shadow-[0_4px_14px_rgba(16,185,129,0.14)] flex items-center justify-center transition"
           >
-            <span class="text-sm font-black text-emerald-600">真</span>
+            <span class="text-base font-black text-emerald-700">真</span>
           </button>
         </div>
 
         <!-- 解説カード -->
         <div
           id="explanation-card"
-          class="hidden bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[22px] p-4 shadow-[0_6px_20px_rgba(15,23,42,0.05)] space-y-3"
+          class="hidden bg-white border border-blue-100 rounded-[22px] p-4 shadow-[0_6px_20px_rgba(37,99,235,0.07)] space-y-3"
         >
           <div class="flex items-center justify-between">
             <span id="result-pill" class="text-xs font-extrabold px-3 py-1 rounded-full"></span>
             <span id="truth-answer" class="text-xs font-bold text-[var(--ink-muted)]"></span>
           </div>
           <p id="explanation-text" class="jp-copy text-[13.5px] leading-relaxed text-[var(--ink-primary)]"></p>
-          <div class="pt-2.5 border-t border-[var(--line-soft)]/70 flex items-center justify-between gap-2">
+          <div class="pt-2.5 border-t border-blue-100 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
               <button
                 id="open-fb-btn"
                 type="button"
-                class="text-xs font-semibold text-[var(--ink-muted)] hover:text-[var(--ink-primary)] underline underline-offset-4 transition"
+                class="text-xs font-semibold text-[var(--ink-muted)] hover:text-blue-700 underline underline-offset-4 transition"
               >
                 この問題にFBを送る
               </button>
@@ -610,7 +621,7 @@
             <button
               id="next-btn"
               type="button"
-              class="px-5 py-2.5 rounded-xl font-extrabold text-xs bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.98] transition shrink-0"
+              class="btn-primary px-5 py-2.5 rounded-xl font-extrabold text-xs active:scale-[0.98] transition shrink-0"
             >
               次の問題へ
             </button>
@@ -618,10 +629,10 @@
         </div>
       </section>
 
-      <!-- リザルト画面（5問目まで1画面に収まるコンパクト設計） -->
+      <!-- リザルト画面（5問目まで1画面に収まるコンパクト設計＆スコア連動カラー） -->
       <section id="result-view" class="hidden space-y-2.5">
-        <div class="bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(15,23,42,0.05)] space-y-2">
-          <div class="w-24 h-24 mx-auto rounded-[20px] bg-[#F6F7F9] border border-[var(--line-soft)] flex items-center justify-center p-1.5 overflow-hidden">
+        <div id="result-card" class="bg-white border-2 border-blue-200 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(37,99,235,0.08)] space-y-2">
+          <div id="result-img-box" class="w-24 h-24 mx-auto rounded-[20px] bg-blue-50 border border-blue-200 flex items-center justify-center p-1.5 overflow-hidden">
             <img
               id="result-sei-img"
               src="./sei.PNG"
@@ -631,25 +642,25 @@
               class="w-full h-full object-contain select-none pointer-events-none sei-breath"
             />
           </div>
-          <div id="result-score" class="text-[34px] font-black leading-none text-[var(--ink-primary)] tabular-nums">0 / 5</div>
+          <div id="result-score" class="text-[34px] font-black leading-none text-blue-700 tabular-nums">0 / 5</div>
           <div>
             <span
               id="result-message"
-              class="inline-flex items-center px-3.5 py-1 rounded-full bg-[#F6F7F9] border border-[var(--line-soft)] text-[13px] font-extrabold text-[var(--ink-primary)]"
+              class="inline-flex items-center px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[13px] font-extrabold text-blue-800"
             ></span>
           </div>
           <div class="pt-1 space-y-1.5">
             <button
               id="restart-btn"
               type="button"
-              class="w-full py-2.5 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition"
+              class="btn-primary w-full py-2.5 rounded-2xl font-extrabold text-sm active:scale-[0.99] transition"
             >
               もう一度遊ぶ
             </button>
             <button
               id="result-home-btn"
               type="button"
-              class="hidden w-full py-2 rounded-2xl font-extrabold text-xs bg-[#F6F7F9] border border-[var(--line-soft)] text-[var(--ink-primary)] hover:border-slate-400 active:scale-[0.99] transition"
+              class="hidden w-full py-2 rounded-2xl font-extrabold text-xs bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 active:scale-[0.99] transition"
             >
               ホーム画面に戻る
             </button>
@@ -675,7 +686,7 @@
       <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-4 shadow-2xl">
         <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">問題にフィードバック</h3>
+          <h3 class="text-base font-extrabold text-blue-700">問題にフィードバック</h3>
           <button id="close-fb-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
         </div>
         <div id="fb-reasons" class="flex flex-wrap gap-2">
@@ -684,12 +695,12 @@
           <button type="button" data-reason="解説がズレている" class="fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--line-soft)] bg-[var(--bg-canvas)]">解説がズレている</button>
           <button type="button" data-reason="誤字・表現の違和感" class="fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--line-soft)] bg-[var(--bg-canvas)]">誤字・表現の違和感</button>
         </div>
-        <textarea id="fb-comment" rows="2" placeholder="補足メモ（任意）" class="w-full rounded-2xl border border-[var(--line-soft)] bg-[var(--bg-canvas)] p-3 text-[16px] focus:outline-none"></textarea>
-        <button id="send-fb-btn" type="button" class="w-full py-3 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white">FBを送信する</button>
+        <textarea id="fb-comment" rows="2" placeholder="補足メモ（任意）" class="w-full rounded-2xl border border-blue-100 bg-blue-50/40 p-3 text-[16px] focus:outline-none focus:border-blue-500"></textarea>
+        <button id="send-fb-btn" type="button" class="btn-primary w-full py-3 rounded-2xl font-extrabold text-sm">FBを送信する</button>
       </div>
     </div>
 
-    <div id="toast" class="hidden fixed bottom-10 left-1/2 z-50 px-4 py-2 rounded-full bg-[var(--ink-primary)] text-white text-xs font-bold shadow-lg whitespace-nowrap"></div>
+    <div id="toast" class="hidden fixed bottom-10 left-1/2 z-50 px-4 py-2 rounded-full bg-blue-700 text-white text-xs font-bold shadow-lg whitespace-nowrap"></div>
   </div>
 
   <script>
@@ -913,6 +924,8 @@
       progressLabel: document.getElementById('progress-label'),
       quizView: document.getElementById('quiz-view'),
       resultView: document.getElementById('result-view'),
+      resultCard: document.getElementById('result-card'),
+      resultImgBox: document.getElementById('result-img-box'),
       resultSeiImg: document.getElementById('result-sei-img'),
       resultScore: document.getElementById('result-score'),
       resultMessage: document.getElementById('result-message'),
@@ -1179,10 +1192,10 @@
         const selected = avatar.id === state.pendingAvatarId;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `aspect-square rounded-2xl overflow-hidden border-2 transition active:scale-95 bg-[#F6F7F9] ${
+        btn.className = `aspect-square rounded-2xl overflow-hidden border-[3px] transition active:scale-95 bg-blue-50/40 ${
           selected
-            ? 'border-[var(--ink-primary)] ring-2 ring-[var(--ink-primary)]/25 shadow-md'
-            : 'border-[var(--line-soft)] hover:border-slate-400'
+            ? 'border-blue-600 ring-4 ring-blue-500/20 shadow-md'
+            : 'border-slate-200 hover:border-blue-300'
         }`;
         btn.innerHTML = `<img src="${avatar.src}" alt="${avatar.label}" class="w-full h-full object-cover select-none pointer-events-none" />`;
         btn.addEventListener('click', () => {
@@ -1403,7 +1416,7 @@
       state.timeLeft = TIME_LIMIT_SEC;
       els.timerSec.textContent = String(state.timeLeft);
       els.timerBar.style.width = '100%';
-      els.timerBar.className = 'h-full w-full bg-[var(--ink-primary)] transition-[width] duration-200 ease-linear';
+      els.timerBar.className = 'h-full w-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-[width] duration-200 ease-linear';
 
       const startedAt = Date.now();
       const totalMs = TIME_LIMIT_SEC * 1000;
@@ -1413,7 +1426,7 @@
         const sec = Math.ceil(remainMs / 1000);
         els.timerSec.textContent = String(sec);
         els.timerBar.style.width = `${(remainMs / totalMs) * 100}%`;
-        if (sec <= 4) els.timerBar.className = 'h-full bg-amber-500 transition-[width] duration-200 ease-linear';
+        if (sec <= 4) els.timerBar.className = 'h-full bg-gradient-to-r from-amber-500 to-rose-500 transition-[width] duration-200 ease-linear';
         if (remainMs <= 0) {
           clearInterval(state.timerId);
           state.timerId = null;
@@ -1430,8 +1443,8 @@
         const res = state.results[idx];
         if (res && res.isCorrect) dot.classList.add('bg-emerald-500');
         else if (res && !res.isCorrect) dot.classList.add('bg-amber-400');
-        else if (idx === state.index) dot.classList.add('bg-[var(--ink-primary)]');
-        else dot.classList.add('bg-slate-200');
+        else if (idx === state.index) dot.classList.add('bg-blue-600');
+        else dot.classList.add('bg-blue-100');
         els.dots.appendChild(dot);
       });
       els.progressLabel.textContent = `${state.index + 1} / ${QUESTIONS.length}`;
@@ -1548,10 +1561,33 @@
         els.resultHomeBtn.classList.remove('hidden');
       }
 
+      // スコアに応じた画像＆テーマカラー変更
       let resultImg = './arm.PNG';
-      if (state.score >= 5) resultImg = './happy.PNG';
-      else if (state.score === 4) resultImg = './amazed.PNG';
-      else if (state.score === 3) resultImg = './check.PNG';
+      if (state.score >= 5) {
+        resultImg = './happy.PNG';
+        els.resultCard.className = 'bg-white border-2 border-amber-300 rounded-[24px] p-4 text-center shadow-[0_8px_28px_rgba(245,158,11,0.18)] space-y-2';
+        els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-amber-50 border border-amber-200 flex items-center justify-center p-1.5 overflow-hidden';
+        els.resultScore.className = 'text-[34px] font-black leading-none text-amber-600 tabular-nums';
+        els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[13px] font-extrabold text-amber-800';
+      } else if (state.score === 4) {
+        resultImg = './amazed.PNG';
+        els.resultCard.className = 'bg-white border-2 border-blue-300 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(37,99,235,0.12)] space-y-2';
+        els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-blue-50 border border-blue-200 flex items-center justify-center p-1.5 overflow-hidden';
+        els.resultScore.className = 'text-[34px] font-black leading-none text-blue-700 tabular-nums';
+        els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[13px] font-extrabold text-blue-800';
+      } else if (state.score === 3) {
+        resultImg = './check.PNG';
+        els.resultCard.className = 'bg-white border-2 border-emerald-300 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(16,185,129,0.12)] space-y-2';
+        els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-emerald-50 border border-emerald-200 flex items-center justify-center p-1.5 overflow-hidden';
+        els.resultScore.className = 'text-[34px] font-black leading-none text-emerald-700 tabular-nums';
+        els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[13px] font-extrabold text-emerald-800';
+      } else {
+        els.resultCard.className = 'bg-white border-2 border-slate-200 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(15,23,42,0.06)] space-y-2';
+        els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-slate-50 border border-slate-200 flex items-center justify-center p-1.5 overflow-hidden';
+        els.resultScore.className = 'text-[34px] font-black leading-none text-slate-700 tabular-nums';
+        els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[13px] font-extrabold text-slate-700';
+      }
+
       els.resultSeiImg.onerror = () => {
         els.resultSeiImg.onerror = null;
         els.resultSeiImg.src = './sei.PNG';
@@ -1567,10 +1603,10 @@
       els.resultBreakdown.innerHTML = '';
       state.results.forEach((r, i) => {
         const row = document.createElement('div');
-        row.className = 'bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[14px] px-3.5 py-2 flex items-center justify-between gap-2 text-xs';
+        row.className = 'bg-white border border-blue-100 rounded-[14px] px-3.5 py-2 flex items-center justify-between gap-2 text-xs shadow-[0_2px_8px_rgba(37,99,235,0.04)]';
         row.innerHTML = `
           <div class="min-w-0">
-            <span class="font-mono font-bold text-[var(--ink-muted)] mr-1.5">${i + 1}問目</span>
+            <span class="font-mono font-bold text-blue-500 mr-1.5">${i + 1}問目</span>
             <span class="font-bold text-[var(--ink-primary)]">${r.genre}</span>
           </div>
           <span class="shrink-0 font-extrabold px-2.5 py-0.5 rounded-full ${r.isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
@@ -1622,7 +1658,7 @@
         document.querySelectorAll('.fb-chip').forEach((c) => {
           c.className = 'fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--line-soft)] bg-[var(--bg-canvas)]';
         });
-        chip.className = 'fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-800 bg-slate-100 text-slate-900';
+        chip.className = 'fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-blue-600 bg-blue-50 text-blue-800';
         state.fbReason = chip.dataset.reason;
       });
     });
