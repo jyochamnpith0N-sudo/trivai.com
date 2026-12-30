@@ -339,24 +339,38 @@
       </div>
     </div>
 
-    <!-- フレンドモーダル -->
+    <!-- フレンドモーダル（IDコピー＆ID追加機能付き） -->
     <div id="friend-modal" class="fixed inset-0 z-50 hidden flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px]">
-      <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-4 shadow-2xl">
+      <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-4 shadow-2xl max-h-[82dvh] overflow-y-auto">
         <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
         <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">フレンド（準備中・仮表示）</h3>
+          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">フレンド</h3>
           <button id="close-friend-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
         </div>
-        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-bold text-center">フレンド対戦・ID追加機能は今後アップデートで公開予定です</div>
-        <div class="space-y-2 text-xs">
-          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-            <span class="font-bold text-[var(--ink-primary)]">雑学マスター（例）</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-bold">オンライン</span>
+
+        <!-- 自分のIDカード -->
+        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[10px] font-bold text-emerald-700">あなたのプレイヤーID</p>
+            <p id="friend-my-id" class="text-sm font-mono font-black text-emerald-900 tracking-wider">TRB-0000</p>
           </div>
-          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
-            <span class="font-bold text-[var(--ink-primary)]">星読みびと（例）</span>
-            <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 font-bold">オフライン</span>
-          </div>
+          <button id="friend-copy-id-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-300 text-[11px] font-extrabold text-emerald-700 active:scale-95 transition">
+            コピー
+          </button>
+        </div>
+
+        <!-- IDでフレンド追加 -->
+        <div class="flex items-center gap-2">
+          <input id="friend-id-input" type="text" maxlength="12" placeholder="例：TRB-1234" class="flex-1 rounded-2xl border-2 border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[14px] font-mono font-bold uppercase text-[var(--ink-primary)] focus:outline-none focus:border-emerald-500 focus:bg-white transition" />
+          <button id="friend-add-btn" type="button" class="px-4 py-2.5 rounded-2xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 active:scale-95 transition shrink-0">
+            追加
+          </button>
+        </div>
+
+        <!-- フレンド一覧 -->
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-bold text-[var(--ink-muted)] px-1">フレンド一覧</p>
+          <div id="friend-list" class="space-y-2 text-xs"></div>
         </div>
       </div>
     </div>
@@ -377,6 +391,9 @@
               <span id="profile-level-badge" class="px-2 py-0.5 rounded-full bg-amber-400 text-white text-[10px] font-black tabular-nums">Lv.1</span>
             </div>
             <p id="profile-xp-text" class="text-[11px] font-bold text-blue-600 mt-0.5">次のレベルまであと 100 XP</p>
+            <button id="profile-id-copy-btn" type="button" class="mt-1 inline-flex items-center gap-1 text-[10.5px] font-mono font-bold text-slate-600 hover:text-blue-700">
+              ID: <span id="profile-my-id">TRB-0000</span>（コピー）
+            </button>
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2.5 text-center">
@@ -530,6 +547,8 @@
 
     const STORAGE_KEY = 'toribiai_fb_logs_v1';
     const DB_CACHE_KEY = 'toribiai_db_cache_v1';
+    const PLAYER_ID_KEY = 'toribiai_player_id_v1';
+    const FRIENDS_KEY = 'toribiai_friends_v1';
     const PLAYER_NAME_KEY = 'toribiai_player_name_v1';
     const PLAYER_NAME_CHANGED_KEY = 'toribiai_player_name_changed_v1';
     const PLAYER_AVATAR_KEY = 'toribiai_player_avatar_v1';
@@ -540,6 +559,89 @@
     const STANDARD_ROUND_SIZE = 10;
     const TIME_LIMIT_SEC = 10;
     const LOAD_DURATION_MS = 2200;
+
+    // 効果音エンジン（Web Audio API：ピンポン／ぶぶー）
+    let audioCtx = null;
+    function getAudioCtx() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    function playCorrectSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = [
+        { freq: 880, start: 0, dur: 0.14 },     // ピン（A5）
+        { freq: 1174.66, start: 0.12, dur: 0.28 }, // ポン（D6）
+      ];
+      notes.forEach(({ freq, start, dur }) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + start);
+        gain.gain.setValueAtTime(0.001, now + start);
+        gain.gain.exponentialRampToValueAtTime(0.22, now + start + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + start);
+        osc.stop(now + start + dur + 0.02);
+      });
+    }
+    function playWrongSound() {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const notes = [
+        { freq: 180, start: 0, dur: 0.16 },
+        { freq: 155, start: 0.18, dur: 0.26 },
+      ];
+      notes.forEach(({ freq, start, dur }) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now + start);
+        gain.gain.setValueAtTime(0.001, now + start);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now + start);
+        osc.stop(now + start + dur + 0.02);
+      });
+    }
+
+    // プレイヤーID生成＆保存
+    function loadOrCreatePlayerId() {
+      try {
+        const existing = (localStorage.getItem(PLAYER_ID_KEY) || '').trim();
+        if (existing) return existing;
+        const num = String(Math.floor(1000 + Math.random() * 9000));
+        const id = `TRB-${num}`;
+        localStorage.setItem(PLAYER_ID_KEY, id);
+        return id;
+      } catch (_) {
+        return `TRB-${Math.floor(1000 + Math.random() * 9000)}`;
+      }
+    }
+
+    function loadFriends() {
+      try {
+        const raw = localStorage.getItem(FRIENDS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      } catch (_) {}
+      return [
+        { id: 'TRB-1024', name: '雑学マスター（例）', status: 'オンライン' },
+        { id: 'TRB-2048', name: '星読みびと（例）', status: 'オフライン' },
+      ];
+    }
+    function saveFriends(list) {
+      try { localStorage.setItem(FRIENDS_KEY, JSON.stringify(list)); } catch (_) {}
+    }
 
     // Apex風レベル計算（減算なし・1レベルごとに必要XPが30ずつ増加）
     function calcLevelFromStats(stats) {
@@ -710,9 +812,12 @@
       genreModal: document.getElementById('genre-modal'), closeGenreBtn: document.getElementById('close-genre-btn'), genreGrid: document.getElementById('genre-grid'),
       rankingModal: document.getElementById('ranking-modal'), closeRankingBtn: document.getElementById('close-ranking-btn'), rankingList: document.getElementById('ranking-list'),
       friendModal: document.getElementById('friend-modal'), closeFriendBtn: document.getElementById('close-friend-btn'),
+      friendMyId: document.getElementById('friend-my-id'), friendCopyIdBtn: document.getElementById('friend-copy-id-btn'),
+      friendIdInput: document.getElementById('friend-id-input'), friendAddBtn: document.getElementById('friend-add-btn'), friendList: document.getElementById('friend-list'),
       profileModal: document.getElementById('profile-modal'), closeProfileBtn: document.getElementById('close-profile-btn'),
       profileAvatarImg: document.getElementById('profile-avatar-img'), profileName: document.getElementById('profile-name'),
       profileLevelBadge: document.getElementById('profile-level-badge'), profileXpText: document.getElementById('profile-xp-text'),
+      profileIdCopyBtn: document.getElementById('profile-id-copy-btn'), profileMyId: document.getElementById('profile-my-id'),
       profileGames: document.getElementById('profile-games'), profileTotalQ: document.getElementById('profile-total-q'),
       profileEditNameBtn: document.getElementById('profile-edit-name-btn'), profileEditAvatarBtn: document.getElementById('profile-edit-avatar-btn'),
       playerAvatarBtn: document.getElementById('player-avatar-btn'), playPlayerImg: document.getElementById('play-player-img'), playerNameBtn: document.getElementById('player-name-btn'),
@@ -761,12 +866,59 @@
     const state = {
       index: 0, answered: false, userAnswer: null, score: 0, streak: 0, maxStreak: 0, results: [],
       timeLeft: TIME_LIMIT_SEC, timerId: null, typeTimerId: null, typingDone: false,
-      fbReason: null, fbLogs: loadStoredLogs(), playerName: loadPlayerName(), nameChangedOnce: loadNameChangedFlag(),
+      fbReason: null, fbLogs: loadStoredLogs(), playerId: loadOrCreatePlayerId(), friends: loadFriends(),
+      playerName: loadPlayerName(), nameChangedOnce: loadNameChangedFlag(),
       avatarId: loadPlayerAvatarId(), pendingAvatarId: loadPlayerAvatarId() || AVATAR_LIST[0].id,
       introDone: loadIntroDoneFlag(), stats: loadStats(), isRenaming: false, isChangingAvatar: false,
       returnTarget: 'game', currentGenreFilter: null, currentRoundSize: INTRO_ROUND_SIZE, isSpeaking: false,
-      lastResultSeiSrc: './sei.PNG',
     };
+
+    function renderFriendList() {
+      els.friendMyId.textContent = state.playerId;
+      els.profileMyId.textContent = state.playerId;
+      els.friendList.innerHTML = '';
+      if (state.friends.length === 0) {
+        els.friendList.innerHTML = '<p class="text-center text-xs text-[var(--ink-muted)] py-3">まだフレンドはいません</p>';
+        return;
+      }
+      state.friends.forEach((f) => {
+        const isOnline = f.status === 'オンライン';
+        const row = document.createElement('div');
+        row.className = 'p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2';
+        row.innerHTML = `
+          <div class="min-w-0">
+            <p class="font-bold text-[var(--ink-primary)] truncate">${f.name}</p>
+            <p class="text-[10px] font-mono text-[var(--ink-muted)]">${f.id}</p>
+          </div>
+          <span class="shrink-0 px-2.5 py-0.5 rounded-full font-bold ${isOnline ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'}">${f.status}</span>
+        `;
+        els.friendList.appendChild(row);
+      });
+    }
+
+    async function copyMyId() {
+      try {
+        await navigator.clipboard.writeText(state.playerId);
+        showToast(`ID「${state.playerId}」をコピーしました`);
+      } catch (_) {
+        showToast(`あなたのID：${state.playerId}`);
+      }
+    }
+    els.friendCopyIdBtn.addEventListener('click', copyMyId);
+    els.profileIdCopyBtn.addEventListener('click', copyMyId);
+
+    els.friendAddBtn.addEventListener('click', () => {
+      const raw = els.friendIdInput.value.trim().toUpperCase();
+      if (!raw) { showToast('フレンドIDを入力してね'); return; }
+      const normalized = raw.startsWith('TRB-') ? raw : `TRB-${raw}`;
+      if (normalized === state.playerId) { showToast('自分のIDは追加できません'); return; }
+      if (state.friends.some((f) => f.id === normalized)) { showToast('すでに追加済みです'); return; }
+      state.friends.unshift({ id: normalized, name: `プレイヤー (${normalized})`, status: '追加済み' });
+      saveFriends(state.friends);
+      els.friendIdInput.value = '';
+      renderFriendList();
+      showToast(`${normalized} を追加しました！`);
+    });
 
     function stopIntroVoice() {
       try { if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel(); } catch (_) {}
@@ -805,6 +957,7 @@
       els.statTotalCorrect.textContent = `${s.totalCorrect}問`;
       els.profileGames.textContent = `${s.games}回`;
       els.profileTotalQ.textContent = `${s.totalQ}問`;
+      renderFriendList();
     }
 
     function updateLevelBadge(level) {
@@ -837,8 +990,9 @@
     }
 
     els.startIntroBtn.addEventListener('click', () => { stopIntroVoice(); els.introScreen.classList.add('hidden'); startTutorialRound(); });
-    els.homeRandomPlayBtn.addEventListener('click', () => { els.homeScreen.classList.add('hidden'); startNewRound(STANDARD_ROUND_SIZE, null); });
+    els.homeRandomPlayBtn.addEventListener('click', () => { getAudioCtx(); els.homeScreen.classList.add('hidden'); startNewRound(STANDARD_ROUND_SIZE, null); });
     els.homeGenrePlayBtn.addEventListener('click', () => {
+      getAudioCtx();
       els.genreGrid.innerHTML = '';
       GENRE_LIST.forEach((genre) => {
         const btn = document.createElement('button'); btn.type = 'button';
@@ -869,7 +1023,7 @@
     });
     els.closeRankingBtn.addEventListener('click', () => els.rankingModal.classList.add('hidden'));
     els.rankingModal.addEventListener('click', (e) => { if (e.target === els.rankingModal) els.rankingModal.classList.add('hidden'); });
-    els.homeFriendBtn.addEventListener('click', () => els.friendModal.classList.remove('hidden'));
+    els.homeFriendBtn.addEventListener('click', () => { renderFriendList(); els.friendModal.classList.remove('hidden'); });
     els.closeFriendBtn.addEventListener('click', () => els.friendModal.classList.add('hidden'));
     els.friendModal.addEventListener('click', (e) => { if (e.target === els.friendModal) els.friendModal.classList.add('hidden'); });
     els.homeAvatarBtn.addEventListener('click', () => { state.returnTarget = 'home'; openAvatarSetup(true); });
@@ -890,6 +1044,7 @@
       });
     }
 
+    // リザルト画像生成（せいを削除し、RESULT と プレイヤー名 Lv.○ の間にプレイヤーアイコンを配置）
     async function buildShareImageBlob() {
       const canvas = document.createElement('canvas');
       canvas.width = 1080;
@@ -928,18 +1083,54 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
+      // 1. 「とりびあい」→ 下に「RESULT」
       ctx.fillStyle = '#0F172A';
       ctx.font = '900 54px "Noto Sans JP", sans-serif';
-      ctx.fillText('とりびあい', 540, 182);
+      ctx.fillText('とりびあい', 540, 178);
 
       ctx.fillStyle = '#EFF6FF';
       ctx.beginPath();
-      ctx.roundRect(435, 226, 210, 44, 22);
+      ctx.roundRect(435, 222, 210, 44, 22);
       ctx.fill();
       ctx.fillStyle = '#2563EB';
       ctx.font = '900 24px "Inter", "Noto Sans JP", sans-serif';
-      ctx.fillText('R E S U L T', 540, 249);
+      ctx.fillText('R E S U L T', 540, 245);
 
+      // 2. RESULT と プレイヤー名 の間にプレイヤーアイコンを配置
+      const avatarObj = AVATAR_LIST.find((a) => a.id === state.avatarId) || AVATAR_LIST[0];
+      const avatarImg = await loadCanvasImage(avatarObj.src);
+      const iconSize = 188;
+      const iconX = 540 - iconSize / 2;
+      const iconY = 316;
+      ctx.save();
+      ctx.shadowColor = 'rgba(37, 99, 235, 0.16)';
+      ctx.shadowBlur = 22;
+      ctx.shadowOffsetY = 8;
+      ctx.fillStyle = '#EFF6FF';
+      ctx.beginPath();
+      ctx.roundRect(iconX - 8, iconY - 8, iconSize + 16, iconSize + 16, 40);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.roundRect(iconX, iconY, iconSize, iconSize, 32);
+      ctx.clip();
+      if (avatarImg) {
+        ctx.drawImage(avatarImg, iconX, iconY, iconSize, iconSize);
+      } else {
+        ctx.fillStyle = '#DBEAFE';
+        ctx.fillRect(iconX, iconY, iconSize, iconSize);
+      }
+      ctx.restore();
+
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.roundRect(iconX, iconY, iconSize, iconSize, 32);
+      ctx.stroke();
+
+      // 3. プレイヤーネーム（大きく）＋ Lvバッジ
       const pName = state.playerName || 'あなた';
       const lvText = `Lv.${calcLevelFromStats(state.stats).level}`;
       ctx.font = '900 66px "Noto Sans JP", sans-serif';
@@ -953,24 +1144,25 @@
       ctx.fillStyle = '#1E293B';
       ctx.font = '900 66px "Noto Sans JP", sans-serif';
       ctx.textAlign = 'left';
-      ctx.fillText(pName, nameStartX, 370);
+      ctx.fillText(pName, nameStartX, 588);
 
       const lvX = nameStartX + nameW + gapName;
-      const lvGrad = ctx.createLinearGradient(lvX, 344, lvX + lvBadgeW, 396);
+      const lvGrad = ctx.createLinearGradient(lvX, 562, lvX + lvBadgeW, 614);
       lvGrad.addColorStop(0, '#F59E0B');
       lvGrad.addColorStop(1, '#EA580C');
       ctx.fillStyle = lvGrad;
       ctx.beginPath();
-      ctx.roundRect(lvX, 344, lvBadgeW, 52, 26);
+      ctx.roundRect(lvX, 562, lvBadgeW, 52, 26);
       ctx.fill();
       ctx.fillStyle = '#FFFFFF';
       ctx.font = '900 30px "Inter", "Noto Sans JP", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(lvText, lvX + lvBadgeW / 2, 371);
+      ctx.fillText(lvText, lvX + lvBadgeW / 2, 589);
 
+      // 4. スコアボックス（大きく中央）
       ctx.fillStyle = rate >= 1 ? '#FFFBEB' : '#F8FAFC';
       ctx.beginPath();
-      ctx.roundRect(140, 520, 800, 310, 44);
+      ctx.roundRect(140, 678, 800, 310, 44);
       ctx.fill();
       ctx.strokeStyle = rate >= 1 ? '#FDE68A' : '#E2E8F0';
       ctx.lineWidth = 4;
@@ -978,21 +1170,23 @@
 
       ctx.fillStyle = accentColor;
       ctx.font = '900 196px "Inter", "Noto Sans JP", sans-serif';
-      ctx.fillText(`${state.score} / ${QUESTIONS.length}`, 540, 675);
+      ctx.fillText(`${state.score} / ${QUESTIONS.length}`, 540, 833);
 
+      // 5. 最大連続正解バッジ
       const streakStr = `最大連続正解：${state.maxStreak}問`;
       ctx.font = '900 36px "Noto Sans JP", sans-serif';
       const stW = ctx.measureText(streakStr).width + 72;
       ctx.fillStyle = '#FFF7ED';
       ctx.beginPath();
-      ctx.roundRect(540 - stW / 2, 872, stW, 66, 33);
+      ctx.roundRect(540 - stW / 2, 1036, stW, 66, 33);
       ctx.fill();
       ctx.strokeStyle = '#FDBA74';
       ctx.lineWidth = 3;
       ctx.stroke();
       ctx.fillStyle = '#C2410C';
-      ctx.fillText(streakStr, 540, 906);
+      ctx.fillText(streakStr, 540, 1070);
 
+      // 6. 正誤ドットバー
       const boxW = QUESTIONS.length > 5 ? 58 : 78;
       const boxGap = QUESTIONS.length > 5 ? 14 : 20;
       const totalBarW = QUESTIONS.length * boxW + (QUESTIONS.length - 1) * boxGap;
@@ -1000,21 +1194,9 @@
       state.results.forEach((r, i) => {
         ctx.fillStyle = r.isCorrect ? '#10B981' : '#F59E0B';
         ctx.beginPath();
-        ctx.roundRect(barStartX + i * (boxW + boxGap), 968, boxW, 30, 15);
+        ctx.roundRect(barStartX + i * (boxW + boxGap), 1142, boxW, 32, 16);
         ctx.fill();
       });
-
-      const seiImg = await loadCanvasImage(state.lastResultSeiSrc || './sei.PNG');
-      if (seiImg) {
-        ctx.fillStyle = '#F8FAFC';
-        ctx.beginPath();
-        ctx.arc(540, 1130, 102, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = '#E2E8F0';
-        ctx.lineWidth = 4;
-        ctx.stroke();
-        ctx.drawImage(seiImg, 448, 1038, 184, 184);
-      }
 
       return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
     }
@@ -1189,7 +1371,13 @@
       if (state.answered) return; stopTimers(); revealFullStatement();
       const q = QUESTIONS[state.index]; state.answered = true; state.userAnswer = choiceIsTrue;
       const isCorrect = !isTimeout && choiceIsTrue === q.isTrue;
-      if (isCorrect) { state.score += 1; state.streak += 1; state.maxStreak = Math.max(state.maxStreak, state.streak); } else state.streak = 0;
+      if (isCorrect) {
+        playCorrectSound();
+        state.score += 1; state.streak += 1; state.maxStreak = Math.max(state.maxStreak, state.streak);
+      } else {
+        playWrongSound();
+        state.streak = 0;
+      }
       updateStreakBadge(state.streak, isCorrect);
       state.results[state.index] = { id: q.id, genre: q.genre, statement: q.statement, userAnswer: choiceIsTrue, isTrue: q.isTrue, isCorrect, isTimeout };
       els.btnFalse.disabled = true; els.btnTrue.disabled = true;
@@ -1217,7 +1405,6 @@
       else if (rate >= 0.6) { resultImg = './check.PNG'; els.resultCard.className = 'bg-white border-2 border-emerald-300 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(16,185,129,0.12)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-emerald-50 border border-emerald-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-emerald-700 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[13px] font-extrabold text-emerald-800'; }
       else { resultImg = './arm.PNG'; els.resultCard.className = 'bg-white border-2 border-slate-200 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(15,23,42,0.06)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-slate-50 border border-slate-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-slate-700 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[13px] font-extrabold text-slate-700'; }
 
-      state.lastResultSeiSrc = resultImg;
       els.resultSeiImg.onerror = () => { els.resultSeiImg.onerror = null; els.resultSeiImg.src = './sei.PNG'; };
       els.resultSeiImg.src = resultImg;
       els.ordinal.textContent = 'RESULT'; els.timerSec.textContent = '0'; els.timerBar.style.width = '0%';
@@ -1237,7 +1424,7 @@
     els.btnFalse.addEventListener('click', () => evaluateJudgment(false));
     els.btnTrue.addEventListener('click', () => evaluateJudgment(true));
     els.nextBtn.addEventListener('click', () => { if (!state.answered) return; if (state.index < QUESTIONS.length - 1) { state.index += 1; renderQuestion(); } else showResult(); });
-    els.restartBtn.addEventListener('click', () => { if (els.restartBtn.dataset.action === 'home') openHomeScreen(); else startNewRound(state.currentRoundSize, state.currentGenreFilter); });
+    els.restartBtn.addEventListener('click', () => { getAudioCtx(); if (els.restartBtn.dataset.action === 'home') openHomeScreen(); else startNewRound(state.currentRoundSize, state.currentGenreFilter); });
     els.resultHomeBtn.addEventListener('click', () => openHomeScreen());
 
     els.openFbBtn.addEventListener('click', () => { state.fbReason = null; els.fbComment.value = ''; document.querySelectorAll('.fb-chip').forEach((chip) => { chip.className = 'fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--line-soft)] bg-[var(--bg-canvas)]'; }); els.fbModal.classList.remove('hidden'); });
