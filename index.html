@@ -65,13 +65,13 @@
     @keyframes ribbonSweep {
       0% { opacity: 0; transform: translateY(-50%) rotate(-4deg) scale(0.86); }
       18% { opacity: 1; transform: translateY(-50%) rotate(-4deg) scale(1.06); }
-      82% { opacity: 1; transform: translateY(-50%) rotate(-4deg) scale(1); }
+      80% { opacity: 1; transform: translateY(-50%) rotate(-4deg) scale(1); }
       100% { opacity: 0; transform: translateY(-50%) rotate(-4deg) scale(0.95); }
     }
     .ribbon-banner {
       background-image: radial-gradient(rgba(255, 255, 255, 0.24) 1.4px, transparent 1.4px);
       background-size: 12px 12px;
-      animation: ribbonSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: ribbonSweep 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes streakPop {
@@ -242,42 +242,42 @@
       </div>
     </div>
 
-    <!-- キャラクター（アイコン）選択画面（6枚を横2×縦3で均等配置） -->
+    <!-- キャラクター（アイコン）選択画面（6枚を横2×縦3でちょうど収まるサイズ） -->
     <div
       id="avatar-setup-screen"
-      class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-5 py-4 overflow-y-auto"
+      class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-4 py-4 overflow-y-auto"
     >
-      <div class="w-full max-w-[290px] bg-white border border-[var(--line-soft)] rounded-[28px] p-4 shadow-[0_10px_30px_rgba(15,23,42,0.06)] flex flex-col items-center gap-3 my-auto">
-        <div class="text-center space-y-0.5">
-          <h2 class="text-lg font-black tracking-tight text-[var(--ink-primary)]">キャラクターを選ぼう</h2>
-          <p class="text-[11px] text-[var(--ink-muted)]">あとからでも選び直せます</p>
+      <div class="w-full max-w-[348px] bg-white border border-[var(--line-soft)] rounded-[28px] p-5 shadow-[0_10px_30px_rgba(15,23,42,0.06)] flex flex-col items-center gap-3.5 my-auto">
+        <div class="text-center space-y-1">
+          <h2 class="text-[19px] font-black tracking-tight text-[var(--ink-primary)]">キャラクターを選ぼう</h2>
+          <p class="text-xs text-[var(--ink-muted)]">あとからでも選び直せます</p>
         </div>
 
-        <div id="avatar-grid" class="w-full grid grid-cols-2 gap-2.5"></div>
+        <div id="avatar-grid" class="w-full grid grid-cols-2 gap-3"></div>
 
-        <p class="text-[11px] text-[var(--ink-muted)]">
+        <p class="text-xs text-[var(--ink-muted)]">
           選択中：<span id="avatar-selected-label" class="font-bold text-[var(--ink-primary)]">探偵</span>
         </p>
 
         <button
           id="confirm-avatar-btn"
           type="button"
-          class="w-full py-2.5 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition"
+          class="w-full py-3 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition"
         >
           次へ
         </button>
       </div>
     </div>
 
-    <!-- ゲーム概要の説明画面（せいが真ん中よりやや上＋下にセリフ欄） -->
+    <!-- ゲーム概要の説明画面（セリフの先頭が画面の真ん中あたりに来るバランス） -->
     <div
       id="intro-screen"
-      class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-6 py-8 overflow-y-auto"
+      class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-5 py-8 overflow-y-auto"
     >
-      <div class="w-full flex flex-col items-center gap-5 -mt-6 my-auto">
+      <div class="w-full flex flex-col items-center gap-6 pt-6 my-auto">
         <!-- せい（腕組み） -->
         <div class="relative flex flex-col items-center">
-          <div class="w-52 h-52 rounded-[36px] bg-white border border-[var(--line-soft)] shadow-[0_14px_34px_rgba(15,23,42,0.08)] flex items-center justify-center p-3 overflow-hidden">
+          <div class="w-56 h-56 rounded-[36px] bg-white border border-[var(--line-soft)] shadow-[0_14px_34px_rgba(15,23,42,0.08)] flex items-center justify-center p-3 overflow-hidden">
             <img
               id="intro-sei-img"
               src="./arm.PNG"
@@ -291,18 +291,19 @@
         </div>
 
         <!-- セリフ欄 -->
-        <div class="w-full bg-white border border-[var(--line-soft)] rounded-[28px] p-5 shadow-[0_10px_28px_rgba(15,23,42,0.06)] space-y-4">
-          <p class="text-[14.5px] font-bold leading-[1.9] text-[var(--ink-primary)] text-center">
-            僕はAIの星(せい)。<br />
-            これから僕が出す雑学が本当か嘘かを当てるゲームを始めよう。<br />
-            まずは5問解いてみよう！
+        <div class="w-full bg-white border border-[var(--line-soft)] rounded-[28px] p-6 shadow-[0_10px_28px_rgba(15,23,42,0.06)] space-y-5">
+          <p class="text-[15px] font-bold leading-[2] text-[var(--ink-primary)] text-center">
+            僕はAIの星(せい)だよ。<br />
+            僕が出す雑学が本当か嘘かを<br />
+            1問10秒で見抜いてみてね。<br />
+            まずは5問チャレンジしよう！
           </p>
 
           <!-- ミニルールチップ -->
-          <div class="flex items-center justify-center gap-2 pt-1">
-            <span class="px-2.5 py-1 rounded-full bg-[#F6F7F9] border border-[var(--line-soft)] text-[10.5px] font-bold text-[var(--ink-muted)]">1問10秒</span>
-            <span class="px-2.5 py-1 rounded-full bg-[#F6F7F9] border border-[var(--line-soft)] text-[10.5px] font-bold text-[var(--ink-muted)]">真・偽の2択</span>
-            <span class="px-2.5 py-1 rounded-full bg-[#F6F7F9] border border-[var(--line-soft)] text-[10.5px] font-bold text-[var(--ink-muted)]">全5問</span>
+          <div class="flex items-center justify-center gap-2">
+            <span class="px-3 py-1 rounded-full bg-[#F6F7F9] border border-[var(--line-soft)] text-[11px] font-bold text-[var(--ink-muted)]">1問10秒</span>
+            <span class="px-3 py-1 rounded-full bg-[#F6F7F9] border border-[var(--line-soft)] text-[11px] font-bold text-[var(--ink-muted)]">真・偽の2択</span>
+            <span class="px-3 py-1 rounded-full bg-[#F6F7F9] border border-[var(--line-soft)] text-[11px] font-bold text-[var(--ink-muted)]">全5問</span>
           </div>
 
           <button
@@ -1343,7 +1344,7 @@
       els.ribbonLayer.classList.remove('hidden');
       els.ribbonBanner.className = `ribbon-banner w-[130%] py-4 text-center text-white font-extrabold tracking-wider shadow-xl ${variantClass}`;
       els.ribbonText.textContent = label;
-      setTimeout(() => els.ribbonLayer.classList.add('hidden'), 1360);
+      setTimeout(() => els.ribbonLayer.classList.add('hidden'), 960);
     }
 
     function triggerStreakCelebration(streak) {
