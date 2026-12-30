@@ -13,7 +13,12 @@
   <!-- iPhoneでホーム画面から開いたときにブラウザのバーを隠す -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#F6F7F9" />
+  <!-- 画像の事前プリロード（ラグ対策） -->
   <link rel="preload" as="image" href="./sei.PNG" />
+  <link rel="preload" as="image" href="./arms.PNG" />
+  <link rel="preload" as="image" href="./check.PNG" />
+  <link rel="preload" as="image" href="./amazed.PNG" />
+  <link rel="preload" as="image" href="./happy.PNG" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -209,6 +214,44 @@
       </div>
     </div>
 
+    <!-- 初回ユーザー名入力画面 -->
+    <div
+      id="name-setup-screen"
+      class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-7 py-10"
+    >
+      <div class="w-full bg-white border border-[var(--line-soft)] rounded-[28px] p-6 shadow-[0_10px_30px_rgba(15,23,42,0.06)] flex flex-col items-center gap-5">
+        <div class="w-24 h-24 rounded-[24px] bg-[#F6F7F9] border border-[var(--line-soft)] flex items-center justify-center p-2 overflow-hidden">
+          <img
+            src="./sei.PNG"
+            alt="星（せい）"
+            class="w-full h-full object-contain select-none pointer-events-none sei-breath"
+          />
+        </div>
+        <div class="text-center space-y-1">
+          <h2 class="text-xl font-black tracking-tight text-[var(--ink-primary)]">はじめまして！</h2>
+          <p class="text-xs text-[var(--ink-muted)] leading-relaxed">
+            対戦に使うプレイヤー名を入力してね<br />（あとからタップで変更できます）
+          </p>
+        </div>
+        <div class="w-full space-y-3">
+          <input
+            id="player-name-input"
+            type="text"
+            maxlength="12"
+            placeholder="例：じょっちゃん"
+            class="w-full rounded-2xl border border-[var(--line-soft)] bg-[var(--bg-canvas)] px-4 py-3 text-sm font-bold text-center text-[var(--ink-primary)] focus:outline-none focus:border-[var(--ink-primary)] transition"
+          />
+          <button
+            id="start-with-name-btn"
+            type="button"
+            class="w-full py-3 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition"
+          >
+            ゲームをはじめる
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- ヘッダー -->
     <header class="shrink-0 bg-[#F6F7F9]/95 backdrop-blur-md px-4 pt-3.5 pb-2.5 border-b border-[var(--line-soft)]/80 space-y-2">
       <div class="flex items-center justify-between gap-2">
@@ -268,7 +311,14 @@
                   <path d="M22,84 C24,64 36,57 48,57 C60,57 72,64 74,84 Z" fill="#FFFFFF" stroke="#64748B" stroke-width="2.5" />
                 </svg>
               </div>
-              <span class="text-xs font-extrabold text-[var(--ink-primary)]">あなた</span>
+              <button
+                id="player-name-btn"
+                type="button"
+                title="タップして名前を変更"
+                class="text-xs font-extrabold text-[var(--ink-primary)] hover:underline underline-offset-2 truncate max-w-[110px]"
+              >
+                あなた
+              </button>
             </div>
 
             <div class="flex flex-col items-center justify-center px-1 gap-1.5">
@@ -390,6 +440,8 @@
               id="result-sei-img"
               src="./sei.PNG"
               alt="星（せい）"
+              decoding="sync"
+              fetchpriority="high"
               class="w-full h-full object-contain select-none pointer-events-none sei-breath"
             />
           </div>
@@ -472,9 +524,23 @@
   <script>
     const STORAGE_KEY = 'toribiai_fb_logs_v1';
     const GAS_URL_KEY = 'toribiai_gas_endpoint_v1';
+    const PLAYER_NAME_KEY = 'toribiai_player_name_v1';
     const ROUND_SIZE = 5;
     const TIME_LIMIT_SEC = 10;
     const LOAD_DURATION_MS = 2200;
+
+    // 画像を裏側で事前読み込みしてラグを解消
+    const PRELOAD_IMAGES = ['./sei.PNG', './arms.PNG', './check.PNG', './amazed.PNG', './happy.PNG'];
+    const imageCache = {};
+    function preloadAllImages() {
+      PRELOAD_IMAGES.forEach((src) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = src;
+        imageCache[src] = img;
+      });
+    }
+    preloadAllImages();
 
     // 精査済みDB（極端な嘘・ギャグ枠を全削除し、数値・名称・時代・仕組みのズレに統一）
     const BUILTIN_DB = [
@@ -614,6 +680,10 @@
     const els = {
       appFrame: document.getElementById('app-frame'),
       splashScreen: document.getElementById('splash-screen'),
+      nameSetupScreen: document.getElementById('name-setup-screen'),
+      playerNameInput: document.getElementById('player-name-input'),
+      startWithNameBtn: document.getElementById('start-with-name-btn'),
+      playerNameBtn: document.getElementById('player-name-btn'),
       loadingLabel: document.getElementById('loading-label'),
       loadingPercent: document.getElementById('loading-percent'),
       loadingBar: document.getElementById('loading-bar'),
@@ -668,6 +738,26 @@
       toast: document.getElementById('toast'),
     };
 
+    function loadPlayerName() {
+      try {
+        return (localStorage.getItem(PLAYER_NAME_KEY) || '').trim();
+      } catch (_) {
+        return '';
+      }
+    }
+
+    function savePlayerName(name) {
+      const cleaned = String(name || '').trim().slice(0, 12);
+      try {
+        if (cleaned) localStorage.setItem(PLAYER_NAME_KEY, cleaned);
+      } catch (_) {}
+      return cleaned;
+    }
+
+    function applyPlayerNameToUI(name) {
+      els.playerNameBtn.textContent = name || 'あなた';
+    }
+
     function loadStoredLogs() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -698,6 +788,7 @@
       typingDone: false,
       fbReason: null,
       fbLogs: loadStoredLogs(),
+      playerName: loadPlayerName(),
     };
 
     function showToast(msg) {
@@ -979,7 +1070,7 @@
       els.timerSec.textContent = '0';
       els.timerBar.style.width = '0%';
       els.resultScore.textContent = `${state.score} / ${QUESTIONS.length}`;
-      els.resultMessage.textContent = `最大連続正解：${state.maxStreak}問`;
+      els.resultMessage.textContent = `${state.playerName || 'あなた'}の最大連続正解：${state.maxStreak}問`;
 
       els.resultBreakdown.innerHTML = '';
       state.results.forEach((r, i) => {
@@ -997,6 +1088,38 @@
         els.resultBreakdown.appendChild(row);
       });
     }
+
+    // 名前入力・変更まわり
+    function openNameSetup() {
+      els.playerNameInput.value = state.playerName || '';
+      els.nameSetupScreen.classList.remove('hidden');
+      setTimeout(() => els.playerNameInput.focus(), 80);
+    }
+
+    function submitPlayerName() {
+      const entered = els.playerNameInput.value.trim();
+      if (!entered) {
+        showToast('名前を入力してね');
+        return;
+      }
+      state.playerName = savePlayerName(entered);
+      applyPlayerNameToUI(state.playerName);
+      els.nameSetupScreen.classList.add('hidden');
+      if (state.index === 0 && !state.answered && !state.timerId && els.resultView.classList.contains('hidden')) {
+        renderQuestion();
+      } else {
+        showToast(`名前を「${state.playerName}」にしました`);
+      }
+    }
+
+    els.startWithNameBtn.addEventListener('click', submitPlayerName);
+    els.playerNameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitPlayerName();
+    });
+    els.playerNameBtn.addEventListener('click', () => {
+      stopTimers();
+      openNameSetup();
+    });
 
     els.questionCard.addEventListener('click', () => {
       if (!state.answered && !state.typingDone) revealFullStatement();
@@ -1150,6 +1273,7 @@
     function startSplashAndBoot() {
       updateLogCount();
       updateStreakBadge(0, false);
+      applyPlayerNameToUI(state.playerName);
       const startedAt = Date.now();
       const timer = setInterval(() => {
         const progress = Math.min(1, (Date.now() - startedAt) / LOAD_DURATION_MS);
@@ -1163,7 +1287,11 @@
           els.splashScreen.style.opacity = '0';
           setTimeout(() => {
             els.splashScreen.classList.add('hidden');
-            renderQuestion();
+            if (!state.playerName) {
+              openNameSetup();
+            } else {
+              renderQuestion();
+            }
           }, 420);
         }
       }, 30);
