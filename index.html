@@ -237,7 +237,6 @@
           </p>
         </div>
         <div class="w-full space-y-3">
-          <!-- iOS Safariの自動ズーム防止のため16pxを指定 -->
           <input
             id="player-name-input"
             type="text"
@@ -256,7 +255,7 @@
       </div>
     </div>
 
-    <!-- キャラクター（アイコン）選択画面（6枚を横2×縦3で均等配置・一画面に収まるサイズ） -->
+    <!-- キャラクター（アイコン）選択画面（6枚を横2×縦3で均等配置） -->
     <div
       id="avatar-setup-screen"
       class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-5 py-4 overflow-y-auto"
@@ -278,8 +277,41 @@
           type="button"
           class="w-full py-2.5 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition"
         >
-          このキャラではじめる
+          次へ
         </button>
+      </div>
+    </div>
+
+    <!-- ゲーム概要の説明画面（せいが真ん中よりやや上＋下にセリフ欄） -->
+    <div
+      id="intro-screen"
+      class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-6 py-8"
+    >
+      <div class="w-full flex flex-col items-center gap-6 -mt-6">
+        <div class="w-48 h-48 rounded-[32px] bg-white border border-[var(--line-soft)] shadow-[0_10px_28px_rgba(15,23,42,0.06)] flex items-center justify-center p-3 overflow-hidden">
+          <img
+            id="intro-sei-img"
+            src="./arms.PNG"
+            alt="星（せい）"
+            class="w-full h-full object-contain select-none pointer-events-none sei-breath"
+          />
+        </div>
+
+        <div class="w-full bg-white border border-[var(--line-soft)] rounded-[26px] p-5 shadow-[0_8px_24px_rgba(15,23,42,0.06)] space-y-4">
+          <div class="inline-flex items-center px-3 py-1 rounded-full bg-[#F6F7F9] border border-[var(--line-soft)] text-[11px] font-extrabold text-[var(--ink-primary)]">
+            星（せい）
+          </div>
+          <p class="jp-copy text-[15px] font-bold leading-[1.85] text-[var(--ink-primary)]">
+            僕はAIの星(せい)。これから僕が出す雑学が本当か嘘かを当てるゲームを始めよう。まずは5問解いてみよう！
+          </p>
+          <button
+            id="start-intro-btn"
+            type="button"
+            class="w-full py-3 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition"
+          >
+            5問チャレンジをはじめる
+          </button>
+        </div>
       </div>
     </div>
 
@@ -543,7 +575,7 @@
     }
     preloadAllImages();
 
-    // 精査済みDB（極端な嘘・ギャグ枠を全削除し、数値・名称・時代・仕組みのズレに統一）
+    // 精査済みDB
     const BUILTIN_DB = [
       // 科学・宇宙
       { id: 'S001', genre: '科学・宇宙', level: 1, statement: '地球の自然衛星は月1つだけである。', isTrue: true, hallucination: '地球の自然衛星は月と火星の2つである。', explanation: '地球の自然衛星は月1つだけです。火星は太陽を公転する別の惑星です。' },
@@ -692,6 +724,9 @@
       avatarGrid: document.getElementById('avatar-grid'),
       avatarSelectedLabel: document.getElementById('avatar-selected-label'),
       confirmAvatarBtn: document.getElementById('confirm-avatar-btn'),
+      introScreen: document.getElementById('intro-screen'),
+      introSeiImg: document.getElementById('intro-sei-img'),
+      startIntroBtn: document.getElementById('start-intro-btn'),
       playerAvatarBtn: document.getElementById('player-avatar-btn'),
       playPlayerImg: document.getElementById('play-player-img'),
       playerNameBtn: document.getElementById('player-name-btn'),
@@ -839,6 +874,22 @@
       setTimeout(() => els.toast.classList.add('hidden'), 2000);
     }
 
+    // ゲーム概要説明画面を開く
+    function openIntroScreen() {
+      hideGameShell();
+      els.introSeiImg.onerror = () => {
+        els.introSeiImg.onerror = null;
+        els.introSeiImg.src = './sei.PNG';
+      };
+      els.introSeiImg.src = './arms.PNG';
+      els.introScreen.classList.remove('hidden');
+    }
+
+    els.startIntroBtn.addEventListener('click', () => {
+      els.introScreen.classList.add('hidden');
+      renderQuestion();
+    });
+
     // キャラクター選択グリッドを描画
     function renderAvatarGrid() {
       els.avatarGrid.innerHTML = '';
@@ -867,7 +918,7 @@
       hideGameShell();
       state.isChangingAvatar = isChanging;
       state.pendingAvatarId = state.avatarId || AVATAR_LIST[0].id;
-      els.confirmAvatarBtn.textContent = isChanging ? 'このキャラに変更する' : 'このキャラではじめる';
+      els.confirmAvatarBtn.textContent = isChanging ? 'このキャラに変更する' : '次へ';
       renderAvatarGrid();
       els.avatarSetupScreen.classList.remove('hidden');
     }
@@ -885,7 +936,7 @@
           startCountdown();
         }
       } else {
-        renderQuestion();
+        openIntroScreen();
       }
     });
 
