@@ -214,7 +214,7 @@
       </div>
     </div>
 
-    <!-- 初回ユーザー名入力画面 -->
+    <!-- 初回ユーザー名入力画面（変更は1回のみ） -->
     <div
       id="name-setup-screen"
       class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-7 py-10"
@@ -228,9 +228,9 @@
           />
         </div>
         <div class="text-center space-y-1">
-          <h2 class="text-xl font-black tracking-tight text-[var(--ink-primary)]">はじめまして！</h2>
-          <p class="text-xs text-[var(--ink-muted)] leading-relaxed">
-            対戦に使うプレイヤー名を入力してね<br />（あとからタップで変更できます）
+          <h2 id="name-setup-title" class="text-xl font-black tracking-tight text-[var(--ink-primary)]">はじめまして！</h2>
+          <p id="name-setup-desc" class="text-xs text-[var(--ink-muted)] leading-relaxed">
+            対戦に使うプレイヤー名を入力してね<br />（ユーザー名はあと1回のみ変更できます）
           </p>
         </div>
         <div class="w-full space-y-3">
@@ -246,9 +246,36 @@
             type="button"
             class="w-full py-3 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition"
           >
-            ゲームをはじめる
+            キャラクターを選ぶ
           </button>
         </div>
+      </div>
+    </div>
+
+    <!-- キャラクター（アイコン）選択画面（8枚を4×2で均等配置） -->
+    <div
+      id="avatar-setup-screen"
+      class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-5 py-8"
+    >
+      <div class="w-full bg-white border border-[var(--line-soft)] rounded-[28px] p-5 shadow-[0_10px_30px_rgba(15,23,42,0.06)] flex flex-col items-center gap-4">
+        <div class="text-center space-y-1">
+          <h2 class="text-lg font-black tracking-tight text-[var(--ink-primary)]">キャラクターを選ぼう</h2>
+          <p class="text-[11px] text-[var(--ink-muted)]">あとからでも選び直せます</p>
+        </div>
+
+        <div id="avatar-grid" class="w-full grid grid-cols-4 gap-2.5"></div>
+
+        <p class="text-[11px] text-[var(--ink-muted)]">
+          選択中：<span id="avatar-selected-label" class="font-bold text-[var(--ink-primary)]">探偵</span>
+        </p>
+
+        <button
+          id="confirm-avatar-btn"
+          type="button"
+          class="w-full py-3 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition"
+        >
+          このキャラではじめる
+        </button>
       </div>
     </div>
 
@@ -301,20 +328,23 @@
         <div class="bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[22px] p-3 shadow-[0_4px_16px_rgba(15,23,42,0.04)]">
           <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <div class="flex flex-col items-center gap-1">
-              <div class="w-16 h-16 rounded-2xl bg-[#F6F7F9] border border-[var(--line-soft)] flex items-center justify-center overflow-hidden">
-                <svg viewBox="0 0 96 96" class="w-14 h-14" aria-label="あなた" role="img">
-                  <circle cx="48" cy="36" r="17" fill="#E2E8F0" stroke="#64748B" stroke-width="2.5" />
-                  <path d="M31,32 C34,18 62,18 65,32 C58,27 38,27 31,32 Z" fill="#334155" />
-                  <circle cx="42" cy="37" r="2.2" fill="#1E293B" />
-                  <circle cx="54" cy="37" r="2.2" fill="#1E293B" />
-                  <path d="M44,45 Q48,48 52,45" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round" />
-                  <path d="M22,84 C24,64 36,57 48,57 C60,57 72,64 74,84 Z" fill="#FFFFFF" stroke="#64748B" stroke-width="2.5" />
-                </svg>
-              </div>
+              <button
+                id="player-avatar-btn"
+                type="button"
+                title="タップしてキャラクターを変更"
+                class="w-16 h-16 rounded-2xl bg-[#F6F7F9] border border-[var(--line-soft)] flex items-center justify-center overflow-hidden hover:border-[var(--ink-primary)] transition"
+              >
+                <img
+                  id="play-player-img"
+                  src="./detective.jpeg"
+                  alt="あなたのアイコン"
+                  class="w-full h-full object-cover select-none pointer-events-none"
+                />
+              </button>
               <button
                 id="player-name-btn"
                 type="button"
-                title="タップして名前を変更"
+                title="タップして名前を変更（1回のみ）"
                 class="text-xs font-extrabold text-[var(--ink-primary)] hover:underline underline-offset-2 truncate max-w-[110px]"
               >
                 あなた
@@ -525,12 +555,29 @@
     const STORAGE_KEY = 'toribiai_fb_logs_v1';
     const GAS_URL_KEY = 'toribiai_gas_endpoint_v1';
     const PLAYER_NAME_KEY = 'toribiai_player_name_v1';
+    const PLAYER_NAME_CHANGED_KEY = 'toribiai_player_name_changed_v1';
+    const PLAYER_AVATAR_KEY = 'toribiai_player_avatar_v1';
     const ROUND_SIZE = 5;
     const TIME_LIMIT_SEC = 10;
     const LOAD_DURATION_MS = 2200;
 
+    // 選べるキャラクター8体
+    const AVATAR_LIST = [
+      { id: 'detective', label: '探偵', src: './detective.jpeg' },
+      { id: 'sleepy', label: '猫耳パーカー', src: './sleepy.jpeg' },
+      { id: 'star', label: '星サングラス', src: './star.jpeg' },
+      { id: 'astrologer', label: '星と月', src: './astrologer.jpeg' },
+      { id: 'scientist', label: '科学者', src: './scientist.jpeg' },
+      { id: 'gamer', label: 'ゲーマー', src: './gamer.jpeg' },
+      { id: 'kitsune', label: '狐面', src: './kitsune.jpeg' },
+      { id: 'champion', label: 'クイズ王', src: './champion.jpeg' },
+    ];
+
     // 画像を裏側で事前読み込みしてラグを解消
-    const PRELOAD_IMAGES = ['./sei.PNG', './arms.PNG', './check.PNG', './amazed.PNG', './happy.PNG'];
+    const PRELOAD_IMAGES = [
+      './sei.PNG', './arms.PNG', './check.PNG', './amazed.PNG', './happy.PNG',
+      ...AVATAR_LIST.map((a) => a.src),
+    ];
     const imageCache = {};
     function preloadAllImages() {
       PRELOAD_IMAGES.forEach((src) => {
@@ -642,7 +689,6 @@
     let activePool = BUILTIN_DB.slice();
     let unusedPool = [];
 
-    // 改善版出題アルゴリズム：重複防止＋真偽の極端な偏りを防止
     function drawRoundQuestions(count = ROUND_SIZE) {
       if (unusedPool.length < count) {
         const usedIds = new Set(unusedPool.map((q) => q.id));
@@ -681,8 +727,16 @@
       appFrame: document.getElementById('app-frame'),
       splashScreen: document.getElementById('splash-screen'),
       nameSetupScreen: document.getElementById('name-setup-screen'),
+      nameSetupTitle: document.getElementById('name-setup-title'),
+      nameSetupDesc: document.getElementById('name-setup-desc'),
       playerNameInput: document.getElementById('player-name-input'),
       startWithNameBtn: document.getElementById('start-with-name-btn'),
+      avatarSetupScreen: document.getElementById('avatar-setup-screen'),
+      avatarGrid: document.getElementById('avatar-grid'),
+      avatarSelectedLabel: document.getElementById('avatar-selected-label'),
+      confirmAvatarBtn: document.getElementById('confirm-avatar-btn'),
+      playerAvatarBtn: document.getElementById('player-avatar-btn'),
+      playPlayerImg: document.getElementById('play-player-img'),
       playerNameBtn: document.getElementById('player-name-btn'),
       loadingLabel: document.getElementById('loading-label'),
       loadingPercent: document.getElementById('loading-percent'),
@@ -739,23 +793,37 @@
     };
 
     function loadPlayerName() {
-      try {
-        return (localStorage.getItem(PLAYER_NAME_KEY) || '').trim();
-      } catch (_) {
-        return '';
-      }
+      try { return (localStorage.getItem(PLAYER_NAME_KEY) || '').trim(); } catch (_) { return ''; }
     }
-
     function savePlayerName(name) {
       const cleaned = String(name || '').trim().slice(0, 12);
-      try {
-        if (cleaned) localStorage.setItem(PLAYER_NAME_KEY, cleaned);
-      } catch (_) {}
+      try { if (cleaned) localStorage.setItem(PLAYER_NAME_KEY, cleaned); } catch (_) {}
       return cleaned;
+    }
+    function loadNameChangedFlag() {
+      try { return localStorage.getItem(PLAYER_NAME_CHANGED_KEY) === '1'; } catch (_) { return false; }
+    }
+    function saveNameChangedFlag() {
+      try { localStorage.setItem(PLAYER_NAME_CHANGED_KEY, '1'); } catch (_) {}
+    }
+    function loadPlayerAvatarId() {
+      try { return (localStorage.getItem(PLAYER_AVATAR_KEY) || '').trim(); } catch (_) { return ''; }
+    }
+    function savePlayerAvatarId(id) {
+      try { if (id) localStorage.setItem(PLAYER_AVATAR_KEY, id); } catch (_) {}
     }
 
     function applyPlayerNameToUI(name) {
       els.playerNameBtn.textContent = name || 'あなた';
+    }
+    function applyPlayerAvatarToUI(avatarId) {
+      const found = AVATAR_LIST.find((a) => a.id === avatarId) || AVATAR_LIST[0];
+      els.playPlayerImg.onerror = () => {
+        els.playPlayerImg.onerror = null;
+        els.playPlayerImg.src = './sei.PNG';
+      };
+      els.playPlayerImg.src = found.src;
+      els.playPlayerImg.alt = found.label;
     }
 
     function loadStoredLogs() {
@@ -789,6 +857,11 @@
       fbReason: null,
       fbLogs: loadStoredLogs(),
       playerName: loadPlayerName(),
+      nameChangedOnce: loadNameChangedFlag(),
+      avatarId: loadPlayerAvatarId(),
+      pendingAvatarId: loadPlayerAvatarId() || AVATAR_LIST[0].id,
+      isRenaming: false,
+      isChangingAvatar: false,
     };
 
     function showToast(msg) {
@@ -802,6 +875,116 @@
     function updateLogCount() {
       els.logCount.textContent = String(state.fbLogs.length);
     }
+
+    // キャラクター選択グリッドを描画
+    function renderAvatarGrid() {
+      els.avatarGrid.innerHTML = '';
+      const current = AVATAR_LIST.find((a) => a.id === state.pendingAvatarId) || AVATAR_LIST[0];
+      els.avatarSelectedLabel.textContent = current.label;
+
+      AVATAR_LIST.forEach((avatar) => {
+        const selected = avatar.id === state.pendingAvatarId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `aspect-square rounded-2xl overflow-hidden border-2 transition active:scale-95 bg-[#F6F7F9] ${
+          selected
+            ? 'border-[var(--ink-primary)] ring-2 ring-[var(--ink-primary)]/25 shadow-md'
+            : 'border-[var(--line-soft)] hover:border-slate-400'
+        }`;
+        btn.innerHTML = `<img src="${avatar.src}" alt="${avatar.label}" class="w-full h-full object-cover select-none pointer-events-none" />`;
+        btn.addEventListener('click', () => {
+          state.pendingAvatarId = avatar.id;
+          renderAvatarGrid();
+        });
+        els.avatarGrid.appendChild(btn);
+      });
+    }
+
+    function openAvatarSetup(isChanging = false) {
+      state.isChangingAvatar = isChanging;
+      state.pendingAvatarId = state.avatarId || AVATAR_LIST[0].id;
+      els.confirmAvatarBtn.textContent = isChanging ? 'このキャラに変更する' : 'このキャラではじめる';
+      renderAvatarGrid();
+      els.avatarSetupScreen.classList.remove('hidden');
+    }
+
+    els.confirmAvatarBtn.addEventListener('click', () => {
+      state.avatarId = state.pendingAvatarId;
+      savePlayerAvatarId(state.avatarId);
+      applyPlayerAvatarToUI(state.avatarId);
+      els.avatarSetupScreen.classList.add('hidden');
+      if (state.isChangingAvatar) {
+        const found = AVATAR_LIST.find((a) => a.id === state.avatarId);
+        showToast(`キャラを「${found ? found.label : ''}」にしました`);
+        if (!state.answered && els.resultView.classList.contains('hidden')) {
+          startCountdown();
+        }
+      } else {
+        renderQuestion();
+      }
+    });
+
+    els.playerAvatarBtn.addEventListener('click', () => {
+      stopTimers();
+      openAvatarSetup(true);
+    });
+
+    // 名前入力・変更（変更は1回のみ）
+    function openNameSetup(isRenaming = false) {
+      state.isRenaming = isRenaming;
+      els.playerNameInput.value = state.playerName || '';
+      if (isRenaming) {
+        els.nameSetupTitle.textContent = 'ユーザー名の変更';
+        els.nameSetupDesc.innerHTML = '変更できるのは<strong>あと1回のみ</strong>です。';
+        els.startWithNameBtn.textContent = 'この名前に変更する';
+      } else {
+        els.nameSetupTitle.textContent = 'はじめまして！';
+        els.nameSetupDesc.innerHTML = '対戦に使うプレイヤー名を入力してね<br />（ユーザー名はあと1回のみ変更できます）';
+        els.startWithNameBtn.textContent = 'キャラクターを選ぶ';
+      }
+      els.nameSetupScreen.classList.remove('hidden');
+      setTimeout(() => els.playerNameInput.focus(), 80);
+    }
+
+    function submitPlayerName() {
+      const entered = els.playerNameInput.value.trim();
+      if (!entered) {
+        showToast('名前を入力してね');
+        return;
+      }
+      if (state.isRenaming) {
+        if (entered === state.playerName) {
+          els.nameSetupScreen.classList.add('hidden');
+          if (!state.answered && els.resultView.classList.contains('hidden')) startCountdown();
+          return;
+        }
+        state.playerName = savePlayerName(entered);
+        state.nameChangedOnce = true;
+        saveNameChangedFlag();
+        applyPlayerNameToUI(state.playerName);
+        els.nameSetupScreen.classList.add('hidden');
+        showToast(`名前を「${state.playerName}」に変更しました`);
+        if (!state.answered && els.resultView.classList.contains('hidden')) startCountdown();
+      } else {
+        state.playerName = savePlayerName(entered);
+        applyPlayerNameToUI(state.playerName);
+        els.nameSetupScreen.classList.add('hidden');
+        openAvatarSetup(false);
+      }
+    }
+
+    els.startWithNameBtn.addEventListener('click', submitPlayerName);
+    els.playerNameInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitPlayerName();
+    });
+    els.playerNameBtn.addEventListener('click', () => {
+      if (state.nameChangedOnce) {
+        showToast('ユーザー名は変更済みです（変更は1回のみ）');
+        return;
+      }
+      stopTimers();
+      openNameSetup(true);
+    });
 
     // 連続バッジ：絵文字なし、色と光だけで段階的に強調
     function updateStreakBadge(streak, animate = false) {
@@ -830,7 +1013,6 @@
       }
     }
 
-    // 紙吹雪パーティクル生成
     function spawnConfetti(count, colors) {
       els.fxLayer.innerHTML = '';
       for (let i = 0; i < count; i += 1) {
@@ -858,7 +1040,6 @@
       }, 1400);
     }
 
-    // 画面揺れ＆フラッシュ
     function triggerFrameEffect(level) {
       els.appFrame.classList.remove('shake-light', 'shake-strong');
       void els.appFrame.offsetWidth;
@@ -880,7 +1061,6 @@
       setTimeout(() => els.ribbonLayer.classList.add('hidden'), 1360);
     }
 
-    // 連続正解数に応じて色・光・パーティクルを段階的に派手にする
     function triggerStreakCelebration(streak) {
       if (streak === 1) {
         triggerRibbon('正解！', 'bg-emerald-500 text-2xl');
@@ -1051,7 +1231,6 @@
       els.quizView.classList.add('hidden');
       els.resultView.classList.remove('hidden');
 
-      // スコアに応じてリザルト画面のせい画像を切り替え
       let resultImg = './arms.PNG';
       if (state.score >= 5) {
         resultImg = './happy.PNG';
@@ -1088,38 +1267,6 @@
         els.resultBreakdown.appendChild(row);
       });
     }
-
-    // 名前入力・変更まわり
-    function openNameSetup() {
-      els.playerNameInput.value = state.playerName || '';
-      els.nameSetupScreen.classList.remove('hidden');
-      setTimeout(() => els.playerNameInput.focus(), 80);
-    }
-
-    function submitPlayerName() {
-      const entered = els.playerNameInput.value.trim();
-      if (!entered) {
-        showToast('名前を入力してね');
-        return;
-      }
-      state.playerName = savePlayerName(entered);
-      applyPlayerNameToUI(state.playerName);
-      els.nameSetupScreen.classList.add('hidden');
-      if (state.index === 0 && !state.answered && !state.timerId && els.resultView.classList.contains('hidden')) {
-        renderQuestion();
-      } else {
-        showToast(`名前を「${state.playerName}」にしました`);
-      }
-    }
-
-    els.startWithNameBtn.addEventListener('click', submitPlayerName);
-    els.playerNameInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') submitPlayerName();
-    });
-    els.playerNameBtn.addEventListener('click', () => {
-      stopTimers();
-      openNameSetup();
-    });
 
     els.questionCard.addEventListener('click', () => {
       if (!state.answered && !state.typingDone) revealFullStatement();
@@ -1274,6 +1421,7 @@
       updateLogCount();
       updateStreakBadge(0, false);
       applyPlayerNameToUI(state.playerName);
+      applyPlayerAvatarToUI(state.avatarId);
       const startedAt = Date.now();
       const timer = setInterval(() => {
         const progress = Math.min(1, (Date.now() - startedAt) / LOAD_DURATION_MS);
@@ -1288,7 +1436,9 @@
           setTimeout(() => {
             els.splashScreen.classList.add('hidden');
             if (!state.playerName) {
-              openNameSetup();
+              openNameSetup(false);
+            } else if (!state.avatarId) {
+              openAvatarSetup(false);
             } else {
               renderQuestion();
             }
