@@ -374,7 +374,8 @@
             />
           </button>
 
-          <div class="flex flex-col items-center gap-1">
+          <!-- キャラ名表示を削除し、ユーザー名の横にLv（レベル）バッジを配置 -->
+          <div class="flex items-center justify-center gap-2">
             <button
               id="home-name-btn"
               type="button"
@@ -383,8 +384,11 @@
             >
               あなた
             </button>
-            <span id="home-avatar-label" class="px-3 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-extrabold text-amber-700">
-              探偵
+            <span
+              id="home-level-badge"
+              class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-white text-[12px] font-black tracking-tight shadow-sm tabular-nums"
+            >
+              Lv.1
             </span>
           </div>
         </div>
@@ -507,8 +511,11 @@
             class="w-14 h-14 rounded-2xl object-cover border-2 border-white shadow-sm bg-white"
           />
           <div class="min-w-0 flex-1">
-            <p id="profile-name" class="text-base font-black text-[var(--ink-primary)] truncate">あなた</p>
-            <p id="profile-avatar-text" class="text-xs font-bold text-blue-600">探偵</p>
+            <div class="flex items-center gap-2">
+              <p id="profile-name" class="text-base font-black text-[var(--ink-primary)] truncate">あなた</p>
+              <span id="profile-level-badge" class="px-2 py-0.5 rounded-full bg-amber-400 text-white text-[10px] font-black tabular-nums">Lv.1</span>
+            </div>
+            <p id="profile-xp-text" class="text-[11px] font-bold text-blue-600 mt-0.5">次のレベルまであと 100 XP</p>
           </div>
         </div>
 
@@ -725,13 +732,22 @@
             >
               もう一度遊ぶ
             </button>
-            <button
-              id="result-home-btn"
-              type="button"
-              class="hidden w-full py-2 rounded-2xl font-extrabold text-xs bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 active:scale-[0.99] transition"
-            >
-              ホーム画面に戻る
-            </button>
+            <div class="grid grid-cols-2 gap-1.5">
+              <button
+                id="result-share-btn"
+                type="button"
+                class="py-2 rounded-2xl font-extrabold text-xs bg-sky-50 border border-sky-200 text-sky-700 hover:bg-sky-100 active:scale-[0.99] transition"
+              >
+                結果をSNSでシェア
+              </button>
+              <button
+                id="result-home-btn"
+                type="button"
+                class="hidden py-2 rounded-2xl font-extrabold text-xs bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 active:scale-[0.99] transition"
+              >
+                ホームに戻る
+              </button>
+            </div>
           </div>
         </div>
         <div id="result-breakdown" class="space-y-1.5 pb-4"></div>
@@ -772,7 +788,7 @@
   </div>
 
   <script>
-    // GASでスプレッドシートをWebアプリ化したURLをここに入れると最新DBを自動取得します（空欄なら内蔵DBで動作）
+    // GASでスプレッドシートをWebアプリ化したURLをここに入れると最新DB（全150問＋チュートリアル5問）を自動取得します
     const GAS_DB_URL = '';
 
     const STORAGE_KEY = 'toribiai_fb_logs_v1';
@@ -781,12 +797,20 @@
     const PLAYER_AVATAR_KEY = 'toribiai_player_avatar_v1';
     const INTRO_DONE_KEY = 'toribiai_intro_done_v1';
     const STATS_KEY = 'toribiai_stats_v1';
+    const RECENT_IDS_KEY = 'toribiai_recent_ids_v1';
     const INTRO_ROUND_SIZE = 5;
     const STANDARD_ROUND_SIZE = 10;
     const TIME_LIMIT_SEC = 10;
     const LOAD_DURATION_MS = 2200;
 
-    // 空欄時に自動で付ける名前候補
+    // 仮置きレベル計算（1問正解=+20XP, プレイ完了=+15XP, 100XPごとにLvUP）
+    function calcLevelFromStats(stats) {
+      const xp = (stats.totalCorrect * 20) + (stats.games * 15);
+      const level = Math.floor(xp / 100) + 1;
+      const toNext = 100 - (xp % 100);
+      return { level, xp, toNext };
+    }
+
     const AUTO_NAMES = [
       'とりびあ見習い',
       '雑学ハンター',
@@ -810,7 +834,6 @@
       'エンタメ',
     ];
 
-    // 選べるキャラクター6体（横2×縦3）
     const AVATAR_LIST = [
       { id: 'detective', label: '探偵', src: './detective.jpeg' },
       { id: 'sleepy', label: '猫耳パーカー', src: './sleepy.jpeg' },
@@ -835,16 +858,16 @@
     }
     preloadAllImages();
 
-    // 「チュートリアル問題」タブから厳選5問（真3・偽2）
+    // チュートリアル5問（歴史を坂本龍馬の問題に変更済み）
     let TUTORIAL_DB = [
       { id: 'T001', genre: '科学・宇宙', level: 1, statement: '金星は地球と同じ向きではなく、逆向きに自転している。', isTrue: true, explanation: '金星は公転向きと逆の時計回り（東から西）に自転している。' },
-      { id: 'T002', genre: '歴史・偉人', level: 1, statement: '江戸時代は1600年の関ヶ原の戦いの直後に徳川家康が初代将軍となり始まった。', isTrue: false, explanation: '1600年は関ヶ原の戦いの年。徳川家康が征夷大将軍に任命され江戸幕府を開いたのは1603年。' },
+      { id: 'T002', genre: '歴史・偉人', level: 1, statement: '坂本龍馬は薩長同盟の仲介に関わったとされる。', isTrue: true, explanation: '対立していた薩摩藩と長州藩の同盟（1866年）の仲介に関わったことで知られる。' },
       { id: 'T003', genre: '食べ物・日常', level: 1, statement: 'コーヒー豆は「豆」ではなく、コーヒーノキという植物の実の「種」である。', isTrue: true, explanation: 'アカネ科のコーヒーノキの果実（コーヒーチェリー）の中にある種子を精製・焙煎したもの。' },
       { id: 'T004', genre: '言葉・ことわざ', level: 1, statement: '「役不足」の辞書的な本来の意味は「能力が低くて与えられた仕事ができないこと」である。', isTrue: false, explanation: '本来の意味は「本人の実力に対して、役目が軽すぎること」。実力が足りない意味は「力不足」。' },
-      { id: 'T005', genre: '生き物', level: 1, statement: 'キリンの首の骨（頸椎）の数は、人間と同じ7個である。', isTrue: true, explanation: '多くの哺乳類と同様、頸椎は7個。1つひとつの骨が長く伸びている。' },
+      { id: 'T005', genre: '生き物', level: 1, statement: 'キリンの首の骨（頸椎）の数は、人間の2倍の14個である。', isTrue: false, explanation: '多くの哺乳類と同様、頸椎は人間と同じ7個。1つひとつの骨が長く伸びている。' },
     ];
 
-    // 通常出題用DB（チュートリアル5問を除いた精査済みプール。GAS_DB_URL設定時はスプレッドシート150問で上書き）
+    // 通常出題用DB（チュートリアル5問を除いた精査済みプール。GAS_DB_URL設定時は全150問で自動上書き）
     let MAIN_DB = [
       // 科学・宇宙
       { id: 'S001', genre: '科学・宇宙', level: 1, statement: '地球の自然衛星は月1つだけである。', isTrue: true, hallucination: '地球の自然衛星は月と火星の2つである。', explanation: '地球の自然衛星は月1つだけです。火星は太陽を公転する別の惑星です。' },
@@ -864,7 +887,7 @@
       { id: 'H006', genre: '歴史・偉人', level: 2, statement: '明治維新は1868年に戊辰戦争などと共に進んだ。', isTrue: true, hallucination: '明治維新は1853年のペリー来航の年に完了した。', explanation: '1853年はペリー来航の年で、明治元年は1868年です。' },
       { id: 'H007', genre: '歴史・偉人', level: 3, statement: '和同開珎は奈良時代に発行された銭貨である。', isTrue: true, hallucination: '和同開珎は室町時代に発行された銭貨である。', explanation: '708年（和銅元年）に発行された銅銭・銀銭です。' },
       { id: 'H008', genre: '歴史・偉人', level: 3, statement: '遣唐使は平安時代末期まで毎年欠かさず派遣された。', isTrue: false, hallucination: '遣唐使は平安時代末期まで毎年欠かさず派遣された。', explanation: '遣唐使は不定期派遣で、894年に菅原道真の建議で停止されました。' },
-      { id: 'H009', genre: '歴史・偉人', level: 3, statement: '坂本龍馬は薩長同盟の仲介に関わったとされる。', isTrue: true, hallucination: '坂本龍馬は安政の大獄を主導した人物である。', explanation: '安政の大獄を主導したのは井伊直弼です。龍馬は薩長同盟の成立に関与しました。' },
+      { id: 'H009', genre: '歴史・偉人', level: 1, statement: '江戸時代は1600年の関ヶ原の戦いの直後に徳川家康が初代将軍となり始まった。', isTrue: false, hallucination: '江戸時代は1600年の関ヶ原の戦いの直後に徳川家康が初代将軍となり始まった。', explanation: '1600年は関ヶ原の戦いの年。徳川家康が征夷大将軍に任命され江戸幕府を開いたのは1603年。' },
       { id: 'H010', genre: '歴史・偉人', level: 4, statement: 'ローマ帝国の公用語はラテン語のみに固定されていた。', isTrue: false, hallucination: 'ローマ帝国の公用語はラテン語のみに固定されていた。', explanation: '東方地域を中心にギリシャ語も行政や文化で広く使われました。' },
       // 食べ物・日常
       { id: 'F001', genre: '食べ物・日常', level: 1, statement: 'はちみつは糖度が高く水分が少ないため腐りにくい。', isTrue: true, hallucination: 'はちみつは未開封でも常温で1か月ほどで腐る。', explanation: '水分活性が低く微生物が繁殖しにくいため、長期間保存できます。' },
@@ -909,7 +932,6 @@
       { id: 'E010', genre: 'エンタメ', level: 4, statement: 'オーケストラでチューニングの基準音にA（ラ）が使われることが多い。', isTrue: true, hallucination: 'オーケストラでチューニングの基準音にC（ド）が使われることが多い。', explanation: '一般的に440Hz〜442HzのA（ラ）の音が基準として広く使われます。' },
     ];
 
-    // GASから最新DBを読み込む（設定されている場合）
     async function syncExternalDB() {
       if (!GAS_DB_URL) return;
       try {
@@ -922,9 +944,7 @@
         if (Array.isArray(data.questions) && data.questions.length > 0) {
           MAIN_DB = data.questions;
         }
-      } catch (_) {
-        // 通信エラー時は内蔵DBでそのまま続行
-      }
+      } catch (_) {}
     }
 
     function formatJapanesePhraseBreaks(text) {
@@ -949,6 +969,21 @@
       return arr;
     }
 
+    function loadRecentIds() {
+      try {
+        const raw = localStorage.getItem(RECENT_IDS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (_) {
+        return [];
+      }
+    }
+    function saveRecentIds(ids) {
+      try {
+        localStorage.setItem(RECENT_IDS_KEY, JSON.stringify(ids.slice(-30)));
+      } catch (_) {}
+    }
+
     function drawTutorialQuestions() {
       return shuffleArray(TUTORIAL_DB).slice(0, INTRO_ROUND_SIZE).map((item) => ({
         id: item.id,
@@ -960,11 +995,18 @@
       }));
     }
 
+    // 選ぶ際に毎回完全シャッフル（直近で出た問題もできるだけ避ける）
     function drawRoundQuestions(count = STANDARD_ROUND_SIZE, genreFilter = null) {
       const source = genreFilter
         ? MAIN_DB.filter((q) => q.genre === genreFilter)
         : MAIN_DB;
-      const picked = shuffleArray(source).slice(0, count);
+      const recent = new Set(loadRecentIds());
+      const fresh = shuffleArray(source.filter((q) => !recent.has(q.id)));
+      const seen = shuffleArray(source.filter((q) => recent.has(q.id)));
+      const combined = fresh.concat(seen);
+      const picked = shuffleArray(combined.slice(0, count));
+
+      saveRecentIds(Array.from(recent).concat(picked.map((q) => q.id)));
 
       let falseCount = 0;
       const maxFalse = Math.ceil(picked.length * 0.6);
@@ -975,7 +1017,7 @@
         const remaining = picked.length - idx;
         const mustFlip = canFlipToFalse && falseCount === 0 && remaining <= 2;
 
-        const flipToFalse = mustFlip || (canFlipToFalse && Math.random() < 0.4);
+        const flipToFalse = mustFlip || (canFlipToFalse && Math.random() < 0.45);
         const isTrue = flipToFalse ? false : Boolean(item.isTrue);
         if (!isTrue) falseCount += 1;
 
@@ -1015,7 +1057,7 @@
       homeAvatarBtn: document.getElementById('home-avatar-btn'),
       homePlayerImg: document.getElementById('home-player-img'),
       homeNameBtn: document.getElementById('home-name-btn'),
-      homeAvatarLabel: document.getElementById('home-avatar-label'),
+      homeLevelBadge: document.getElementById('home-level-badge'),
       statAccuracy: document.getElementById('stat-accuracy'),
       statMaxStreak: document.getElementById('stat-max-streak'),
       statTotalCorrect: document.getElementById('stat-total-correct'),
@@ -1035,7 +1077,8 @@
       closeProfileBtn: document.getElementById('close-profile-btn'),
       profileAvatarImg: document.getElementById('profile-avatar-img'),
       profileName: document.getElementById('profile-name'),
-      profileAvatarText: document.getElementById('profile-avatar-text'),
+      profileLevelBadge: document.getElementById('profile-level-badge'),
+      profileXpText: document.getElementById('profile-xp-text'),
       profileGames: document.getElementById('profile-games'),
       profileTotalQ: document.getElementById('profile-total-q'),
       profileEditNameBtn: document.getElementById('profile-edit-name-btn'),
@@ -1075,6 +1118,7 @@
       fbDoneBadge: document.getElementById('fb-done-badge'),
       nextBtn: document.getElementById('next-btn'),
       restartBtn: document.getElementById('restart-btn'),
+      resultShareBtn: document.getElementById('result-share-btn'),
       resultHomeBtn: document.getElementById('result-home-btn'),
       flashLayer: document.getElementById('flash-layer'),
       fxLayer: document.getElementById('fx-layer'),
@@ -1200,13 +1244,15 @@
       setImg(els.playPlayerImg);
       setImg(els.homePlayerImg);
       setImg(els.profileAvatarImg);
-      els.homeAvatarLabel.textContent = found.label;
-      els.profileAvatarText.textContent = found.label;
     }
 
     function updateStatsUI() {
       const s = state.stats;
       const acc = s.totalQ > 0 ? Math.round((s.totalCorrect / s.totalQ) * 100) : 0;
+      const lvInfo = calcLevelFromStats(s);
+      els.homeLevelBadge.textContent = `Lv.${lvInfo.level}`;
+      els.profileLevelBadge.textContent = `Lv.${lvInfo.level}`;
+      els.profileXpText.textContent = `次のレベルまであと ${lvInfo.toNext} XP`;
       els.statAccuracy.textContent = `${acc}%`;
       els.statMaxStreak.textContent = `${s.maxStreak}問`;
       els.statTotalCorrect.textContent = `${s.totalCorrect}問`;
@@ -1359,6 +1405,25 @@
       openAvatarSetup(true);
     });
 
+    // SNS共有ボタン（Web Share API優先・非対応時はX投稿かクリップボードコピー）
+    els.resultShareBtn.addEventListener('click', async () => {
+      const modeLabel = state.currentGenreFilter ? `【${state.currentGenreFilter}】` : '【ランダム】';
+      const shareText = `「とりびあい」${modeLabel}で ${state.score}/${QUESTIONS.length} 正解！（最大${state.maxStreak}連続）\n#とりびあい`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'とりびあい', text: shareText });
+          return;
+        } catch (_) {}
+      }
+      try {
+        await navigator.clipboard.writeText(shareText);
+        showToast('結果をコピーしました！SNSに貼ってね');
+      } catch (_) {
+        const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
+        window.open(intentUrl, '_blank', 'noopener,noreferrer');
+      }
+    });
+
     function renderAvatarGrid() {
       els.avatarGrid.innerHTML = '';
       const current = AVATAR_LIST.find((a) => a.id === state.pendingAvatarId) || AVATAR_LIST[0];
@@ -1482,7 +1547,6 @@
       openNameSetup(true);
     });
 
-    // 連続バッジ：2連続ごとに色・光が段階アップ（1-2 / 3-4 / 5-6 / 7-8 / 9+）
     function updateStreakBadge(streak, animate = false) {
       const base = 'inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[13px] font-black tracking-tight tabular-nums transition-all duration-200';
       let styleClass = 'bg-slate-100 text-slate-500 border border-slate-200';
@@ -1547,7 +1611,6 @@
       setTimeout(() => els.ribbonLayer.classList.add('hidden'), 960);
     }
 
-    // 10問に合わせて2連続ごとにモーション変化（1-2 / 3-4 / 5-6 / 7-8 / 9+）
     function triggerStreakCelebration(streak) {
       if (streak <= 2) {
         triggerRibbon(streak === 1 ? '正解！' : '2連続正解！', 'bg-emerald-500 text-2xl');
