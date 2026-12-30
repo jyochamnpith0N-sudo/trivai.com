@@ -48,14 +48,6 @@
       background: linear-gradient(180deg, #EFF6FF 0%, #F8FAFC 45%, #FFFBEB 100%);
     }
 
-    .brand-logo-text {
-      background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 55%, #D97706 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 2px 6px rgba(29, 78, 216, 0.14));
-    }
-
     .btn-primary {
       background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
       color: #FFFFFF;
@@ -177,8 +169,8 @@
     <div id="splash-screen" class="app-bg absolute inset-0 z-50 flex flex-col items-center justify-center px-8 py-12 transition-opacity duration-500">
       <div class="w-full flex flex-col items-center gap-8">
         <div class="text-center space-y-1">
-          <p class="text-[10px] font-black tracking-[0.28em] text-amber-600">TRUE OR FALSE QUIZ</p>
-          <h1 class="text-[40px] font-black tracking-[0.06em] text-[var(--ink-primary)] leading-none">とりびあい</h1>
+          <p class="text-[10px] font-black tracking-[0.28em] text-amber-600">TRIVIA × AI</p>
+          <h1 class="text-[40px] font-black tracking-[0.06em] text-[var(--ink-primary)] leading-[1.3]">とりびあい</h1>
         </div>
         <div class="w-40 h-40 rounded-[32px] bg-white border-2 border-blue-200/80 shadow-[0_12px_32px_rgba(37,99,235,0.14)] flex items-center justify-center p-3 overflow-hidden">
           <img id="splash-sei-img" src="./sei.PNG" alt="星（せい）" decoding="sync" fetchpriority="high" onload="this.classList.remove('opacity-0')" class="opacity-0 transition-opacity duration-300 w-full h-full object-contain select-none pointer-events-none sei-breath" />
@@ -227,7 +219,7 @@
       </div>
     </div>
 
-    <!-- ゲーム概要の説明画面（せいの読み上げボイス付き） -->
+    <!-- ゲーム概要の説明画面 -->
     <div id="intro-screen" class="app-bg hidden absolute inset-0 z-40 flex flex-col items-center justify-center px-5 py-8 overflow-y-auto">
       <div class="w-full flex flex-col items-center gap-6 pt-6 my-auto">
         <div class="relative flex flex-col items-center">
@@ -267,19 +259,24 @@
     </div>
 
     <!-- ホーム画面 -->
-    <div id="home-screen" class="app-bg hidden absolute inset-0 z-30 flex flex-col px-5 pt-6 pb-6 overflow-y-auto">
-      <div class="flex items-center justify-between mb-2">
-        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-white/90 border border-blue-200/80 shadow-[0_4px_14px_rgba(37,99,235,0.08)]">
-          <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-amber-400 to-orange-500"></span>
-          <span class="brand-logo-text text-[19px] font-black tracking-[0.06em] leading-none">とりびあい</span>
-          <span class="text-[9px] font-black tracking-widest text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded-md">★</span>
+    <div id="home-screen" class="app-bg hidden absolute inset-0 z-30 flex flex-col px-5 pt-5 pb-6 overflow-y-auto">
+      <!-- 新しいアプリロゴ＋プロフィールボタン（文字ちぎれゼロ・ゆとりある設計） -->
+      <div class="flex items-center justify-between gap-3 mb-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-amber-500 shadow-[0_6px_16px_rgba(37,99,235,0.28)] flex items-center justify-center shrink-0">
+            <span class="text-white text-lg font-black leading-none">★</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-[24px] font-black tracking-[0.04em] text-[var(--ink-primary)] leading-[1.25] py-0.5">とりびあい</span>
+            <span class="text-[9.5px] font-extrabold tracking-[0.22em] text-blue-600 leading-none">TRIVIA × AI</span>
+          </div>
         </div>
-        <button id="home-profile-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-blue-200 text-[11px] font-extrabold text-blue-700 shadow-[0_2px_8px_rgba(37,99,235,0.08)] active:scale-95 transition">
+        <button id="home-profile-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-blue-200 text-[11px] font-extrabold text-blue-700 shadow-[0_2px_8px_rgba(37,99,235,0.08)] active:scale-95 transition shrink-0">
           プロフィール
         </button>
       </div>
 
-      <div class="flex-1 flex flex-col items-center justify-center gap-5 -mt-4">
+      <div class="flex-1 flex flex-col items-center justify-center gap-5 -mt-2">
         <div class="flex flex-col items-center gap-3">
           <button id="home-avatar-btn" type="button" title="タップしてキャラクターを変更" class="w-36 h-36 rounded-[34px] bg-white border-[3px] border-blue-200 shadow-[0_14px_34px_rgba(37,99,235,0.16)] overflow-hidden p-1 hover:border-blue-500 active:scale-95 transition">
             <img id="home-player-img" src="./detective.jpeg" alt="プレイヤーアイコン" class="w-full h-full object-cover rounded-[28px] select-none pointer-events-none" />
@@ -380,7 +377,7 @@
               <p id="profile-name" class="text-base font-black text-[var(--ink-primary)] truncate">あなた</p>
               <span id="profile-level-badge" class="px-2 py-0.5 rounded-full bg-amber-400 text-white text-[10px] font-black tabular-nums">Lv.1</span>
             </div>
-            <p id="profile-xp-text" class="text-[11px] font-bold text-blue-600 mt-0.5">次のレベルまであと 150 XP</p>
+            <p id="profile-xp-text" class="text-[11px] font-bold text-blue-600 mt-0.5">次のレベルまであと 100 XP</p>
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2.5 text-center">
@@ -481,7 +478,7 @@
         </div>
       </section>
 
-      <!-- リザルト画面 -->
+      <!-- リザルト画面（テキスト共有を削除し、画像でシェアに統一） -->
       <section id="result-view" class="hidden space-y-2.5">
         <div id="result-card" class="bg-white border-2 border-blue-200 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(37,99,235,0.08)] space-y-2">
           <div id="result-img-box" class="w-24 h-24 mx-auto rounded-[20px] bg-blue-50 border border-blue-200 flex items-center justify-center p-1.5 overflow-hidden">
@@ -491,10 +488,7 @@
           <div><span id="result-message" class="inline-flex items-center px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[13px] font-extrabold text-blue-800"></span></div>
           <div class="pt-1 space-y-1.5">
             <button id="restart-btn" type="button" class="btn-primary w-full py-2.5 rounded-2xl font-extrabold text-sm active:scale-[0.99] transition">もう一度遊ぶ</button>
-            <div class="grid grid-cols-2 gap-1.5">
-              <button id="result-share-image-btn" type="button" class="py-2 rounded-2xl font-extrabold text-xs bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100 active:scale-[0.99] transition">画像でシェア</button>
-              <button id="result-share-btn" type="button" class="py-2 rounded-2xl font-extrabold text-xs bg-sky-50 border border-sky-200 text-sky-700 hover:bg-sky-100 active:scale-[0.99] transition">テキスト共有</button>
-            </div>
+            <button id="result-share-image-btn" type="button" class="w-full py-2.5 rounded-2xl font-extrabold text-xs bg-amber-50 border border-amber-300 text-amber-800 hover:bg-amber-100 active:scale-[0.99] transition">結果を画像でシェア</button>
             <button id="result-home-btn" type="button" class="hidden w-full py-2 rounded-2xl font-extrabold text-xs bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 active:scale-[0.99] transition">ホームに戻る</button>
           </div>
         </div>
@@ -533,7 +527,6 @@
   </div>
 
   <script>
-    // GAS WebアプリURLを設定すると最新DBを自動取得
     const GAS_DB_URL = '';
 
     const STORAGE_KEY = 'toribiai_fb_logs_v1';
@@ -549,15 +542,17 @@
     const TIME_LIMIT_SEC = 10;
     const LOAD_DURATION_MS = 2200;
 
-    // シビア化したレベル計算（1問正解=+12XP, 完了=+10XP, 150XPごとにLvUP, 正答率60%未満は伸び減衰）
+    // Apex風レベル計算（減算なし・1レベルごとに必要XPが30ずつ増加）
     function calcLevelFromStats(stats) {
-      const acc = stats.totalQ > 0 ? stats.totalCorrect / stats.totalQ : 0;
-      const rateFactor = stats.totalQ >= 5 && acc < 0.6 ? 0.75 : 1;
-      const xp = Math.floor(((stats.totalCorrect * 12) + (stats.games * 10)) * rateFactor);
-      const step = 150;
-      const level = Math.floor(xp / step) + 1;
-      const toNext = step - (xp % step);
-      return { level, xp, toNext };
+      let xp = (stats.totalCorrect * 25) + (stats.games * 30);
+      let level = 1;
+      let step = 100;
+      while (xp >= step) {
+        xp -= step;
+        level += 1;
+        step += 30;
+      }
+      return { level, xp, toNext: step - xp };
     }
 
     const AUTO_NAMES = ['とりびあ見習い', '雑学ハンター', '星読みびと', '豆知識マニア', 'クイズ旅人', 'ものしりルーキー', '真偽チェッカー', 'ひらめきチャレンジャー'];
@@ -614,10 +609,7 @@
     }
 
     function loadCachedDb() {
-      try {
-        const raw = localStorage.getItem(DB_CACHE_KEY);
-        if (raw) applyDbPayload(JSON.parse(raw));
-      } catch (_) {}
+      try { const raw = localStorage.getItem(DB_CACHE_KEY); if (raw) applyDbPayload(JSON.parse(raw)); } catch (_) {}
     }
 
     async function syncExternalDB(force = false) {
@@ -656,11 +648,7 @@
     }
 
     function loadRecentIds() {
-      try {
-        const raw = localStorage.getItem(RECENT_IDS_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (_) { return []; }
+      try { const p = JSON.parse(localStorage.getItem(RECENT_IDS_KEY) || '[]'); return Array.isArray(p) ? p : []; } catch (_) { return []; }
     }
     function saveRecentIds(ids) {
       try { localStorage.setItem(RECENT_IDS_KEY, JSON.stringify(ids.slice(-30))); } catch (_) {}
@@ -742,7 +730,7 @@
       explanationCard: document.getElementById('explanation-card'), resultPill: document.getElementById('result-pill'), truthAnswer: document.getElementById('truth-answer'),
       explanationText: document.getElementById('explanation-text'), openFbBtn: document.getElementById('open-fb-btn'), fbDoneBadge: document.getElementById('fb-done-badge'),
       nextBtn: document.getElementById('next-btn'), restartBtn: document.getElementById('restart-btn'),
-      resultShareImageBtn: document.getElementById('result-share-image-btn'), resultShareBtn: document.getElementById('result-share-btn'), resultHomeBtn: document.getElementById('result-home-btn'),
+      resultShareImageBtn: document.getElementById('result-share-image-btn'), resultHomeBtn: document.getElementById('result-home-btn'),
       flashLayer: document.getElementById('flash-layer'), fxLayer: document.getElementById('fx-layer'),
       ribbonLayer: document.getElementById('ribbon-layer'), ribbonBanner: document.getElementById('ribbon-banner'), ribbonText: document.getElementById('ribbon-text'),
       fbModal: document.getElementById('fb-modal'), closeFbBtn: document.getElementById('close-fb-btn'), fbComment: document.getElementById('fb-comment'), sendFbBtn: document.getElementById('send-fb-btn'),
@@ -778,9 +766,9 @@
       avatarId: loadPlayerAvatarId(), pendingAvatarId: loadPlayerAvatarId() || AVATAR_LIST[0].id,
       introDone: loadIntroDoneFlag(), stats: loadStats(), isRenaming: false, isChangingAvatar: false,
       returnTarget: 'game', currentGenreFilter: null, currentRoundSize: INTRO_ROUND_SIZE, isSpeaking: false,
+      lastResultSeiSrc: './sei.PNG',
     };
 
-    // せいの読み上げボイス制御
     function stopIntroVoice() {
       try { if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel(); } catch (_) {}
       state.isSpeaking = false;
@@ -789,15 +777,10 @@
     function playIntroVoice() {
       if (typeof speechSynthesis === 'undefined') { showToast('この端末は音声読み上げに非対応です'); return; }
       stopIntroVoice();
-      const text = '僕はAIの星、せいだよ。僕が出す雑学が本当か嘘かを、1問10秒で見抜いてみてね。まずは5問チャレンジしよう！';
-      const utt = new SpeechSynthesisUtterance(text);
-      utt.lang = 'ja-JP';
-      utt.rate = 1.05;
-      utt.pitch = 1.1;
-      utt.onend = () => stopIntroVoice();
-      utt.onerror = () => stopIntroVoice();
-      state.isSpeaking = true;
-      els.voicePlayLabel.textContent = '停止する';
+      const utt = new SpeechSynthesisUtterance('僕はAIの星、せいだよ。僕が出す雑学が本当か嘘かを、1問10秒で見抜いてみてね。まずは5問チャレンジしよう！');
+      utt.lang = 'ja-JP'; utt.rate = 1.05; utt.pitch = 1.1;
+      utt.onend = () => stopIntroVoice(); utt.onerror = () => stopIntroVoice();
+      state.isSpeaking = true; els.voicePlayLabel.textContent = '停止する';
       speechSynthesis.speak(utt);
     }
     els.voicePlayBtn.addEventListener('click', () => { if (state.isSpeaking) stopIntroVoice(); else playIntroVoice(); });
@@ -844,15 +827,13 @@
       stopTimers(); stopIntroVoice(); hideGameShell();
       els.introScreen.classList.add('hidden'); els.nameSetupScreen.classList.add('hidden'); els.avatarSetupScreen.classList.add('hidden');
       applyPlayerNameToUI(state.playerName); applyPlayerAvatarToUI(state.avatarId); updateStatsUI();
-      els.homeScreen.classList.remove('hidden');
-      syncExternalDB(true);
+      els.homeScreen.classList.remove('hidden'); syncExternalDB(true);
     }
 
     function openIntroScreen() {
       stopTimers(); hideGameShell(); els.homeScreen.classList.add('hidden');
       els.introSeiImg.onerror = () => { els.introSeiImg.onerror = null; els.introSeiImg.src = './sei.PNG'; };
-      els.introSeiImg.src = './arm.PNG';
-      els.introScreen.classList.remove('hidden');
+      els.introSeiImg.src = './arm.PNG'; els.introScreen.classList.remove('hidden');
       if (els.voiceAutoToggle.checked) playIntroVoice();
     }
 
@@ -861,8 +842,7 @@
     els.homeGenrePlayBtn.addEventListener('click', () => {
       els.genreGrid.innerHTML = '';
       GENRE_LIST.forEach((genre) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
+        const btn = document.createElement('button'); btn.type = 'button';
         btn.className = 'py-3.5 px-3 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs font-extrabold text-amber-800 hover:bg-amber-100 active:scale-[0.98] transition';
         btn.textContent = genre;
         btn.addEventListener('click', () => { els.genreModal.classList.add('hidden'); els.homeScreen.classList.add('hidden'); startNewRound(STANDARD_ROUND_SIZE, genre); });
@@ -901,58 +881,154 @@
     els.profileEditNameBtn.addEventListener('click', () => { els.profileModal.classList.add('hidden'); if (state.nameChangedOnce) { showToast('ユーザー名は変更済みです（変更は1回のみ）'); return; } state.returnTarget = 'home'; openNameSetup(true); });
     els.profileEditAvatarBtn.addEventListener('click', () => { els.profileModal.classList.add('hidden'); state.returnTarget = 'home'; openAvatarSetup(true); });
 
-    // 画像シェア（Canvasで1080x1350のシェアカードを生成）
+    // 画像読み込みヘルパー（Canvas描画用）
+    function loadCanvasImage(src) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    // リザルト画像生成（1080×1350：正解数がど真ん中・せい登場・プレイヤー名大きく）
     async function buildShareImageBlob() {
       const canvas = document.createElement('canvas');
       canvas.width = 1080;
       canvas.height = 1350;
       const ctx = canvas.getContext('2d');
 
-      const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
-      grad.addColorStop(0, '#1D4ED8');
-      grad.addColorStop(0.55, '#4338CA');
-      grad.addColorStop(1, '#F59E0B');
-      ctx.fillStyle = grad;
+      const rate = QUESTIONS.length > 0 ? state.score / QUESTIONS.length : 0;
+      const accentColor = rate >= 1 ? '#D97706' : rate >= 0.8 ? '#2563EB' : rate >= 0.6 ? '#059669' : '#334155';
+
+      // 背景グラデーション
+      const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1350);
+      bgGrad.addColorStop(0, '#1E3A8A');
+      bgGrad.addColorStop(0.5, '#3730A3');
+      bgGrad.addColorStop(1, '#F59E0B');
+      ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, 1080, 1350);
 
+      // 背景のやわらかい装飾円
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+      ctx.beginPath(); ctx.arc(140, 180, 220, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(960, 1180, 260, 0, Math.PI * 2); ctx.fill();
+
+      // メイン白カード
       ctx.fillStyle = '#FFFFFF';
+      ctx.shadowColor = 'rgba(15, 23, 42, 0.25)';
+      ctx.shadowBlur = 42;
+      ctx.shadowOffsetY = 18;
       ctx.beginPath();
-      ctx.roundRect(70, 90, 940, 1170, 56);
+      ctx.roundRect(64, 72, 952, 1206, 56);
       ctx.fill();
+      ctx.shadowColor = 'transparent';
+
+      // 内側の細いアクセント枠
+      ctx.strokeStyle = '#E2E8F0';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(88, 96, 904, 1158, 42);
+      ctx.stroke();
+
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+
+      // 1. 「とりびあい」→ 下の行に「RESULT」
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '900 54px "Noto Sans JP", sans-serif';
+      ctx.fillText('とりびあい', 540, 182);
+
+      // RESULTピルバッジ
+      ctx.fillStyle = '#EFF6FF';
+      ctx.beginPath();
+      ctx.roundRect(435, 226, 210, 44, 22);
+      ctx.fill();
+      ctx.fillStyle = '#2563EB';
+      ctx.font = '900 24px "Inter", "Noto Sans JP", sans-serif';
+      ctx.fillText('R E S U L T', 540, 249);
+
+      // 2. プレイヤーネーム（大きく）＋ Lvバッジ
+      const pName = state.playerName || 'あなた';
+      const lvText = `Lv.${calcLevelFromStats(state.stats).level}`;
+      ctx.font = '900 66px "Noto Sans JP", sans-serif';
+      const nameW = ctx.measureText(pName).width;
+      ctx.font = '900 30px "Inter", "Noto Sans JP", sans-serif';
+      const lvBadgeW = ctx.measureText(lvText).width + 44;
+      const gapName = 20;
+      const totalNameW = nameW + gapName + lvBadgeW;
+      const nameStartX = 540 - totalNameW / 2;
 
       ctx.fillStyle = '#1E293B';
-      ctx.font = '900 54px "Noto Sans JP", sans-serif';
+      ctx.font = '900 66px "Noto Sans JP", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(pName, nameStartX, 370);
+
+      const lvX = nameStartX + nameW + gapName;
+      const lvGrad = ctx.createLinearGradient(lvX, 344, lvX + lvBadgeW, 396);
+      lvGrad.addColorStop(0, '#F59E0B');
+      lvGrad.addColorStop(1, '#EA580C');
+      ctx.fillStyle = lvGrad;
+      ctx.beginPath();
+      ctx.roundRect(lvX, 344, lvBadgeW, 52, 26);
+      ctx.fill();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 30px "Inter", "Noto Sans JP", sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText('とりびあい RESULT', 540, 215);
+      ctx.fillText(lvText, lvX + lvBadgeW / 2, 371);
 
-      const lv = calcLevelFromStats(state.stats).level;
-      ctx.fillStyle = '#2563EB';
-      ctx.font = '800 38px "Noto Sans JP", sans-serif';
-      ctx.fillText(`${state.playerName || 'あなた'}  Lv.${lv}`, 540, 295);
+      // 3. 正解数をちょうど真ん中（y = 675）にドーンと配置
+      ctx.fillStyle = rate >= 1 ? '#FFFBEB' : '#F8FAFC';
+      ctx.beginPath();
+      ctx.roundRect(140, 520, 800, 310, 44);
+      ctx.fill();
+      ctx.strokeStyle = rate >= 1 ? '#FDE68A' : '#E2E8F0';
+      ctx.lineWidth = 4;
+      ctx.stroke();
 
-      ctx.fillStyle = '#0F172A';
-      ctx.font = '900 170px "Noto Sans JP", sans-serif';
-      ctx.fillText(`${state.score} / ${QUESTIONS.length}`, 540, 560);
+      ctx.fillStyle = accentColor;
+      ctx.font = '900 196px "Inter", "Noto Sans JP", sans-serif';
+      ctx.fillText(`${state.score} / ${QUESTIONS.length}`, 540, 675);
 
-      ctx.fillStyle = '#D97706';
-      ctx.font = '900 46px "Noto Sans JP", sans-serif';
-      ctx.fillText(`最大連続正解：${state.maxStreak}問`, 540, 665);
+      // 4. 最大連続正解バッジ
+      const streakStr = `最大連続正解：${state.maxStreak}問`;
+      ctx.font = '900 36px "Noto Sans JP", sans-serif';
+      const stW = ctx.measureText(streakStr).width + 72;
+      ctx.fillStyle = '#FFF7ED';
+      ctx.beginPath();
+      ctx.roundRect(540 - stW / 2, 872, stW, 66, 33);
+      ctx.fill();
+      ctx.strokeStyle = '#FDBA74';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.fillStyle = '#C2410C';
+      ctx.fillText(streakStr, 540, 906);
 
-      const boxW = 68;
-      const gap = 14;
-      const totalW = QUESTIONS.length * boxW + (QUESTIONS.length - 1) * gap;
-      const startX = (1080 - totalW) / 2;
+      // 5. 正誤ドットバー
+      const boxW = QUESTIONS.length > 5 ? 58 : 78;
+      const boxGap = QUESTIONS.length > 5 ? 14 : 20;
+      const totalBarW = QUESTIONS.length * boxW + (QUESTIONS.length - 1) * boxGap;
+      const barStartX = (1080 - totalBarW) / 2;
       state.results.forEach((r, i) => {
         ctx.fillStyle = r.isCorrect ? '#10B981' : '#F59E0B';
         ctx.beginPath();
-        ctx.roundRect(startX + i * (boxW + gap), 770, boxW, 68, 16);
+        ctx.roundRect(barStartX + i * (boxW + boxGap), 968, boxW, 30, 15);
         ctx.fill();
       });
 
-      const modeLabel = state.currentGenreFilter ? `分野：${state.currentGenreFilter}` : 'モード：ランダム';
-      ctx.fillStyle = '#64748B';
-      ctx.font = '700 34px "Noto Sans JP", sans-serif';
-      ctx.fillText(`${modeLabel}   #とりびあい`, 540, 1130);
+      // 6. 星（せい）のイラストを下部中央に登場させる
+      const seiImg = await loadCanvasImage(state.lastResultSeiSrc || './sei.PNG');
+      if (seiImg) {
+        ctx.fillStyle = '#F8FAFC';
+        ctx.beginPath();
+        ctx.arc(540, 1130, 102, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+        ctx.drawImage(seiImg, 448, 1038, 184, 184);
+      }
 
       return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
     }
@@ -962,7 +1038,7 @@
         const blob = await buildShareImageBlob();
         const file = new File([blob], 'toribiai-result.png', { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ title: 'とりびあい結果', text: `${state.score}/${QUESTIONS.length} 正解！ #とりびあい`, files: [file] });
+          await navigator.share({ title: 'とりびあい結果', files: [file] });
           return;
         }
         const url = URL.createObjectURL(blob);
@@ -975,43 +1051,27 @@
       }
     });
 
-    els.resultShareBtn.addEventListener('click', async () => {
-      const modeLabel = state.currentGenreFilter ? `【${state.currentGenreFilter}】` : '【ランダム】';
-      const shareText = `「とりびあい」${modeLabel}で ${state.score}/${QUESTIONS.length} 正解！（最大${state.maxStreak}連続）\n#とりびあい`;
-      if (navigator.share) { try { await navigator.share({ title: 'とりびあい', text: shareText }); return; } catch (_) {} }
-      try { await navigator.clipboard.writeText(shareText); showToast('結果をコピーしました！'); }
-      catch (_) { window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer'); }
-    });
-
     function renderAvatarGrid() {
-      els.avatarGrid.innerHTML = '';
-      const current = AVATAR_LIST.find((a) => a.id === state.pendingAvatarId) || AVATAR_LIST[0];
-      els.avatarSelectedLabel.textContent = current.label;
+      els.avatarGrid.innerHTML = ''; const current = AVATAR_LIST.find((a) => a.id === state.pendingAvatarId) || AVATAR_LIST[0]; els.avatarSelectedLabel.textContent = current.label;
       AVATAR_LIST.forEach((avatar) => {
-        const selected = avatar.id === state.pendingAvatarId;
-        const btn = document.createElement('button');
-        btn.type = 'button';
+        const selected = avatar.id === state.pendingAvatarId; const btn = document.createElement('button'); btn.type = 'button';
         btn.className = `aspect-square rounded-2xl overflow-hidden border-[3px] transition active:scale-95 bg-blue-50/40 ${selected ? 'border-blue-600 ring-4 ring-blue-500/20 shadow-md' : 'border-slate-200 hover:border-blue-300'}`;
         btn.innerHTML = `<img src="${avatar.src}" alt="${avatar.label}" class="w-full h-full object-cover select-none pointer-events-none" />`;
-        btn.addEventListener('click', () => { state.pendingAvatarId = avatar.id; renderAvatarGrid(); });
-        els.avatarGrid.appendChild(btn);
+        btn.addEventListener('click', () => { state.pendingAvatarId = avatar.id; renderAvatarGrid(); }); els.avatarGrid.appendChild(btn);
       });
     }
 
     function openAvatarSetup(isChanging = false) {
       hideGameShell(); els.homeScreen.classList.add('hidden'); state.isChangingAvatar = isChanging;
-      state.pendingAvatarId = state.avatarId || AVATAR_LIST[0].id;
-      els.confirmAvatarBtn.textContent = isChanging ? 'このキャラに変更する' : '次へ';
+      state.pendingAvatarId = state.avatarId || AVATAR_LIST[0].id; els.confirmAvatarBtn.textContent = isChanging ? 'このキャラに変更する' : '次へ';
       renderAvatarGrid(); els.avatarSetupScreen.classList.remove('hidden');
     }
 
     els.confirmAvatarBtn.addEventListener('click', () => {
-      state.avatarId = state.pendingAvatarId; savePlayerAvatarId(state.avatarId); applyPlayerAvatarToUI(state.avatarId);
-      els.avatarSetupScreen.classList.add('hidden');
+      state.avatarId = state.pendingAvatarId; savePlayerAvatarId(state.avatarId); applyPlayerAvatarToUI(state.avatarId); els.avatarSetupScreen.classList.add('hidden');
       if (state.isChangingAvatar) {
         const found = AVATAR_LIST.find((a) => a.id === state.avatarId);
-        if (state.returnTarget === 'home') openHomeScreen();
-        else { showGameShell(); if (!state.answered && els.resultView.classList.contains('hidden')) startCountdown(); }
+        if (state.returnTarget === 'home') openHomeScreen(); else { showGameShell(); if (!state.answered && els.resultView.classList.contains('hidden')) startCountdown(); }
         showToast(`キャラを「${found ? found.label : ''}」にしました`);
       } else openIntroScreen();
     });
@@ -1019,8 +1079,7 @@
     els.playerAvatarBtn.addEventListener('click', () => { stopTimers(); state.returnTarget = 'game'; openAvatarSetup(true); });
 
     function openNameSetup(isRenaming = false) {
-      hideGameShell(); els.homeScreen.classList.add('hidden'); state.isRenaming = isRenaming;
-      els.playerNameInput.value = state.playerName || '';
+      hideGameShell(); els.homeScreen.classList.add('hidden'); state.isRenaming = isRenaming; els.playerNameInput.value = state.playerName || '';
       if (isRenaming) { els.nameSetupTitle.textContent = 'ユーザー名の変更'; els.nameSetupDesc.innerHTML = '変更できるのは<strong>あと1回のみ</strong>です。'; els.startWithNameBtn.textContent = 'この名前に変更する'; }
       else { els.nameSetupTitle.textContent = 'はじめまして！'; els.nameSetupDesc.innerHTML = '対戦に使うプレイヤー名を入力してね<br />（空欄のままでも自動で名前がつきます）'; els.startWithNameBtn.textContent = 'キャラクターを選ぶ'; }
       els.nameSetupScreen.classList.remove('hidden'); setTimeout(() => els.playerNameInput.focus(), 80);
@@ -1028,19 +1087,12 @@
 
     function submitPlayerName() {
       let entered = els.playerNameInput.value.trim();
-      if (!entered) {
-        if (state.isRenaming) { showToast('名前を入力してね'); return; }
-        entered = getRandomAutoName(); showToast(`名前を「${entered}」にしました`);
-      }
+      if (!entered) { if (state.isRenaming) { showToast('名前を入力してね'); return; } entered = getRandomAutoName(); showToast(`名前を「${entered}」にしました`); }
       if (state.isRenaming) {
         if (entered !== state.playerName) { state.playerName = savePlayerName(entered); state.nameChangedOnce = true; saveNameChangedFlag(); applyPlayerNameToUI(state.playerName); showToast(`名前を「${state.playerName}」に変更しました`); }
         els.nameSetupScreen.classList.add('hidden');
-        if (state.returnTarget === 'home') openHomeScreen();
-        else { showGameShell(); if (!state.answered && els.resultView.classList.contains('hidden')) startCountdown(); }
-      } else {
-        state.playerName = savePlayerName(entered); applyPlayerNameToUI(state.playerName);
-        els.nameSetupScreen.classList.add('hidden'); openAvatarSetup(false);
-      }
+        if (state.returnTarget === 'home') openHomeScreen(); else { showGameShell(); if (!state.answered && els.resultView.classList.contains('hidden')) startCountdown(); }
+      } else { state.playerName = savePlayerName(entered); applyPlayerNameToUI(state.playerName); els.nameSetupScreen.classList.add('hidden'); openAvatarSetup(false); }
     }
 
     els.startWithNameBtn.addEventListener('click', submitPlayerName);
@@ -1075,15 +1127,11 @@
     function triggerFrameEffect(level) {
       els.appFrame.classList.remove('shake-light', 'shake-strong'); void els.appFrame.offsetWidth;
       if (level === 'light') els.appFrame.classList.add('shake-light');
-      else if (level === 'strong') {
-        els.appFrame.classList.add('shake-strong'); els.flashLayer.classList.remove('hidden', 'flash-pop'); void els.flashLayer.offsetWidth;
-        els.flashLayer.classList.add('flash-pop'); setTimeout(() => els.flashLayer.classList.add('hidden'), 520);
-      }
+      else if (level === 'strong') { els.appFrame.classList.add('shake-strong'); els.flashLayer.classList.remove('hidden', 'flash-pop'); void els.flashLayer.offsetWidth; els.flashLayer.classList.add('flash-pop'); setTimeout(() => els.flashLayer.classList.add('hidden'), 520); }
     }
 
     function triggerRibbon(label, variantClass) {
-      els.ribbonLayer.classList.remove('hidden');
-      els.ribbonBanner.className = `ribbon-banner w-[130%] py-4 text-center text-white font-extrabold text-2xl tracking-wider shadow-xl ${variantClass}`;
+      els.ribbonLayer.classList.remove('hidden'); els.ribbonBanner.className = `ribbon-banner w-[130%] py-4 text-center text-white font-extrabold text-2xl tracking-wider shadow-xl ${variantClass}`;
       els.ribbonText.textContent = label; setTimeout(() => els.ribbonLayer.classList.add('hidden'), 960);
     }
 
@@ -1098,24 +1146,14 @@
     function stopTimers() { if (state.timerId) { clearInterval(state.timerId); state.timerId = null; } if (state.typeTimerId) { clearInterval(state.typeTimerId); state.typeTimerId = null; } }
 
     function startTypewriter(text) {
-      if (state.typeTimerId) clearInterval(state.typeTimerId);
-      state.typingDone = false; els.questionStatement.textContent = ''; els.revealHint.textContent = 'タップで全文表示';
-      let i = 0;
-      state.typeTimerId = setInterval(() => {
-        i += 1; els.questionStatement.textContent = text.slice(0, i);
-        if (i >= text.length) { clearInterval(state.typeTimerId); state.typeTimerId = null; state.typingDone = true; els.revealHint.textContent = ''; }
-      }, 28);
+      if (state.typeTimerId) clearInterval(state.typeTimerId); state.typingDone = false; els.questionStatement.textContent = ''; els.revealHint.textContent = 'タップで全文表示';
+      let i = 0; state.typeTimerId = setInterval(() => { i += 1; els.questionStatement.textContent = text.slice(0, i); if (i >= text.length) { clearInterval(state.typeTimerId); state.typeTimerId = null; state.typingDone = true; els.revealHint.textContent = ''; } }, 28);
     }
 
-    function revealFullStatement() {
-      const q = QUESTIONS[state.index];
-      if (state.typeTimerId) { clearInterval(state.typeTimerId); state.typeTimerId = null; }
-      els.questionStatement.textContent = q.statement; state.typingDone = true; els.revealHint.textContent = '';
-    }
+    function revealFullStatement() { const q = QUESTIONS[state.index]; if (state.typeTimerId) { clearInterval(state.typeTimerId); state.typeTimerId = null; } els.questionStatement.textContent = q.statement; state.typingDone = true; els.revealHint.textContent = ''; }
 
     function startCountdown() {
-      if (state.timerId) clearInterval(state.timerId);
-      state.timeLeft = TIME_LIMIT_SEC; els.timerSec.textContent = String(state.timeLeft);
+      if (state.timerId) clearInterval(state.timerId); state.timeLeft = TIME_LIMIT_SEC; els.timerSec.textContent = String(state.timeLeft);
       els.timerBar.style.width = '100%'; els.timerBar.className = 'h-full w-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-[width] duration-200 ease-linear';
       const startedAt = Date.now(); const totalMs = TIME_LIMIT_SEC * 1000;
       state.timerId = setInterval(() => {
@@ -1145,8 +1183,7 @@
     }
 
     async function startNewRound(count = STANDARD_ROUND_SIZE, genreFilter = null) {
-      stopTimers();
-      await syncExternalDB(true);
+      stopTimers(); await syncExternalDB(true);
       state.currentRoundSize = count; state.currentGenreFilter = genreFilter; QUESTIONS = drawRoundQuestions(count, genreFilter);
       state.index = 0; state.answered = false; state.userAnswer = null; state.score = 0; state.streak = 0; state.maxStreak = 0; state.results = [];
       updateStreakBadge(0, false); renderQuestion();
@@ -1163,12 +1200,10 @@
     }
 
     function evaluateJudgment(choiceIsTrue, isTimeout = false) {
-      if (state.answered) return;
-      stopTimers(); revealFullStatement();
+      if (state.answered) return; stopTimers(); revealFullStatement();
       const q = QUESTIONS[state.index]; state.answered = true; state.userAnswer = choiceIsTrue;
       const isCorrect = !isTimeout && choiceIsTrue === q.isTrue;
-      if (isCorrect) { state.score += 1; state.streak += 1; state.maxStreak = Math.max(state.maxStreak, state.streak); }
-      else state.streak = 0;
+      if (isCorrect) { state.score += 1; state.streak += 1; state.maxStreak = Math.max(state.maxStreak, state.streak); } else state.streak = 0;
       updateStreakBadge(state.streak, isCorrect);
       state.results[state.index] = { id: q.id, genre: q.genre, statement: q.statement, userAnswer: choiceIsTrue, isTrue: q.isTrue, isCorrect, isTimeout };
       els.btnFalse.disabled = true; els.btnTrue.disabled = true;
@@ -1194,8 +1229,9 @@
       if (rate >= 1) { resultImg = './happy.PNG'; els.resultCard.className = 'bg-white border-2 border-amber-300 rounded-[24px] p-4 text-center shadow-[0_8px_28px_rgba(245,158,11,0.18)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-amber-50 border border-amber-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-amber-600 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[13px] font-extrabold text-amber-800'; }
       else if (rate >= 0.8) { resultImg = './amazed.PNG'; els.resultCard.className = 'bg-white border-2 border-blue-300 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(37,99,235,0.12)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-blue-50 border border-blue-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-blue-700 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[13px] font-extrabold text-blue-800'; }
       else if (rate >= 0.6) { resultImg = './check.PNG'; els.resultCard.className = 'bg-white border-2 border-emerald-300 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(16,185,129,0.12)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-emerald-50 border border-emerald-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-emerald-700 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[13px] font-extrabold text-emerald-800'; }
-      else { els.resultCard.className = 'bg-white border-2 border-slate-200 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(15,23,42,0.06)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-slate-50 border border-slate-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-slate-700 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[13px] font-extrabold text-slate-700'; }
+      else { resultImg = './arm.PNG'; els.resultCard.className = 'bg-white border-2 border-slate-200 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(15,23,42,0.06)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-slate-50 border border-slate-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-slate-700 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[13px] font-extrabold text-slate-700'; }
 
+      state.lastResultSeiSrc = resultImg;
       els.resultSeiImg.onerror = () => { els.resultSeiImg.onerror = null; els.resultSeiImg.src = './sei.PNG'; };
       els.resultSeiImg.src = resultImg;
       els.ordinal.textContent = 'RESULT'; els.timerSec.textContent = '0'; els.timerBar.style.width = '0%';
@@ -1236,8 +1272,7 @@
     });
 
     function startSplashAndBoot() {
-      loadCachedDb();
-      syncExternalDB(true);
+      loadCachedDb(); syncExternalDB(true);
       updateStreakBadge(0, false); applyPlayerNameToUI(state.playerName); applyPlayerAvatarToUI(state.avatarId); updateStatsUI();
       const startedAt = Date.now();
       const timer = setInterval(() => {
