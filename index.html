@@ -323,7 +323,7 @@
 
     <!-- メインコンテンツ -->
     <main class="flex-1 overflow-y-auto px-4 py-3 space-y-3">
-      <section id="quiz-view" class="space-y-3">
+      <section id="quiz-view" class="hidden space-y-3">
         <!-- 対戦行：左 あなた / VS / 右 星（せい） -->
         <div class="bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[22px] p-3 shadow-[0_4px_16px_rgba(15,23,42,0.04)]">
           <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
@@ -1432,16 +1432,16 @@
           clearInterval(timer);
           els.loadingLabel.textContent = 'ready!';
           els.loadingLabel.classList.remove('loading-pulse');
+          if (!state.playerName) {
+            openNameSetup(false);
+          } else if (!state.avatarId) {
+            openAvatarSetup(false);
+          } else {
+            renderQuestion();
+          }
           els.splashScreen.style.opacity = '0';
           setTimeout(() => {
             els.splashScreen.classList.add('hidden');
-            if (!state.playerName) {
-              openNameSetup(false);
-            } else if (!state.avatarId) {
-              openAvatarSetup(false);
-            } else {
-              renderQuestion();
-            }
           }, 420);
         }
       }, 30);
