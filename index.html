@@ -617,11 +617,10 @@
         </div>
       </section>
 
-      <!-- リザルト画面 -->
-      <section id="result-view" class="hidden space-y-4">
-        <div class="bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[26px] p-6 text-center shadow-[0_8px_24px_rgba(15,23,42,0.05)] space-y-3">
-          <p class="text-xs font-extrabold tracking-wider text-[var(--ink-muted)]">RESULT</p>
-          <div class="w-32 h-32 mx-auto rounded-[24px] bg-[#F6F7F9] border border-[var(--line-soft)] flex items-center justify-center p-2 overflow-hidden">
+      <!-- リザルト画面（5問目まで1画面に収まるコンパクト設計） -->
+      <section id="result-view" class="hidden space-y-2.5">
+        <div class="bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(15,23,42,0.05)] space-y-2">
+          <div class="w-24 h-24 mx-auto rounded-[20px] bg-[#F6F7F9] border border-[var(--line-soft)] flex items-center justify-center p-1.5 overflow-hidden">
             <img
               id="result-sei-img"
               src="./sei.PNG"
@@ -631,26 +630,31 @@
               class="w-full h-full object-contain select-none pointer-events-none sei-breath"
             />
           </div>
-          <div id="result-score" class="text-4xl font-extrabold text-[var(--ink-primary)] tabular-nums">0 / 5</div>
-          <p id="result-message" class="text-sm font-medium text-[var(--ink-muted)]"></p>
-          <div class="pt-1 space-y-2">
+          <div id="result-score" class="text-[34px] font-black leading-none text-[var(--ink-primary)] tabular-nums">0 / 5</div>
+          <div>
+            <span
+              id="result-message"
+              class="inline-flex items-center px-3.5 py-1 rounded-full bg-[#F6F7F9] border border-[var(--line-soft)] text-[13px] font-extrabold text-[var(--ink-primary)]"
+            ></span>
+          </div>
+          <div class="pt-1 space-y-1.5">
             <button
               id="restart-btn"
               type="button"
-              class="w-full py-3 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition"
+              class="w-full py-2.5 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition"
             >
               もう一度遊ぶ
             </button>
             <button
               id="result-home-btn"
               type="button"
-              class="hidden w-full py-2.5 rounded-2xl font-extrabold text-xs bg-[#F6F7F9] border border-[var(--line-soft)] text-[var(--ink-primary)] hover:border-slate-400 active:scale-[0.99] transition"
+              class="hidden w-full py-2 rounded-2xl font-extrabold text-xs bg-[#F6F7F9] border border-[var(--line-soft)] text-[var(--ink-primary)] hover:border-slate-400 active:scale-[0.99] transition"
             >
               ホーム画面に戻る
             </button>
           </div>
         </div>
-        <div id="result-breakdown" class="space-y-2"></div>
+        <div id="result-breakdown" class="space-y-1.5"></div>
       </section>
     </main>
 
@@ -1032,7 +1036,7 @@
       stats: loadStats(),
       isRenaming: false,
       isChangingAvatar: false,
-      returnTarget: 'game', // 'game' | 'home'
+      returnTarget: 'game',
     };
 
     function applyPlayerNameToUI(name) {
@@ -1085,7 +1089,6 @@
       setTimeout(() => els.toast.classList.add('hidden'), 2000);
     }
 
-    // ホーム画面を開く
     function openHomeScreen() {
       stopTimers();
       hideGameShell();
@@ -1098,7 +1101,6 @@
       els.homeScreen.classList.remove('hidden');
     }
 
-    // ゲーム概要説明画面を開く
     function openIntroScreen(fromHome = false) {
       stopTimers();
       hideGameShell();
@@ -1122,7 +1124,6 @@
       }
     });
 
-    // ホーム画面のボタン操作
     els.homePlayBtn.addEventListener('click', () => {
       els.homeScreen.classList.add('hidden');
       startNewRound();
@@ -1145,7 +1146,6 @@
       openNameSetup(true);
     });
 
-    // プロフィールモーダル
     els.homeProfileBtn.addEventListener('click', () => {
       updateStatsUI();
       els.profileModal.classList.remove('hidden');
@@ -1169,7 +1169,6 @@
       openAvatarSetup(true);
     });
 
-    // キャラクター選択グリッド
     function renderAvatarGrid() {
       els.avatarGrid.innerHTML = '';
       const current = AVATAR_LIST.find((a) => a.id === state.pendingAvatarId) || AVATAR_LIST[0];
@@ -1228,7 +1227,6 @@
       openAvatarSetup(true);
     });
 
-    // 名前入力・変更（変更は1回のみ）
     function openNameSetup(isRenaming = false) {
       hideGameShell();
       els.homeScreen.classList.add('hidden');
@@ -1290,7 +1288,6 @@
       openNameSetup(true);
     });
 
-    // 連続バッジ
     function updateStreakBadge(streak, animate = false) {
       const base = 'inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[13px] font-black tracking-tight tabular-nums transition-all duration-200';
       let styleClass = 'bg-slate-100 text-slate-500 border border-slate-200';
@@ -1530,7 +1527,6 @@
       els.quizView.classList.add('hidden');
       els.resultView.classList.remove('hidden');
 
-      // 戦績を保存
       state.stats.games += 1;
       state.stats.totalQ += QUESTIONS.length;
       state.stats.totalCorrect += state.score;
@@ -1538,7 +1534,6 @@
       saveStats(state.stats);
       updateStatsUI();
 
-      // 初回のみメインボタンを「ホーム画面に移動」に変更
       const isFirstRun = !state.introDone;
       if (isFirstRun) {
         els.restartBtn.textContent = 'ホーム画面に移動';
@@ -1562,7 +1557,7 @@
       };
       els.resultSeiImg.src = resultImg;
 
-      els.ordinal.textContent = '結果';
+      els.ordinal.textContent = 'RESULT';
       els.timerSec.textContent = '0';
       els.timerBar.style.width = '0%';
       els.resultScore.textContent = `${state.score} / ${QUESTIONS.length}`;
@@ -1571,7 +1566,7 @@
       els.resultBreakdown.innerHTML = '';
       state.results.forEach((r, i) => {
         const row = document.createElement('div');
-        row.className = 'bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[18px] px-4 py-3 flex items-center justify-between gap-2 text-xs';
+        row.className = 'bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[14px] px-3.5 py-2 flex items-center justify-between gap-2 text-xs';
         row.innerHTML = `
           <div class="min-w-0">
             <span class="font-mono font-bold text-[var(--ink-muted)] mr-1.5">${i + 1}問目</span>
