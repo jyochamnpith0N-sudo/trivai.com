@@ -305,8 +305,25 @@
 
       <div class="w-full space-y-2.5 pt-4">
         <div class="grid grid-cols-2 gap-2.5">
-          <button id="home-genre-play-btn" type="button" class="btn-secondary py-4 rounded-[20px] font-black text-[14px] tracking-wide active:scale-[0.98] transition">分野別10問</button>
-          <button id="home-random-play-btn" type="button" class="btn-primary py-4 rounded-[20px] font-black text-[14px] tracking-wide active:scale-[0.98] transition">ランダム10問</button>
+          <button id="home-genre-play-btn" type="button" class="btn-secondary py-3.5 px-3 rounded-[20px] font-black text-[14px] tracking-wide active:scale-[0.98] transition flex items-center justify-center gap-2">
+            <!-- 分野別：4マス角丸グリッド -->
+            <svg class="w-5 h-5 shrink-0 opacity-95" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3.5" y="3.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.25" />
+              <rect x="13.5" y="3.5" width="7" height="7" rx="2" />
+              <rect x="3.5" y="13.5" width="7" height="7" rx="2" />
+              <rect x="13.5" y="13.5" width="7" height="7" rx="2" fill="currentColor" fill-opacity="0.25" />
+            </svg>
+            <span>分野別10問</span>
+          </button>
+          <button id="home-random-play-btn" type="button" class="btn-primary py-3.5 px-3 rounded-[20px] font-black text-[14px] tracking-wide active:scale-[0.98] transition flex items-center justify-center gap-2">
+            <!-- ランダム：オシャレな「？」バッジ -->
+            <svg class="w-5 h-5 shrink-0 opacity-95" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.18" />
+              <path d="M9.4 9.2a2.6 2.6 0 1 1 3.7 2.4c-.7.35-1.1.9-1.1 1.7v.3" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="12" cy="16.9" r="1.25" fill="currentColor" />
+            </svg>
+            <span>ランダム10問</span>
+          </button>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
           <button id="home-ranking-btn" type="button" class="py-3 rounded-[18px] font-extrabold text-xs bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 active:scale-[0.98] transition">ランキング</button>
@@ -1376,11 +1393,22 @@
       updateStreakBadge(0, false); renderQuestion();
     }
 
-    async function startNewRound(count = STANDARD_ROUND_SIZE, genreFilter = null) {
-      stopTimers(); await syncExternalDB(true);
-      state.currentRoundSize = count; state.currentGenreFilter = genreFilter; QUESTIONS = drawRoundQuestions(count, genreFilter);
-      state.index = 0; state.answered = false; state.userAnswer = null; state.score = 0; state.streak = 0; state.maxStreak = 0; state.results = [];
-      updateStreakBadge(0, false); renderQuestion();
+    function startNewRound(count = STANDARD_ROUND_SIZE, genreFilter = null) {
+      stopTimers();
+      state.currentRoundSize = count;
+      state.currentGenreFilter = genreFilter;
+      QUESTIONS = drawRoundQuestions(count, genreFilter);
+      state.index = 0;
+      state.answered = false;
+      state.userAnswer = null;
+      state.score = 0;
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.results = [];
+      updateStreakBadge(0, false);
+      renderQuestion();
+      // 通信は裏側でだけ実行（次のラウンド用に最新化・待ち時間ゼロ）
+      syncExternalDB(true);
     }
 
     function renderQuestion() {
