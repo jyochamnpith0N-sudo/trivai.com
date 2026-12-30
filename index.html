@@ -252,12 +252,12 @@
       </div>
     </div>
 
-    <!-- キャラクター（アイコン）選択画面（8枚を横2×縦4で均等配置・スマホ対応スクロール） -->
+    <!-- キャラクター（アイコン）選択画面（6枚を横2×縦3で均等配置・一画面に収まるサイズ） -->
     <div
       id="avatar-setup-screen"
-      class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-5 py-6 overflow-y-auto"
+      class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-5 py-4 overflow-y-auto"
     >
-      <div class="w-full max-w-[300px] bg-white border border-[var(--line-soft)] rounded-[28px] p-4 shadow-[0_10px_30px_rgba(15,23,42,0.06)] flex flex-col items-center gap-3 my-auto">
+      <div class="w-full max-w-[290px] bg-white border border-[var(--line-soft)] rounded-[28px] p-4 shadow-[0_10px_30px_rgba(15,23,42,0.06)] flex flex-col items-center gap-3 my-auto">
         <div class="text-center space-y-0.5">
           <h2 class="text-lg font-black tracking-tight text-[var(--ink-primary)]">キャラクターを選ぼう</h2>
           <p class="text-[11px] text-[var(--ink-muted)]">あとからでも選び直せます</p>
@@ -507,16 +507,14 @@
     const TIME_LIMIT_SEC = 10;
     const LOAD_DURATION_MS = 2200;
 
-    // 選べるキャラクター8体
+    // 選べるキャラクター6体（横2×縦3）
     const AVATAR_LIST = [
       { id: 'detective', label: '探偵', src: './detective.jpeg' },
       { id: 'sleepy', label: '猫耳パーカー', src: './sleepy.jpeg' },
       { id: 'star', label: '星サングラス', src: './star.jpeg' },
       { id: 'astrologer', label: '星と月', src: './astrologer.jpeg' },
       { id: 'scientist', label: '科学者', src: './scientist.jpeg' },
-      { id: 'gamer', label: 'ゲーマー', src: './gamer.jpeg' },
       { id: 'kitsune', label: '狐面', src: './kitsune.jpeg' },
-      { id: 'champion', label: 'クイズ王', src: './champion.jpeg' },
     ];
 
     // 画像を裏側で事前読み込みしてラグを解消
