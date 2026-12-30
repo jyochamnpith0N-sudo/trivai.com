@@ -260,7 +260,6 @@
 
     <!-- ホーム画面 -->
     <div id="home-screen" class="app-bg hidden absolute inset-0 z-30 flex flex-col px-5 pt-5 pb-6 overflow-y-auto">
-      <!-- 新しいアプリロゴ＋プロフィールボタン（文字ちぎれゼロ・ゆとりある設計） -->
       <div class="flex items-center justify-between gap-3 mb-3">
         <div class="flex items-center gap-2.5">
           <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-amber-500 shadow-[0_6px_16px_rgba(37,99,235,0.28)] flex items-center justify-center shrink-0">
@@ -478,7 +477,7 @@
         </div>
       </section>
 
-      <!-- リザルト画面（テキスト共有を削除し、画像でシェアに統一） -->
+      <!-- リザルト画面 -->
       <section id="result-view" class="hidden space-y-2.5">
         <div id="result-card" class="bg-white border-2 border-blue-200 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(37,99,235,0.08)] space-y-2">
           <div id="result-img-box" class="w-24 h-24 mx-auto rounded-[20px] bg-blue-50 border border-blue-200 flex items-center justify-center p-1.5 overflow-hidden">
@@ -527,7 +526,7 @@
   </div>
 
   <script>
-    const GAS_DB_URL = '';
+    const GAS_DB_URL = 'https://script.google.com/macros/s/AKfycbxb1xAyxk_QjDfPkfynR9OcDCOs3eocfPG7wLLYC4l1K0Z1l6DliAjPT2ZCZq6sEXouig/exec';
 
     const STORAGE_KEY = 'toribiai_fb_logs_v1';
     const DB_CACHE_KEY = 'toribiai_db_cache_v1';
@@ -881,7 +880,6 @@
     els.profileEditNameBtn.addEventListener('click', () => { els.profileModal.classList.add('hidden'); if (state.nameChangedOnce) { showToast('ユーザー名は変更済みです（変更は1回のみ）'); return; } state.returnTarget = 'home'; openNameSetup(true); });
     els.profileEditAvatarBtn.addEventListener('click', () => { els.profileModal.classList.add('hidden'); state.returnTarget = 'home'; openAvatarSetup(true); });
 
-    // 画像読み込みヘルパー（Canvas描画用）
     function loadCanvasImage(src) {
       return new Promise((resolve) => {
         const img = new Image();
@@ -892,7 +890,6 @@
       });
     }
 
-    // リザルト画像生成（1080×1350：正解数がど真ん中・せい登場・プレイヤー名大きく）
     async function buildShareImageBlob() {
       const canvas = document.createElement('canvas');
       canvas.width = 1080;
@@ -902,7 +899,6 @@
       const rate = QUESTIONS.length > 0 ? state.score / QUESTIONS.length : 0;
       const accentColor = rate >= 1 ? '#D97706' : rate >= 0.8 ? '#2563EB' : rate >= 0.6 ? '#059669' : '#334155';
 
-      // 背景グラデーション
       const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1350);
       bgGrad.addColorStop(0, '#1E3A8A');
       bgGrad.addColorStop(0.5, '#3730A3');
@@ -910,12 +906,10 @@
       ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, 1080, 1350);
 
-      // 背景のやわらかい装飾円
       ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
       ctx.beginPath(); ctx.arc(140, 180, 220, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(960, 1180, 260, 0, Math.PI * 2); ctx.fill();
 
-      // メイン白カード
       ctx.fillStyle = '#FFFFFF';
       ctx.shadowColor = 'rgba(15, 23, 42, 0.25)';
       ctx.shadowBlur = 42;
@@ -925,7 +919,6 @@
       ctx.fill();
       ctx.shadowColor = 'transparent';
 
-      // 内側の細いアクセント枠
       ctx.strokeStyle = '#E2E8F0';
       ctx.lineWidth = 3;
       ctx.beginPath();
@@ -935,12 +928,10 @@
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
-      // 1. 「とりびあい」→ 下の行に「RESULT」
       ctx.fillStyle = '#0F172A';
       ctx.font = '900 54px "Noto Sans JP", sans-serif';
       ctx.fillText('とりびあい', 540, 182);
 
-      // RESULTピルバッジ
       ctx.fillStyle = '#EFF6FF';
       ctx.beginPath();
       ctx.roundRect(435, 226, 210, 44, 22);
@@ -949,7 +940,6 @@
       ctx.font = '900 24px "Inter", "Noto Sans JP", sans-serif';
       ctx.fillText('R E S U L T', 540, 249);
 
-      // 2. プレイヤーネーム（大きく）＋ Lvバッジ
       const pName = state.playerName || 'あなた';
       const lvText = `Lv.${calcLevelFromStats(state.stats).level}`;
       ctx.font = '900 66px "Noto Sans JP", sans-serif';
@@ -978,7 +968,6 @@
       ctx.textAlign = 'center';
       ctx.fillText(lvText, lvX + lvBadgeW / 2, 371);
 
-      // 3. 正解数をちょうど真ん中（y = 675）にドーンと配置
       ctx.fillStyle = rate >= 1 ? '#FFFBEB' : '#F8FAFC';
       ctx.beginPath();
       ctx.roundRect(140, 520, 800, 310, 44);
@@ -991,7 +980,6 @@
       ctx.font = '900 196px "Inter", "Noto Sans JP", sans-serif';
       ctx.fillText(`${state.score} / ${QUESTIONS.length}`, 540, 675);
 
-      // 4. 最大連続正解バッジ
       const streakStr = `最大連続正解：${state.maxStreak}問`;
       ctx.font = '900 36px "Noto Sans JP", sans-serif';
       const stW = ctx.measureText(streakStr).width + 72;
@@ -1005,7 +993,6 @@
       ctx.fillStyle = '#C2410C';
       ctx.fillText(streakStr, 540, 906);
 
-      // 5. 正誤ドットバー
       const boxW = QUESTIONS.length > 5 ? 58 : 78;
       const boxGap = QUESTIONS.length > 5 ? 14 : 20;
       const totalBarW = QUESTIONS.length * boxW + (QUESTIONS.length - 1) * boxGap;
@@ -1017,7 +1004,6 @@
         ctx.fill();
       });
 
-      // 6. 星（せい）のイラストを下部中央に登場させる
       const seiImg = await loadCanvasImage(state.lastResultSeiSrc || './sei.PNG');
       if (seiImg) {
         ctx.fillStyle = '#F8FAFC';
