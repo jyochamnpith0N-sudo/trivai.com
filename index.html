@@ -15,7 +15,7 @@
   <meta name="theme-color" content="#F6F7F9" />
   <!-- 画像の事前プリロード（ラグ対策） -->
   <link rel="preload" as="image" href="./sei.PNG" />
-  <link rel="preload" as="image" href="./arms.PNG" />
+  <link rel="preload" as="image" href="./arm.PNG" />
   <link rel="preload" as="image" href="./check.PNG" />
   <link rel="preload" as="image" href="./amazed.PNG" />
   <link rel="preload" as="image" href="./happy.PNG" />
@@ -74,7 +74,6 @@
       animation: ribbonSweep 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* 連続バッジのポップ＆発光アニメーション */
     @keyframes streakPop {
       0% { transform: scale(1); }
       35% { transform: scale(1.26); }
@@ -93,7 +92,6 @@
       animation: streakGlow 1.15s ease-in-out infinite;
     }
 
-    /* 画面シェイク（高連続時） */
     @keyframes frameShakeLight {
       0%, 100% { transform: translate(0, 0); }
       20% { transform: translate(-3px, 2px); }
@@ -117,7 +115,6 @@
       animation: frameShakeStrong 0.4s ease-in-out;
     }
 
-    /* フラッシュ演出（5連続以上） */
     @keyframes screenFlash {
       0% { opacity: 0.65; }
       100% { opacity: 0; }
@@ -126,19 +123,10 @@
       animation: screenFlash 0.5s ease-out forwards;
     }
 
-    /* 紙吹雪・パーティクル */
     @keyframes confettiBurst {
-      0% {
-        opacity: 1;
-        transform: translate(0, 0) rotate(0deg) scale(1);
-      }
-      80% {
-        opacity: 1;
-      }
-      100% {
-        opacity: 0;
-        transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.7);
-      }
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+      80% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--rot)) scale(0.7); }
     }
     .confetti-piece {
       position: absolute;
@@ -167,7 +155,6 @@
       animation: toastFade 2s ease forwards;
     }
 
-    /* 日本語の自然な文節改行 */
     .jp-copy {
       word-break: auto-phrase;
       overflow-wrap: break-word;
@@ -285,31 +272,183 @@
     <!-- ゲーム概要の説明画面（せいが真ん中よりやや上＋下にセリフ欄） -->
     <div
       id="intro-screen"
-      class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-6 py-8"
+      class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-6 py-8 overflow-y-auto"
     >
-      <div class="w-full flex flex-col items-center gap-6 -mt-6">
-        <div class="w-48 h-48 rounded-[32px] bg-white border border-[var(--line-soft)] shadow-[0_10px_28px_rgba(15,23,42,0.06)] flex items-center justify-center p-3 overflow-hidden">
-          <img
-            id="intro-sei-img"
-            src="./arms.PNG"
-            alt="星（せい）"
-            class="w-full h-full object-contain select-none pointer-events-none sei-breath"
-          />
+      <div class="w-full flex flex-col items-center gap-5 -mt-6 my-auto">
+        <!-- せい（腕組み） -->
+        <div class="relative flex flex-col items-center">
+          <div class="w-52 h-52 rounded-[36px] bg-white border border-[var(--line-soft)] shadow-[0_14px_34px_rgba(15,23,42,0.08)] flex items-center justify-center p-3 overflow-hidden">
+            <img
+              id="intro-sei-img"
+              src="./arm.PNG"
+              alt="星（せい）"
+              class="w-full h-full object-contain select-none pointer-events-none sei-breath"
+            />
+          </div>
+          <span class="-mt-3 px-4 py-1 rounded-full bg-[var(--ink-primary)] text-white text-[11px] font-black tracking-wider shadow-md">
+            星（せい）
+          </span>
         </div>
 
-        <div class="w-full bg-white border border-[var(--line-soft)] rounded-[26px] p-5 shadow-[0_8px_24px_rgba(15,23,42,0.06)] space-y-4">
-          <div class="inline-flex items-center px-3 py-1 rounded-full bg-[#F6F7F9] border border-[var(--line-soft)] text-[11px] font-extrabold text-[var(--ink-primary)]">
-            星（せい）
-          </div>
-          <p class="jp-copy text-[15px] font-bold leading-[1.85] text-[var(--ink-primary)]">
-            僕はAIの星(せい)。これから僕が出す雑学が本当か嘘かを当てるゲームを始めよう。まずは5問解いてみよう！
+        <!-- セリフ欄 -->
+        <div class="w-full bg-white border border-[var(--line-soft)] rounded-[28px] p-5 shadow-[0_10px_28px_rgba(15,23,42,0.06)] space-y-4">
+          <p class="text-[14.5px] font-bold leading-[1.9] text-[var(--ink-primary)] text-center">
+            僕はAIの星(せい)。<br />
+            これから僕が出す雑学が本当か嘘かを当てるゲームを始めよう。<br />
+            まずは5問解いてみよう！
           </p>
+
+          <!-- ミニルールチップ -->
+          <div class="flex items-center justify-center gap-2 pt-1">
+            <span class="px-2.5 py-1 rounded-full bg-[#F6F7F9] border border-[var(--line-soft)] text-[10.5px] font-bold text-[var(--ink-muted)]">1問10秒</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#F6F7F9] border border-[var(--line-soft)] text-[10.5px] font-bold text-[var(--ink-muted)]">真・偽の2択</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#F6F7F9] border border-[var(--line-soft)] text-[10.5px] font-bold text-[var(--ink-muted)]">全5問</span>
+          </div>
+
           <button
             id="start-intro-btn"
             type="button"
-            class="w-full py-3 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition"
+            class="w-full py-3.5 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition shadow-[0_6px_16px_rgba(30,36,48,0.18)]"
           >
             5問チャレンジをはじめる
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ホーム画面 -->
+    <div
+      id="home-screen"
+      class="hidden absolute inset-0 z-30 bg-[#F6F7F9] flex flex-col px-5 pt-6 pb-6 overflow-y-auto"
+    >
+      <!-- トップバー -->
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-[18px] font-black tracking-[0.04em] text-[var(--ink-primary)]">とりびあい</span>
+        <button
+          id="home-profile-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-[var(--line-soft)] text-[11px] font-extrabold text-[var(--ink-primary)] shadow-[0_2px_8px_rgba(15,23,42,0.04)] active:scale-95 transition"
+        >
+          プロフィール
+        </button>
+      </div>
+
+      <!-- 中央プロフィールエリア（キャラが真ん中より少し上、その下にプレイヤーネーム） -->
+      <div class="flex-1 flex flex-col items-center justify-center gap-5 -mt-4">
+        <div class="flex flex-col items-center gap-3">
+          <button
+            id="home-avatar-btn"
+            type="button"
+            title="タップしてキャラクターを変更"
+            class="w-36 h-36 rounded-[34px] bg-white border-2 border-[var(--line-soft)] shadow-[0_12px_32px_rgba(15,23,42,0.08)] overflow-hidden p-1 hover:border-[var(--ink-primary)] active:scale-95 transition"
+          >
+            <img
+              id="home-player-img"
+              src="./detective.jpeg"
+              alt="プレイヤーアイコン"
+              class="w-full h-full object-cover rounded-[28px] select-none pointer-events-none"
+            />
+          </button>
+
+          <div class="flex flex-col items-center gap-1">
+            <button
+              id="home-name-btn"
+              type="button"
+              title="タップして名前を変更（1回のみ）"
+              class="text-[22px] font-black tracking-tight text-[var(--ink-primary)] hover:underline underline-offset-4"
+            >
+              あなた
+            </button>
+            <span id="home-avatar-label" class="px-3 py-0.5 rounded-full bg-white border border-[var(--line-soft)] text-[11px] font-bold text-[var(--ink-muted)]">
+              探偵
+            </span>
+          </div>
+        </div>
+
+        <!-- 戦績ミニカード -->
+        <div class="w-full grid grid-cols-3 gap-2.5">
+          <div class="bg-white border border-[var(--line-soft)] rounded-[20px] py-3 px-2 text-center shadow-[0_4px_14px_rgba(15,23,42,0.04)]">
+            <p class="text-[10px] font-bold text-[var(--ink-muted)]">正答率</p>
+            <p id="stat-accuracy" class="text-[18px] font-black text-[var(--ink-primary)] tabular-nums mt-0.5">0%</p>
+          </div>
+          <div class="bg-white border border-[var(--line-soft)] rounded-[20px] py-3 px-2 text-center shadow-[0_4px_14px_rgba(15,23,42,0.04)]">
+            <p class="text-[10px] font-bold text-[var(--ink-muted)]">最高連続</p>
+            <p id="stat-max-streak" class="text-[18px] font-black text-[var(--ink-primary)] tabular-nums mt-0.5">0問</p>
+          </div>
+          <div class="bg-white border border-[var(--line-soft)] rounded-[20px] py-3 px-2 text-center shadow-[0_4px_14px_rgba(15,23,42,0.04)]">
+            <p class="text-[10px] font-bold text-[var(--ink-muted)]">累計正解</p>
+            <p id="stat-total-correct" class="text-[18px] font-black text-[var(--ink-primary)] tabular-nums mt-0.5">0問</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 下部アクション -->
+      <div class="w-full space-y-2.5 pt-4">
+        <button
+          id="home-play-btn"
+          type="button"
+          class="w-full py-4 rounded-[22px] font-black text-[15px] tracking-wide bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition shadow-[0_8px_22px_rgba(30,36,48,0.2)]"
+        >
+          5問チャレンジを遊ぶ
+        </button>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            id="home-change-avatar-btn"
+            type="button"
+            class="py-3 rounded-[18px] font-extrabold text-xs bg-white border border-[var(--line-soft)] text-[var(--ink-primary)] hover:border-slate-400 active:scale-[0.98] transition"
+          >
+            キャラ変更
+          </button>
+          <button
+            id="home-open-intro-btn"
+            type="button"
+            class="py-3 rounded-[18px] font-extrabold text-xs bg-white border border-[var(--line-soft)] text-[var(--ink-primary)] hover:border-slate-400 active:scale-[0.98] transition"
+          >
+            ルール説明
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- プロフィールモーダル -->
+    <div id="profile-modal" class="fixed inset-0 z-50 hidden flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px]">
+      <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-4 shadow-2xl">
+        <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
+        <div class="flex items-center justify-between">
+          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">プロフィール</h3>
+          <button id="close-profile-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
+        </div>
+
+        <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--line-soft)]">
+          <img
+            id="profile-avatar-img"
+            src="./detective.jpeg"
+            alt="アイコン"
+            class="w-14 h-14 rounded-2xl object-cover border border-[var(--line-soft)] bg-white"
+          />
+          <div class="min-w-0 flex-1">
+            <p id="profile-name" class="text-base font-black text-[var(--ink-primary)] truncate">あなた</p>
+            <p id="profile-avatar-text" class="text-xs font-bold text-[var(--ink-muted)]">探偵</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-center">
+          <div class="p-3 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--line-soft)]">
+            <p class="text-[11px] font-bold text-[var(--ink-muted)]">プレイ回数</p>
+            <p id="profile-games" class="text-lg font-black text-[var(--ink-primary)] tabular-nums">0回</p>
+          </div>
+          <div class="p-3 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--line-soft)]">
+            <p class="text-[11px] font-bold text-[var(--ink-muted)]">解答した問題数</p>
+            <p id="profile-total-q" class="text-lg font-black text-[var(--ink-primary)] tabular-nums">0問</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="profile-edit-name-btn" type="button" class="py-3 rounded-2xl font-extrabold text-xs border border-[var(--line-soft)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]">
+            名前を変更
+          </button>
+          <button id="profile-edit-avatar-btn" type="button" class="py-3 rounded-2xl font-extrabold text-xs bg-[var(--ink-primary)] text-white">
+            キャラを変更
           </button>
         </div>
       </div>
@@ -375,7 +514,6 @@
               <span class="text-sm font-black tracking-wider text-[var(--ink-primary)] bg-[#F6F7F9] border border-[var(--line-soft)] rounded-full px-3 py-1">
                 VS
               </span>
-              <!-- カラー強調の連続バッジ -->
               <span
                 id="streak-badge"
                 class="inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[13px] font-black tracking-tight tabular-nums bg-slate-100 text-slate-500 border border-slate-200 transition-all duration-200"
@@ -445,7 +583,7 @@
           </button>
         </div>
 
-        <!-- 解説カード（「次の問題へ」ボタンをカード内に統合） -->
+        <!-- 解説カード -->
         <div
           id="explanation-card"
           class="hidden bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[22px] p-4 shadow-[0_6px_20px_rgba(15,23,42,0.05)] space-y-3"
@@ -495,13 +633,22 @@
           </div>
           <div id="result-score" class="text-4xl font-extrabold text-[var(--ink-primary)] tabular-nums">0 / 5</div>
           <p id="result-message" class="text-sm font-medium text-[var(--ink-muted)]"></p>
-          <button
-            id="restart-btn"
-            type="button"
-            class="mt-2 w-full py-3 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition"
-          >
-            もう一度遊ぶ
-          </button>
+          <div class="pt-1 space-y-2">
+            <button
+              id="restart-btn"
+              type="button"
+              class="w-full py-3 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition"
+            >
+              もう一度遊ぶ
+            </button>
+            <button
+              id="result-home-btn"
+              type="button"
+              class="hidden w-full py-2.5 rounded-2xl font-extrabold text-xs bg-[#F6F7F9] border border-[var(--line-soft)] text-[var(--ink-primary)] hover:border-slate-400 active:scale-[0.99] transition"
+            >
+              ホーム画面に戻る
+            </button>
+          </div>
         </div>
         <div id="result-breakdown" class="space-y-2"></div>
       </section>
@@ -545,6 +692,8 @@
     const PLAYER_NAME_KEY = 'toribiai_player_name_v1';
     const PLAYER_NAME_CHANGED_KEY = 'toribiai_player_name_changed_v1';
     const PLAYER_AVATAR_KEY = 'toribiai_player_avatar_v1';
+    const INTRO_DONE_KEY = 'toribiai_intro_done_v1';
+    const STATS_KEY = 'toribiai_stats_v1';
     const ROUND_SIZE = 5;
     const TIME_LIMIT_SEC = 10;
     const LOAD_DURATION_MS = 2200;
@@ -559,9 +708,8 @@
       { id: 'kitsune', label: '狐面', src: './kitsune.jpeg' },
     ];
 
-    // 画像を裏側で事前読み込みしてラグを解消
     const PRELOAD_IMAGES = [
-      './sei.PNG', './arms.PNG', './check.PNG', './amazed.PNG', './happy.PNG',
+      './sei.PNG', './arm.PNG', './check.PNG', './amazed.PNG', './happy.PNG',
       ...AVATAR_LIST.map((a) => a.src),
     ];
     const imageCache = {};
@@ -575,7 +723,6 @@
     }
     preloadAllImages();
 
-    // 精査済みDB
     const BUILTIN_DB = [
       // 科学・宇宙
       { id: 'S001', genre: '科学・宇宙', level: 1, statement: '地球の自然衛星は月1つだけである。', isTrue: true, hallucination: '地球の自然衛星は月と火星の2つである。', explanation: '地球の自然衛星は月1つだけです。火星は太陽を公転する別の惑星です。' },
@@ -727,6 +874,27 @@
       introScreen: document.getElementById('intro-screen'),
       introSeiImg: document.getElementById('intro-sei-img'),
       startIntroBtn: document.getElementById('start-intro-btn'),
+      homeScreen: document.getElementById('home-screen'),
+      homeProfileBtn: document.getElementById('home-profile-btn'),
+      homeAvatarBtn: document.getElementById('home-avatar-btn'),
+      homePlayerImg: document.getElementById('home-player-img'),
+      homeNameBtn: document.getElementById('home-name-btn'),
+      homeAvatarLabel: document.getElementById('home-avatar-label'),
+      statAccuracy: document.getElementById('stat-accuracy'),
+      statMaxStreak: document.getElementById('stat-max-streak'),
+      statTotalCorrect: document.getElementById('stat-total-correct'),
+      homePlayBtn: document.getElementById('home-play-btn'),
+      homeChangeAvatarBtn: document.getElementById('home-change-avatar-btn'),
+      homeOpenIntroBtn: document.getElementById('home-open-intro-btn'),
+      profileModal: document.getElementById('profile-modal'),
+      closeProfileBtn: document.getElementById('close-profile-btn'),
+      profileAvatarImg: document.getElementById('profile-avatar-img'),
+      profileName: document.getElementById('profile-name'),
+      profileAvatarText: document.getElementById('profile-avatar-text'),
+      profileGames: document.getElementById('profile-games'),
+      profileTotalQ: document.getElementById('profile-total-q'),
+      profileEditNameBtn: document.getElementById('profile-edit-name-btn'),
+      profileEditAvatarBtn: document.getElementById('profile-edit-avatar-btn'),
       playerAvatarBtn: document.getElementById('player-avatar-btn'),
       playPlayerImg: document.getElementById('play-player-img'),
       playerNameBtn: document.getElementById('player-name-btn'),
@@ -760,6 +928,7 @@
       fbDoneBadge: document.getElementById('fb-done-badge'),
       nextBtn: document.getElementById('next-btn'),
       restartBtn: document.getElementById('restart-btn'),
+      resultHomeBtn: document.getElementById('result-home-btn'),
       flashLayer: document.getElementById('flash-layer'),
       fxLayer: document.getElementById('fx-layer'),
       ribbonLayer: document.getElementById('ribbon-layer'),
@@ -773,6 +942,7 @@
     };
 
     function showGameShell() {
+      els.homeScreen.classList.add('hidden');
       els.appHeader.classList.remove('hidden');
       els.appMain.classList.remove('hidden');
     }
@@ -802,30 +972,29 @@
     function savePlayerAvatarId(id) {
       try { if (id) localStorage.setItem(PLAYER_AVATAR_KEY, id); } catch (_) {}
     }
-
-    function applyPlayerNameToUI(name) {
-      els.playerNameBtn.textContent = name || 'あなた';
+    function loadIntroDoneFlag() {
+      try { return localStorage.getItem(INTRO_DONE_KEY) === '1'; } catch (_) { return false; }
     }
-    function applyPlayerAvatarToUI(avatarId) {
-      const found = AVATAR_LIST.find((a) => a.id === avatarId) || AVATAR_LIST[0];
-      els.playPlayerImg.onerror = () => {
-        els.playPlayerImg.onerror = null;
-        els.playPlayerImg.src = './sei.PNG';
-      };
-      els.playPlayerImg.src = found.src;
-      els.playPlayerImg.alt = found.label;
+    function saveIntroDoneFlag() {
+      try { localStorage.setItem(INTRO_DONE_KEY, '1'); } catch (_) {}
     }
-
-    function updateLevelBadge(level) {
-      const lv = Number(level) || 1;
-      const base = 'inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-black tracking-tight shadow-[0_2px_8px_rgba(15,23,42,0.04)] border';
-      let colorClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
-      if (lv === 2) colorClass = 'bg-sky-50 text-sky-700 border-sky-200';
-      else if (lv === 3) colorClass = 'bg-amber-50 text-amber-700 border-amber-200';
-      else if (lv >= 4) colorClass = 'bg-rose-50 text-rose-700 border-rose-200';
-
-      els.qLevel.className = `${base} ${colorClass}`;
-      els.qLevel.textContent = `Lv.${lv}`;
+    function loadStats() {
+      try {
+        const raw = localStorage.getItem(STATS_KEY);
+        const p = raw ? JSON.parse(raw) : null;
+        if (p && typeof p === 'object') {
+          return {
+            games: Number(p.games) || 0,
+            totalQ: Number(p.totalQ) || 0,
+            totalCorrect: Number(p.totalCorrect) || 0,
+            maxStreak: Number(p.maxStreak) || 0,
+          };
+        }
+      } catch (_) {}
+      return { games: 0, totalQ: 0, totalCorrect: 0, maxStreak: 0 };
+    }
+    function saveStats(stats) {
+      try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (_) {}
     }
 
     function loadStoredLogs() {
@@ -837,11 +1006,8 @@
         return [];
       }
     }
-
     function saveStoredLogs(logs) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
-      } catch (_) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(logs)); } catch (_) {}
     }
 
     const state = {
@@ -862,9 +1028,54 @@
       nameChangedOnce: loadNameChangedFlag(),
       avatarId: loadPlayerAvatarId(),
       pendingAvatarId: loadPlayerAvatarId() || AVATAR_LIST[0].id,
+      introDone: loadIntroDoneFlag(),
+      stats: loadStats(),
       isRenaming: false,
       isChangingAvatar: false,
+      returnTarget: 'game', // 'game' | 'home'
     };
+
+    function applyPlayerNameToUI(name) {
+      const display = name || 'あなた';
+      els.playerNameBtn.textContent = display;
+      els.homeNameBtn.textContent = display;
+      els.profileName.textContent = display;
+    }
+
+    function applyPlayerAvatarToUI(avatarId) {
+      const found = AVATAR_LIST.find((a) => a.id === avatarId) || AVATAR_LIST[0];
+      const setImg = (el) => {
+        el.onerror = () => { el.onerror = null; el.src = './sei.PNG'; };
+        el.src = found.src;
+        el.alt = found.label;
+      };
+      setImg(els.playPlayerImg);
+      setImg(els.homePlayerImg);
+      setImg(els.profileAvatarImg);
+      els.homeAvatarLabel.textContent = found.label;
+      els.profileAvatarText.textContent = found.label;
+    }
+
+    function updateStatsUI() {
+      const s = state.stats;
+      const acc = s.totalQ > 0 ? Math.round((s.totalCorrect / s.totalQ) * 100) : 0;
+      els.statAccuracy.textContent = `${acc}%`;
+      els.statMaxStreak.textContent = `${s.maxStreak}問`;
+      els.statTotalCorrect.textContent = `${s.totalCorrect}問`;
+      els.profileGames.textContent = `${s.games}回`;
+      els.profileTotalQ.textContent = `${s.totalQ}問`;
+    }
+
+    function updateLevelBadge(level) {
+      const lv = Number(level) || 1;
+      const base = 'inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-black tracking-tight shadow-[0_2px_8px_rgba(15,23,42,0.04)] border';
+      let colorClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (lv === 2) colorClass = 'bg-sky-50 text-sky-700 border-sky-200';
+      else if (lv === 3) colorClass = 'bg-amber-50 text-amber-700 border-amber-200';
+      else if (lv >= 4) colorClass = 'bg-rose-50 text-rose-700 border-rose-200';
+      els.qLevel.className = `${base} ${colorClass}`;
+      els.qLevel.textContent = `Lv.${lv}`;
+    }
 
     function showToast(msg) {
       els.toast.textContent = msg;
@@ -874,23 +1085,91 @@
       setTimeout(() => els.toast.classList.add('hidden'), 2000);
     }
 
-    // ゲーム概要説明画面を開く
-    function openIntroScreen() {
+    // ホーム画面を開く
+    function openHomeScreen() {
+      stopTimers();
       hideGameShell();
+      els.introScreen.classList.add('hidden');
+      els.nameSetupScreen.classList.add('hidden');
+      els.avatarSetupScreen.classList.add('hidden');
+      applyPlayerNameToUI(state.playerName);
+      applyPlayerAvatarToUI(state.avatarId);
+      updateStatsUI();
+      els.homeScreen.classList.remove('hidden');
+    }
+
+    // ゲーム概要説明画面を開く
+    function openIntroScreen(fromHome = false) {
+      stopTimers();
+      hideGameShell();
+      els.homeScreen.classList.add('hidden');
       els.introSeiImg.onerror = () => {
         els.introSeiImg.onerror = null;
         els.introSeiImg.src = './sei.PNG';
       };
-      els.introSeiImg.src = './arms.PNG';
+      els.introSeiImg.src = './arm.PNG';
+      els.startIntroBtn.textContent = fromHome ? 'ホームに戻る' : '5問チャレンジをはじめる';
+      els.startIntroBtn.dataset.mode = fromHome ? 'home' : 'start';
       els.introScreen.classList.remove('hidden');
     }
 
     els.startIntroBtn.addEventListener('click', () => {
       els.introScreen.classList.add('hidden');
-      renderQuestion();
+      if (els.startIntroBtn.dataset.mode === 'home') {
+        openHomeScreen();
+      } else {
+        startNewRound();
+      }
     });
 
-    // キャラクター選択グリッドを描画
+    // ホーム画面のボタン操作
+    els.homePlayBtn.addEventListener('click', () => {
+      els.homeScreen.classList.add('hidden');
+      startNewRound();
+    });
+    els.homeOpenIntroBtn.addEventListener('click', () => openIntroScreen(true));
+    els.homeChangeAvatarBtn.addEventListener('click', () => {
+      state.returnTarget = 'home';
+      openAvatarSetup(true);
+    });
+    els.homeAvatarBtn.addEventListener('click', () => {
+      state.returnTarget = 'home';
+      openAvatarSetup(true);
+    });
+    els.homeNameBtn.addEventListener('click', () => {
+      if (state.nameChangedOnce) {
+        showToast('ユーザー名は変更済みです（変更は1回のみ）');
+        return;
+      }
+      state.returnTarget = 'home';
+      openNameSetup(true);
+    });
+
+    // プロフィールモーダル
+    els.homeProfileBtn.addEventListener('click', () => {
+      updateStatsUI();
+      els.profileModal.classList.remove('hidden');
+    });
+    els.closeProfileBtn.addEventListener('click', () => els.profileModal.classList.add('hidden'));
+    els.profileModal.addEventListener('click', (e) => {
+      if (e.target === els.profileModal) els.profileModal.classList.add('hidden');
+    });
+    els.profileEditNameBtn.addEventListener('click', () => {
+      els.profileModal.classList.add('hidden');
+      if (state.nameChangedOnce) {
+        showToast('ユーザー名は変更済みです（変更は1回のみ）');
+        return;
+      }
+      state.returnTarget = 'home';
+      openNameSetup(true);
+    });
+    els.profileEditAvatarBtn.addEventListener('click', () => {
+      els.profileModal.classList.add('hidden');
+      state.returnTarget = 'home';
+      openAvatarSetup(true);
+    });
+
+    // キャラクター選択グリッド
     function renderAvatarGrid() {
       els.avatarGrid.innerHTML = '';
       const current = AVATAR_LIST.find((a) => a.id === state.pendingAvatarId) || AVATAR_LIST[0];
@@ -916,6 +1195,7 @@
 
     function openAvatarSetup(isChanging = false) {
       hideGameShell();
+      els.homeScreen.classList.add('hidden');
       state.isChangingAvatar = isChanging;
       state.pendingAvatarId = state.avatarId || AVATAR_LIST[0].id;
       els.confirmAvatarBtn.textContent = isChanging ? 'このキャラに変更する' : '次へ';
@@ -929,25 +1209,29 @@
       applyPlayerAvatarToUI(state.avatarId);
       els.avatarSetupScreen.classList.add('hidden');
       if (state.isChangingAvatar) {
-        showGameShell();
         const found = AVATAR_LIST.find((a) => a.id === state.avatarId);
-        showToast(`キャラを「${found ? found.label : ''}」にしました`);
-        if (!state.answered && els.resultView.classList.contains('hidden')) {
-          startCountdown();
+        if (state.returnTarget === 'home') {
+          openHomeScreen();
+        } else {
+          showGameShell();
+          if (!state.answered && els.resultView.classList.contains('hidden')) startCountdown();
         }
+        showToast(`キャラを「${found ? found.label : ''}」にしました`);
       } else {
-        openIntroScreen();
+        openIntroScreen(false);
       }
     });
 
     els.playerAvatarBtn.addEventListener('click', () => {
       stopTimers();
+      state.returnTarget = 'game';
       openAvatarSetup(true);
     });
 
     // 名前入力・変更（変更は1回のみ）
     function openNameSetup(isRenaming = false) {
       hideGameShell();
+      els.homeScreen.classList.add('hidden');
       state.isRenaming = isRenaming;
       els.playerNameInput.value = state.playerName || '';
       if (isRenaming) {
@@ -970,20 +1254,20 @@
         return;
       }
       if (state.isRenaming) {
-        if (entered === state.playerName) {
-          els.nameSetupScreen.classList.add('hidden');
+        if (entered !== state.playerName) {
+          state.playerName = savePlayerName(entered);
+          state.nameChangedOnce = true;
+          saveNameChangedFlag();
+          applyPlayerNameToUI(state.playerName);
+          showToast(`名前を「${state.playerName}」に変更しました`);
+        }
+        els.nameSetupScreen.classList.add('hidden');
+        if (state.returnTarget === 'home') {
+          openHomeScreen();
+        } else {
           showGameShell();
           if (!state.answered && els.resultView.classList.contains('hidden')) startCountdown();
-          return;
         }
-        state.playerName = savePlayerName(entered);
-        state.nameChangedOnce = true;
-        saveNameChangedFlag();
-        applyPlayerNameToUI(state.playerName);
-        els.nameSetupScreen.classList.add('hidden');
-        showGameShell();
-        showToast(`名前を「${state.playerName}」に変更しました`);
-        if (!state.answered && els.resultView.classList.contains('hidden')) startCountdown();
       } else {
         state.playerName = savePlayerName(entered);
         applyPlayerNameToUI(state.playerName);
@@ -1002,29 +1286,21 @@
         return;
       }
       stopTimers();
+      state.returnTarget = 'game';
       openNameSetup(true);
     });
 
-    // 連続バッジ：絵文字なし、色と光だけで段階的に強調
+    // 連続バッジ
     function updateStreakBadge(streak, animate = false) {
       const base = 'inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[13px] font-black tracking-tight tabular-nums transition-all duration-200';
       let styleClass = 'bg-slate-100 text-slate-500 border border-slate-200';
-
-      if (streak === 1) {
-        styleClass = 'bg-emerald-500 text-white shadow-[0_3px_10px_rgba(16,185,129,0.38)]';
-      } else if (streak === 2) {
-        styleClass = 'bg-gradient-to-r from-teal-500 to-sky-500 text-white shadow-[0_4px_12px_rgba(14,165,233,0.42)]';
-      } else if (streak === 3) {
-        styleClass = 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-[0_4px_16px_rgba(245,158,11,0.55)]';
-      } else if (streak === 4) {
-        styleClass = 'bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 text-white shadow-[0_4px_20px_rgba(244,63,94,0.65)]';
-      } else if (streak >= 5) {
-        styleClass = 'bg-gradient-to-r from-amber-400 via-fuchsia-500 to-indigo-600 text-white streak-glow';
-      }
-
+      if (streak === 1) styleClass = 'bg-emerald-500 text-white shadow-[0_3px_10px_rgba(16,185,129,0.38)]';
+      else if (streak === 2) styleClass = 'bg-gradient-to-r from-teal-500 to-sky-500 text-white shadow-[0_4px_12px_rgba(14,165,233,0.42)]';
+      else if (streak === 3) styleClass = 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-[0_4px_16px_rgba(245,158,11,0.55)]';
+      else if (streak === 4) styleClass = 'bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 text-white shadow-[0_4px_20px_rgba(244,63,94,0.65)]';
+      else if (streak >= 5) styleClass = 'bg-gradient-to-r from-amber-400 via-fuchsia-500 to-indigo-600 text-white streak-glow';
       els.streakBadge.className = `${base} ${styleClass}`;
       els.streakBadge.textContent = `${streak}連続`;
-
       if (animate && streak > 0) {
         els.streakBadge.classList.remove('streak-pop');
         void els.streakBadge.offsetWidth;
@@ -1039,24 +1315,17 @@
         piece.className = 'confetti-piece';
         const angle = Math.random() * Math.PI * 2;
         const dist = 70 + Math.random() * 170;
-        const tx = `${Math.round(Math.cos(angle) * dist)}px`;
-        const ty = `${Math.round(Math.sin(angle) * dist - 40)}px`;
-        const rot = `${Math.round((Math.random() - 0.5) * 720)}deg`;
-        const dur = `${(0.75 + Math.random() * 0.55).toFixed(2)}s`;
         const size = 6 + Math.floor(Math.random() * 7);
-
         piece.style.width = `${size}px`;
         piece.style.height = `${Math.round(size * 0.6)}px`;
         piece.style.backgroundColor = colors[i % colors.length];
-        piece.style.setProperty('--tx', tx);
-        piece.style.setProperty('--ty', ty);
-        piece.style.setProperty('--rot', rot);
-        piece.style.setProperty('--dur', dur);
+        piece.style.setProperty('--tx', `${Math.round(Math.cos(angle) * dist)}px`);
+        piece.style.setProperty('--ty', `${Math.round(Math.sin(angle) * dist - 40)}px`);
+        piece.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 720)}deg`);
+        piece.style.setProperty('--dur', `${(0.75 + Math.random() * 0.55).toFixed(2)}s`);
         els.fxLayer.appendChild(piece);
       }
-      setTimeout(() => {
-        els.fxLayer.innerHTML = '';
-      }, 1400);
+      setTimeout(() => { els.fxLayer.innerHTML = ''; }, 1400);
     }
 
     function triggerFrameEffect(level) {
@@ -1146,9 +1415,7 @@
         const sec = Math.ceil(remainMs / 1000);
         els.timerSec.textContent = String(sec);
         els.timerBar.style.width = `${(remainMs / totalMs) * 100}%`;
-        if (sec <= 4) {
-          els.timerBar.className = 'h-full bg-amber-500 transition-[width] duration-200 ease-linear';
-        }
+        if (sec <= 4) els.timerBar.className = 'h-full bg-amber-500 transition-[width] duration-200 ease-linear';
         if (remainMs <= 0) {
           clearInterval(state.timerId);
           state.timerId = null;
@@ -1170,6 +1437,20 @@
         els.dots.appendChild(dot);
       });
       els.progressLabel.textContent = `${state.index + 1} / ${QUESTIONS.length}`;
+    }
+
+    function startNewRound() {
+      stopTimers();
+      QUESTIONS = drawRoundQuestions(ROUND_SIZE);
+      state.index = 0;
+      state.answered = false;
+      state.userAnswer = null;
+      state.score = 0;
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.results = [];
+      updateStreakBadge(0, false);
+      renderQuestion();
     }
 
     function renderQuestion() {
@@ -1229,11 +1510,8 @@
       els.btnFalse.disabled = true;
       els.btnTrue.disabled = true;
 
-      if (isCorrect) {
-        triggerStreakCelebration(state.streak);
-      } else {
-        triggerRibbon(isTimeout ? '時間切れ！' : 'おしい！', 'bg-slate-600 text-2xl');
-      }
+      if (isCorrect) triggerStreakCelebration(state.streak);
+      else triggerRibbon(isTimeout ? '時間切れ！' : 'おしい！', 'bg-slate-600 text-2xl');
 
       els.explanationCard.classList.remove('hidden');
       els.resultPill.textContent = isCorrect ? '正解' : isTimeout ? '時間切れ' : '不正解';
@@ -1252,14 +1530,32 @@
       els.quizView.classList.add('hidden');
       els.resultView.classList.remove('hidden');
 
-      let resultImg = './arms.PNG';
-      if (state.score >= 5) {
-        resultImg = './happy.PNG';
-      } else if (state.score === 4) {
-        resultImg = './amazed.PNG';
-      } else if (state.score === 3) {
-        resultImg = './check.PNG';
+      // 戦績を保存
+      state.stats.games += 1;
+      state.stats.totalQ += QUESTIONS.length;
+      state.stats.totalCorrect += state.score;
+      state.stats.maxStreak = Math.max(state.stats.maxStreak, state.maxStreak);
+      saveStats(state.stats);
+      updateStatsUI();
+
+      // 初回のみメインボタンを「ホーム画面に移動」に変更
+      const isFirstRun = !state.introDone;
+      if (isFirstRun) {
+        els.restartBtn.textContent = 'ホーム画面に移動';
+        els.restartBtn.dataset.action = 'home';
+        els.resultHomeBtn.classList.add('hidden');
+        state.introDone = true;
+        saveIntroDoneFlag();
+      } else {
+        els.restartBtn.textContent = 'もう一度遊ぶ';
+        els.restartBtn.dataset.action = 'restart';
+        els.resultHomeBtn.classList.remove('hidden');
       }
+
+      let resultImg = './arm.PNG';
+      if (state.score >= 5) resultImg = './happy.PNG';
+      else if (state.score === 4) resultImg = './amazed.PNG';
+      else if (state.score === 3) resultImg = './check.PNG';
       els.resultSeiImg.onerror = () => {
         els.resultSeiImg.onerror = null;
         els.resultSeiImg.src = './sei.PNG';
@@ -1307,18 +1603,13 @@
     });
 
     els.restartBtn.addEventListener('click', () => {
-      stopTimers();
-      QUESTIONS = drawRoundQuestions(ROUND_SIZE);
-      state.index = 0;
-      state.answered = false;
-      state.userAnswer = null;
-      state.score = 0;
-      state.streak = 0;
-      state.maxStreak = 0;
-      state.results = [];
-      updateStreakBadge(0, false);
-      renderQuestion();
+      if (els.restartBtn.dataset.action === 'home') {
+        openHomeScreen();
+      } else {
+        startNewRound();
+      }
     });
+    els.resultHomeBtn.addEventListener('click', () => openHomeScreen());
 
     els.openFbBtn.addEventListener('click', () => {
       state.fbReason = null;
@@ -1360,6 +1651,7 @@
       updateStreakBadge(0, false);
       applyPlayerNameToUI(state.playerName);
       applyPlayerAvatarToUI(state.avatarId);
+      updateStatsUI();
       const startedAt = Date.now();
       const timer = setInterval(() => {
         const progress = Math.min(1, (Date.now() - startedAt) / LOAD_DURATION_MS);
@@ -1374,8 +1666,10 @@
             openNameSetup(false);
           } else if (!state.avatarId) {
             openAvatarSetup(false);
+          } else if (!state.introDone) {
+            openIntroScreen(false);
           } else {
-            renderQuestion();
+            openHomeScreen();
           }
           els.splashScreen.style.opacity = '0';
           setTimeout(() => {
