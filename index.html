@@ -217,9 +217,9 @@
     <!-- 初回ユーザー名入力画面（変更は1回のみ） -->
     <div
       id="name-setup-screen"
-      class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-7 py-10"
+      class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-7 py-10 overflow-y-auto"
     >
-      <div class="w-full bg-white border border-[var(--line-soft)] rounded-[28px] p-6 shadow-[0_10px_30px_rgba(15,23,42,0.06)] flex flex-col items-center gap-5">
+      <div class="w-full bg-white border border-[var(--line-soft)] rounded-[28px] p-6 shadow-[0_10px_30px_rgba(15,23,42,0.06)] flex flex-col items-center gap-5 my-auto">
         <div class="w-24 h-24 rounded-[24px] bg-[#F6F7F9] border border-[var(--line-soft)] flex items-center justify-center p-2 overflow-hidden">
           <img
             src="./sei.PNG"
@@ -252,18 +252,18 @@
       </div>
     </div>
 
-    <!-- キャラクター（アイコン）選択画面（8枚を4×2で均等配置） -->
+    <!-- キャラクター（アイコン）選択画面（8枚を横2×縦4で均等配置・スマホ対応スクロール） -->
     <div
       id="avatar-setup-screen"
-      class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-5 py-8"
+      class="hidden absolute inset-0 z-40 bg-[#F6F7F9] flex flex-col items-center justify-center px-5 py-6 overflow-y-auto"
     >
-      <div class="w-full bg-white border border-[var(--line-soft)] rounded-[28px] p-5 shadow-[0_10px_30px_rgba(15,23,42,0.06)] flex flex-col items-center gap-4">
-        <div class="text-center space-y-1">
+      <div class="w-full max-w-[300px] bg-white border border-[var(--line-soft)] rounded-[28px] p-4 shadow-[0_10px_30px_rgba(15,23,42,0.06)] flex flex-col items-center gap-3 my-auto">
+        <div class="text-center space-y-0.5">
           <h2 class="text-lg font-black tracking-tight text-[var(--ink-primary)]">キャラクターを選ぼう</h2>
           <p class="text-[11px] text-[var(--ink-muted)]">あとからでも選び直せます</p>
         </div>
 
-        <div id="avatar-grid" class="w-full grid grid-cols-4 gap-2.5"></div>
+        <div id="avatar-grid" class="w-full grid grid-cols-2 gap-2.5"></div>
 
         <p class="text-[11px] text-[var(--ink-muted)]">
           選択中：<span id="avatar-selected-label" class="font-bold text-[var(--ink-primary)]">探偵</span>
@@ -272,15 +272,15 @@
         <button
           id="confirm-avatar-btn"
           type="button"
-          class="w-full py-3 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition"
+          class="w-full py-2.5 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white hover:bg-slate-800 active:scale-[0.99] transition"
         >
           このキャラではじめる
         </button>
       </div>
     </div>
 
-    <!-- ヘッダー -->
-    <header class="shrink-0 bg-[#F6F7F9]/95 backdrop-blur-md px-4 pt-3.5 pb-2.5 border-b border-[var(--line-soft)]/80 space-y-2">
+    <!-- ヘッダー（初回ロード中・設定中はhiddenでチラつき防止） -->
+    <header id="app-header" class="hidden shrink-0 bg-[#F6F7F9]/95 backdrop-blur-md px-4 pt-3.5 pb-2.5 border-b border-[var(--line-soft)]/80 space-y-2">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span id="question-ordinal" class="text-[17px] font-extrabold tracking-tight text-[var(--ink-primary)]">1問目</span>
@@ -321,8 +321,8 @@
       </div>
     </header>
 
-    <!-- メインコンテンツ -->
-    <main class="flex-1 overflow-y-auto px-4 py-3 space-y-3">
+    <!-- メインコンテンツ（初回ロード中・設定中はhiddenでチラつき防止） -->
+    <main id="app-main" class="hidden flex-1 overflow-y-auto px-4 py-3 space-y-3">
       <section id="quiz-view" class="hidden space-y-3">
         <!-- 対戦行：左 あなた / VS / 右 星（せい） -->
         <div class="bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[22px] p-3 shadow-[0_4px_16px_rgba(15,23,42,0.04)]">
@@ -725,6 +725,8 @@
 
     const els = {
       appFrame: document.getElementById('app-frame'),
+      appHeader: document.getElementById('app-header'),
+      appMain: document.getElementById('app-main'),
       splashScreen: document.getElementById('splash-screen'),
       nameSetupScreen: document.getElementById('name-setup-screen'),
       nameSetupTitle: document.getElementById('name-setup-title'),
@@ -791,6 +793,16 @@
       applyGasSyncBtn: document.getElementById('apply-gas-sync-btn'),
       toast: document.getElementById('toast'),
     };
+
+    function showGameShell() {
+      els.appHeader.classList.remove('hidden');
+      els.appMain.classList.remove('hidden');
+    }
+
+    function hideGameShell() {
+      els.appHeader.classList.add('hidden');
+      els.appMain.classList.add('hidden');
+    }
 
     function loadPlayerName() {
       try { return (localStorage.getItem(PLAYER_NAME_KEY) || '').trim(); } catch (_) { return ''; }
@@ -901,6 +913,7 @@
     }
 
     function openAvatarSetup(isChanging = false) {
+      hideGameShell();
       state.isChangingAvatar = isChanging;
       state.pendingAvatarId = state.avatarId || AVATAR_LIST[0].id;
       els.confirmAvatarBtn.textContent = isChanging ? 'このキャラに変更する' : 'このキャラではじめる';
@@ -914,6 +927,7 @@
       applyPlayerAvatarToUI(state.avatarId);
       els.avatarSetupScreen.classList.add('hidden');
       if (state.isChangingAvatar) {
+        showGameShell();
         const found = AVATAR_LIST.find((a) => a.id === state.avatarId);
         showToast(`キャラを「${found ? found.label : ''}」にしました`);
         if (!state.answered && els.resultView.classList.contains('hidden')) {
@@ -931,6 +945,7 @@
 
     // 名前入力・変更（変更は1回のみ）
     function openNameSetup(isRenaming = false) {
+      hideGameShell();
       state.isRenaming = isRenaming;
       els.playerNameInput.value = state.playerName || '';
       if (isRenaming) {
@@ -955,6 +970,7 @@
       if (state.isRenaming) {
         if (entered === state.playerName) {
           els.nameSetupScreen.classList.add('hidden');
+          showGameShell();
           if (!state.answered && els.resultView.classList.contains('hidden')) startCountdown();
           return;
         }
@@ -963,6 +979,7 @@
         saveNameChangedFlag();
         applyPlayerNameToUI(state.playerName);
         els.nameSetupScreen.classList.add('hidden');
+        showGameShell();
         showToast(`名前を「${state.playerName}」に変更しました`);
         if (!state.answered && els.resultView.classList.contains('hidden')) startCountdown();
       } else {
@@ -1158,6 +1175,7 @@
       state.answered = false;
       state.userAnswer = null;
 
+      showGameShell();
       els.quizView.classList.remove('hidden');
       els.resultView.classList.add('hidden');
       els.nextBtn.textContent = state.index === QUESTIONS.length - 1 ? '結果を見る' : '次の問題へ';
@@ -1228,6 +1246,7 @@
 
     function showResult() {
       stopTimers();
+      showGameShell();
       els.quizView.classList.add('hidden');
       els.resultView.classList.remove('hidden');
 
