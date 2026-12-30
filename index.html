@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>とりびあい</title>
   <!-- ホーム画面アイコン（iPhone / iPad） -->
   <link rel="apple-touch-icon" sizes="180x180" href="https://jyochamnpith0n-sudo.github.io/trivai.com/sei.PNG" />
@@ -34,13 +34,16 @@
 
     * {
       -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
     }
 
-    body {
+    html, body {
       background-color: #E9ECEF;
       color: var(--ink-primary);
       font-family: 'Noto Sans JP', 'Inter', sans-serif;
       overflow-x: hidden;
+      overscroll-behavior-y: none;
+      -webkit-text-size-adjust: 100%;
     }
 
     @keyframes seiBreath {
@@ -234,12 +237,13 @@
           </p>
         </div>
         <div class="w-full space-y-3">
+          <!-- iOS Safariの自動ズーム防止のため16pxを指定 -->
           <input
             id="player-name-input"
             type="text"
             maxlength="12"
             placeholder="例：じょっちゃん"
-            class="w-full rounded-2xl border border-[var(--line-soft)] bg-[var(--bg-canvas)] px-4 py-3 text-sm font-bold text-center text-[var(--ink-primary)] focus:outline-none focus:border-[var(--ink-primary)] transition"
+            class="w-full rounded-2xl border border-[var(--line-soft)] bg-[var(--bg-canvas)] px-4 py-3 text-[16px] font-bold text-center text-[var(--ink-primary)] focus:outline-none focus:border-[var(--ink-primary)] transition"
           />
           <button
             id="start-with-name-btn"
@@ -364,13 +368,19 @@
           </div>
         </div>
 
-        <!-- 分野バッジ -->
-        <div class="flex items-center px-1">
+        <!-- 分野＆レベルバッジ -->
+        <div class="flex items-center gap-2 px-1">
           <span
             id="q-genre"
             class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-[var(--line-soft)] text-xs font-extrabold text-[var(--ink-primary)] shadow-[0_2px_8px_rgba(15,23,42,0.03)]"
           >
             科学・宇宙
+          </span>
+          <span
+            id="q-level"
+            class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-black tracking-tight shadow-[0_2px_8px_rgba(15,23,42,0.04)] bg-emerald-50 text-emerald-700 border border-emerald-200"
+          >
+            Lv.1
           </span>
         </div>
 
@@ -490,7 +500,7 @@
           <button type="button" data-reason="解説がズレている" class="fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--line-soft)] bg-[var(--bg-canvas)]">解説がズレている</button>
           <button type="button" data-reason="誤字・表現の違和感" class="fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--line-soft)] bg-[var(--bg-canvas)]">誤字・表現の違和感</button>
         </div>
-        <textarea id="fb-comment" rows="2" placeholder="補足メモ（任意）" class="w-full rounded-2xl border border-[var(--line-soft)] bg-[var(--bg-canvas)] p-3 text-xs focus:outline-none"></textarea>
+        <textarea id="fb-comment" rows="2" placeholder="補足メモ（任意）" class="w-full rounded-2xl border border-[var(--line-soft)] bg-[var(--bg-canvas)] p-3 text-[16px] focus:outline-none"></textarea>
         <button id="send-fb-btn" type="button" class="w-full py-3 rounded-2xl font-extrabold text-sm bg-[var(--ink-primary)] text-white">FBを送信する</button>
       </div>
     </div>
@@ -658,6 +668,7 @@
         return {
           id: item.id,
           genre: item.genre,
+          level: item.level || 1,
           statement: formatJapanesePhraseBreaks(statement),
           isTrue,
           explanation: formatJapanesePhraseBreaks(item.explanation),
@@ -700,6 +711,7 @@
       resultBreakdown: document.getElementById('result-breakdown'),
       streakBadge: document.getElementById('streak-badge'),
       qGenre: document.getElementById('q-genre'),
+      qLevel: document.getElementById('q-level'),
       questionCard: document.getElementById('question-card'),
       questionStatement: document.getElementById('question-statement'),
       revealHint: document.getElementById('reveal-hint'),
@@ -767,6 +779,18 @@
       };
       els.playPlayerImg.src = found.src;
       els.playPlayerImg.alt = found.label;
+    }
+
+    function updateLevelBadge(level) {
+      const lv = Number(level) || 1;
+      const base = 'inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-black tracking-tight shadow-[0_2px_8px_rgba(15,23,42,0.04)] border';
+      let colorClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      if (lv === 2) colorClass = 'bg-sky-50 text-sky-700 border-sky-200';
+      else if (lv === 3) colorClass = 'bg-amber-50 text-amber-700 border-amber-200';
+      else if (lv >= 4) colorClass = 'bg-rose-50 text-rose-700 border-rose-200';
+
+      els.qLevel.className = `${base} ${colorClass}`;
+      els.qLevel.textContent = `Lv.${lv}`;
     }
 
     function loadStoredLogs() {
@@ -1109,6 +1133,7 @@
 
       els.ordinal.textContent = `${state.index + 1}問目`;
       els.qGenre.textContent = q.genre;
+      updateLevelBadge(q.level);
       els.explanationCard.classList.add('hidden');
       els.btnFalse.disabled = false;
       els.btnTrue.disabled = false;
