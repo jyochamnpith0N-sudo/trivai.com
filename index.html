@@ -289,24 +289,8 @@
           </span>
         </div>
 
-        <div class="flex items-center gap-1.5">
-          <div class="px-2.5 py-1 rounded-full bg-white border border-[var(--line-soft)] text-[11px] font-extrabold text-[var(--ink-primary)] tabular-nums">
-            残り <span id="timer-sec">10</span>秒
-          </div>
-          <button
-            id="open-sync-btn"
-            type="button"
-            class="px-2.5 py-1 rounded-full bg-white border border-[var(--line-soft)] text-[11px] font-bold text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition"
-          >
-            DB同期
-          </button>
-          <button
-            id="open-logs-btn"
-            type="button"
-            class="px-2.5 py-1 rounded-full bg-white border border-[var(--line-soft)] text-[11px] font-bold text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition"
-          >
-            FB (<span id="log-count">0</span>)
-          </button>
+        <div class="px-4 py-1.5 rounded-full bg-white border-2 border-[var(--ink-primary)]/15 shadow-[0_2px_10px_rgba(15,23,42,0.06)] text-[14px] font-black text-[var(--ink-primary)] tabular-nums tracking-tight">
+          残り <span id="timer-sec" class="text-[16px]">10</span>秒
         </div>
       </div>
 
@@ -381,20 +365,13 @@
         </div>
 
         <!-- 分野バッジ -->
-        <div class="flex items-center justify-between px-1">
+        <div class="flex items-center px-1">
           <span
             id="q-genre"
             class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-[var(--line-soft)] text-xs font-extrabold text-[var(--ink-primary)] shadow-[0_2px_8px_rgba(15,23,42,0.03)]"
           >
             科学・宇宙
           </span>
-          <button
-            id="replay-typewriter-btn"
-            type="button"
-            class="text-[11px] font-bold text-[var(--ink-muted)] hover:text-[var(--ink-primary)] px-2.5 py-1 rounded-full bg-white border border-[var(--line-soft)] transition"
-          >
-            再表示
-          </button>
         </div>
 
         <!-- 問題カード（タップで全文表示） -->
@@ -403,9 +380,8 @@
           class="bg-[var(--bg-card)] border border-[var(--line-soft)] rounded-[22px] p-4 shadow-[0_6px_20px_rgba(15,23,42,0.04)] min-h-[118px] flex flex-col justify-between cursor-pointer select-none"
         >
           <p id="question-statement" class="jp-copy text-[16.5px] font-bold leading-[1.7] text-[var(--ink-primary)]"></p>
-          <div class="pt-2.5 flex items-center justify-between text-[11px] text-[var(--ink-muted)]">
+          <div class="pt-2.5 flex items-center text-[11px] text-[var(--ink-muted)]">
             <span id="reveal-hint">タップで全文表示</span>
-            <span id="q-id" class="font-mono font-bold">Q01</span>
           </div>
         </div>
 
@@ -519,41 +495,11 @@
       </div>
     </div>
 
-    <!-- FB履歴モーダル -->
-    <div id="logs-modal" class="fixed inset-0 z-50 hidden flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px]">
-      <div class="sheet-up w-full max-w-[420px] max-h-[75vh] bg-white rounded-t-[28px] p-5 flex flex-col gap-3 shadow-2xl">
-        <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto shrink-0"></div>
-        <div class="flex items-center justify-between shrink-0">
-          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">ローカルFB履歴</h3>
-          <button id="close-logs-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
-        </div>
-        <div id="logs-list" class="overflow-y-auto space-y-2 flex-1 text-xs"></div>
-      </div>
-    </div>
-
-    <!-- DB同期モーダル -->
-    <div id="sync-modal" class="fixed inset-0 z-50 hidden flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px]">
-      <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-3 shadow-2xl">
-        <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">GAS / JSON DB同期</h3>
-          <button id="close-sync-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
-        </div>
-        <p class="text-[11px] text-[var(--ink-muted)] leading-relaxed">未設定時は内蔵60問（6分野×10問）から重複なしでランダム出題します。</p>
-        <input id="gas-endpoint-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full rounded-2xl border border-[var(--line-soft)] bg-[var(--bg-canvas)] px-3 py-2.5 text-xs focus:outline-none" />
-        <div class="grid grid-cols-2 gap-2">
-          <button id="reset-builtin-db-btn" type="button" class="py-2.5 rounded-2xl font-bold text-xs border border-[var(--line-soft)] bg-[var(--bg-canvas)] text-[var(--ink-primary)]">内蔵60問に戻す</button>
-          <button id="apply-gas-sync-btn" type="button" class="py-2.5 rounded-2xl font-bold text-xs bg-[var(--ink-primary)] text-white">同期して開始</button>
-        </div>
-      </div>
-    </div>
-
     <div id="toast" class="hidden fixed bottom-10 left-1/2 z-50 px-4 py-2 rounded-full bg-[var(--ink-primary)] text-white text-xs font-bold shadow-lg whitespace-nowrap"></div>
   </div>
 
   <script>
     const STORAGE_KEY = 'toribiai_fb_logs_v1';
-    const GAS_URL_KEY = 'toribiai_gas_endpoint_v1';
     const PLAYER_NAME_KEY = 'toribiai_player_name_v1';
     const PLAYER_NAME_CHANGED_KEY = 'toribiai_player_name_changed_v1';
     const PLAYER_AVATAR_KEY = 'toribiai_player_avatar_v1';
@@ -748,9 +694,6 @@
       timerBar: document.getElementById('timer-bar'),
       dots: document.getElementById('progress-dots'),
       progressLabel: document.getElementById('progress-label'),
-      openSyncBtn: document.getElementById('open-sync-btn'),
-      openLogsBtn: document.getElementById('open-logs-btn'),
-      logCount: document.getElementById('log-count'),
       quizView: document.getElementById('quiz-view'),
       resultView: document.getElementById('result-view'),
       resultSeiImg: document.getElementById('result-sei-img'),
@@ -759,11 +702,9 @@
       resultBreakdown: document.getElementById('result-breakdown'),
       streakBadge: document.getElementById('streak-badge'),
       qGenre: document.getElementById('q-genre'),
-      replayBtn: document.getElementById('replay-typewriter-btn'),
       questionCard: document.getElementById('question-card'),
       questionStatement: document.getElementById('question-statement'),
       revealHint: document.getElementById('reveal-hint'),
-      qId: document.getElementById('q-id'),
       btnFalse: document.getElementById('btn-false'),
       btnTrue: document.getElementById('btn-true'),
       explanationCard: document.getElementById('explanation-card'),
@@ -783,14 +724,6 @@
       closeFbBtn: document.getElementById('close-fb-btn'),
       fbComment: document.getElementById('fb-comment'),
       sendFbBtn: document.getElementById('send-fb-btn'),
-      logsModal: document.getElementById('logs-modal'),
-      closeLogsBtn: document.getElementById('close-logs-btn'),
-      logsList: document.getElementById('logs-list'),
-      syncModal: document.getElementById('sync-modal'),
-      closeSyncBtn: document.getElementById('close-sync-btn'),
-      gasEndpointInput: document.getElementById('gas-endpoint-input'),
-      resetBuiltinDbBtn: document.getElementById('reset-builtin-db-btn'),
-      applyGasSyncBtn: document.getElementById('apply-gas-sync-btn'),
       toast: document.getElementById('toast'),
     };
 
@@ -882,10 +815,6 @@
       void els.toast.offsetWidth;
       els.toast.classList.add('toast-pop');
       setTimeout(() => els.toast.classList.add('hidden'), 2000);
-    }
-
-    function updateLogCount() {
-      els.logCount.textContent = String(state.fbLogs.length);
     }
 
     // キャラクター選択グリッドを描画
@@ -1182,7 +1111,6 @@
 
       els.ordinal.textContent = `${state.index + 1}問目`;
       els.qGenre.textContent = q.genre;
-      els.qId.textContent = q.id;
       els.explanationCard.classList.add('hidden');
       els.btnFalse.disabled = false;
       els.btnTrue.disabled = false;
@@ -1291,11 +1219,6 @@
       if (!state.answered && !state.typingDone) revealFullStatement();
     });
 
-    els.replayBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      if (!state.answered) startTypewriter(QUESTIONS[state.index].statement);
-    });
-
     els.btnFalse.addEventListener('click', () => evaluateJudgment(false));
     els.btnTrue.addEventListener('click', () => evaluateJudgment(true));
 
@@ -1321,59 +1244,6 @@
       state.results = [];
       updateStreakBadge(0, false);
       renderQuestion();
-    });
-
-    els.openSyncBtn.addEventListener('click', () => {
-      try { els.gasEndpointInput.value = localStorage.getItem(GAS_URL_KEY) || ''; } catch (_) {}
-      els.syncModal.classList.remove('hidden');
-    });
-    els.closeSyncBtn.addEventListener('click', () => els.syncModal.classList.add('hidden'));
-    els.syncModal.addEventListener('click', (e) => { if (e.target === els.syncModal) els.syncModal.classList.add('hidden'); });
-    els.resetBuiltinDbBtn.addEventListener('click', () => {
-      activePool = BUILTIN_DB.slice();
-      unusedPool = [];
-      try { localStorage.removeItem(GAS_URL_KEY); } catch (_) {}
-      els.gasEndpointInput.value = '';
-      stopTimers();
-      QUESTIONS = drawRoundQuestions(ROUND_SIZE);
-      state.index = 0; state.score = 0; state.streak = 0; state.maxStreak = 0; state.results = [];
-      updateStreakBadge(0, false);
-      els.syncModal.classList.add('hidden');
-      renderQuestion();
-      showToast('内蔵60問に戻しました');
-    });
-    els.applyGasSyncBtn.addEventListener('click', async () => {
-      const url = (els.gasEndpointInput.value || '').trim();
-      if (!url) { showToast('GASのURLを入力してね'); return; }
-      try {
-        const res = await fetch(url, { method: 'GET' });
-        const data = await res.json();
-        const rows = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : []);
-        const normalized = rows
-          .filter((r) => r && (r.statement || r['雑学内容'] || r['問題']))
-          .map((r, idx) => ({
-            id: String(r.id || r['問題番号'] || `G${idx + 1}`),
-            genre: String(r.genre || r['分野'] || '科学・宇宙'),
-            level: Number(r.level || r['レベル'] || 2),
-            statement: String(r.statement || r['雑学内容'] || r['問題']),
-            isTrue: r.isTrue !== undefined ? Boolean(r.isTrue) : true,
-            hallucination: String(r.hallucination || r['問題'] || r.statement || r['雑学内容'] || ''),
-            explanation: String(r.explanation || r['解説'] || ''),
-          }));
-        if (normalized.length === 0) { showToast('有効な問題が見つかりませんでした'); return; }
-        activePool = normalized;
-        unusedPool = [];
-        try { localStorage.setItem(GAS_URL_KEY, url); } catch (_) {}
-        stopTimers();
-        QUESTIONS = drawRoundQuestions(ROUND_SIZE);
-        state.index = 0; state.score = 0; state.streak = 0; state.maxStreak = 0; state.results = [];
-        updateStreakBadge(0, false);
-        els.syncModal.classList.add('hidden');
-        renderQuestion();
-        showToast(`${normalized.length}問を同期しました`);
-      } catch (_) {
-        showToast('同期に失敗しました');
-      }
     });
 
     els.openFbBtn.addEventListener('click', () => {
@@ -1407,37 +1277,12 @@
         timestamp: new Date().toISOString(),
       });
       saveStoredLogs(state.fbLogs);
-      updateLogCount();
       els.fbDoneBadge.classList.remove('hidden');
       els.fbModal.classList.add('hidden');
       showToast('FBを保存しました');
     });
 
-    els.openLogsBtn.addEventListener('click', () => {
-      els.logsList.innerHTML = '';
-      if (state.fbLogs.length === 0) {
-        els.logsList.innerHTML = '<p class="text-[var(--ink-muted)] text-center py-6">まだFB履歴はありません。</p>';
-      } else {
-        state.fbLogs.forEach((item) => {
-          const card = document.createElement('div');
-          card.className = 'p-3 rounded-2xl bg-[var(--bg-canvas)] border border-[var(--line-soft)] space-y-1';
-          card.innerHTML = `
-            <div class="flex items-center justify-between font-bold text-[var(--ink-primary)]">
-              <span>${item.questionId} · ${item.reason}</span>
-              <span class="text-[10px] text-[var(--ink-muted)] font-mono">${item.timestamp.slice(0, 10)}</span>
-            </div>
-            ${item.comment ? `<p class="text-[var(--ink-muted)]">${item.comment}</p>` : ''}
-          `;
-          els.logsList.appendChild(card);
-        });
-      }
-      els.logsModal.classList.remove('hidden');
-    });
-    els.closeLogsBtn.addEventListener('click', () => els.logsModal.classList.add('hidden'));
-    els.logsModal.addEventListener('click', (e) => { if (e.target === els.logsModal) els.logsModal.classList.add('hidden'); });
-
     function startSplashAndBoot() {
-      updateLogCount();
       updateStreakBadge(0, false);
       applyPlayerNameToUI(state.playerName);
       applyPlayerAvatarToUI(state.avatarId);
