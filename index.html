@@ -4,16 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>とりびあい</title>
-  <!-- ホーム画面アイコン（iPhone / iPad） -->
   <link rel="apple-touch-icon" sizes="180x180" href="https://jyochamnpith0n-sudo.github.io/trivai.com/sei.PNG" />
-  <!-- ブラウザタブ・Android用アイコン -->
   <link rel="icon" type="image/png" href="https://jyochamnpith0n-sudo.github.io/trivai.com/sei.PNG" />
-  <!-- ホーム画面に追加したときのアプリ名 -->
   <meta name="apple-mobile-web-app-title" content="とりびあい" />
-  <!-- iPhoneでホーム画面から開いたときにブラウザのバーを隠す -->
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#EFF6FF" />
-  <!-- 画像の事前プリロード（ラグ対策） -->
   <link rel="preload" as="image" href="./sei.PNG" />
   <link rel="preload" as="image" href="./arm.PNG" />
   <link rel="preload" as="image" href="./check.PNG" />
@@ -53,39 +48,39 @@
       background: linear-gradient(180deg, #EFF6FF 0%, #F8FAFC 45%, #FFFBEB 100%);
     }
 
+    .brand-logo-text {
+      background: linear-gradient(135deg, #0F172A 0%, #1D4ED8 55%, #D97706 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(29, 78, 216, 0.14));
+    }
+
     .btn-primary {
       background: linear-gradient(135deg, #2563EB 0%, #4F46E5 100%);
       color: #FFFFFF;
       box-shadow: 0 8px 20px rgba(37, 99, 235, 0.28);
     }
-    .btn-primary:hover {
-      filter: brightness(1.05);
-    }
+    .btn-primary:hover { filter: brightness(1.05); }
 
     .btn-secondary {
       background: linear-gradient(135deg, #F59E0B 0%, #EA580C 100%);
       color: #FFFFFF;
       box-shadow: 0 8px 20px rgba(245, 158, 11, 0.26);
     }
-    .btn-secondary:hover {
-      filter: brightness(1.05);
-    }
+    .btn-secondary:hover { filter: brightness(1.05); }
 
     @keyframes seiBreath {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-4px); }
     }
-    .sei-breath {
-      animation: seiBreath 2.8s ease-in-out infinite;
-    }
+    .sei-breath { animation: seiBreath 2.8s ease-in-out infinite; }
 
     @keyframes dotsPulse {
       0%, 100% { opacity: 0.45; }
       50% { opacity: 1; }
     }
-    .loading-pulse {
-      animation: dotsPulse 1.3s ease-in-out infinite;
-    }
+    .loading-pulse { animation: dotsPulse 1.3s ease-in-out infinite; }
 
     @keyframes ribbonSweep {
       0% { opacity: 0; transform: translateY(-50%) rotate(-4deg) scale(0.86); }
@@ -105,17 +100,13 @@
       70% { transform: scale(0.95); }
       100% { transform: scale(1); }
     }
-    .streak-pop {
-      animation: streakPop 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .streak-pop { animation: streakPop 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
 
     @keyframes streakGlow {
       0%, 100% { box-shadow: 0 0 12px rgba(217, 70, 239, 0.55), 0 0 24px rgba(245, 158, 11, 0.35); }
       50% { box-shadow: 0 0 22px rgba(244, 63, 94, 0.85), 0 0 36px rgba(99, 102, 241, 0.55); }
     }
-    .streak-glow {
-      animation: streakGlow 1.15s ease-in-out infinite;
-    }
+    .streak-glow { animation: streakGlow 1.15s ease-in-out infinite; }
 
     @keyframes frameShakeLight {
       0%, 100% { transform: translate(0, 0); }
@@ -124,9 +115,7 @@
       60% { transform: translate(-2px, -1px); }
       80% { transform: translate(2px, 1px); }
     }
-    .shake-light {
-      animation: frameShakeLight 0.3s ease-in-out;
-    }
+    .shake-light { animation: frameShakeLight 0.3s ease-in-out; }
 
     @keyframes frameShakeStrong {
       0%, 100% { transform: translate(0, 0) rotate(0deg); }
@@ -136,17 +125,13 @@
       60% { transform: translate(4px, 2px) rotate(0.3deg); }
       80% { transform: translate(-2px, 1px) rotate(0deg); }
     }
-    .shake-strong {
-      animation: frameShakeStrong 0.4s ease-in-out;
-    }
+    .shake-strong { animation: frameShakeStrong 0.4s ease-in-out; }
 
     @keyframes screenFlash {
       0% { opacity: 0.65; }
       100% { opacity: 0; }
     }
-    .flash-pop {
-      animation: screenFlash 0.5s ease-out forwards;
-    }
+    .flash-pop { animation: screenFlash 0.5s ease-out forwards; }
 
     @keyframes confettiBurst {
       0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
@@ -166,9 +151,7 @@
       from { transform: translateY(100%); }
       to { transform: translateY(0); }
     }
-    .sheet-up {
-      animation: sheetSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
+    .sheet-up { animation: sheetSlideUp 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     @keyframes toastFade {
       0% { opacity: 0; transform: translate(-50%, 10px); }
@@ -176,9 +159,7 @@
       85% { opacity: 1; transform: translate(-50%, 0); }
       100% { opacity: 0; transform: translate(-50%, -6px); }
     }
-    .toast-pop {
-      animation: toastFade 2s ease forwards;
-    }
+    .toast-pop { animation: toastFade 2s ease forwards; }
 
     .jp-copy {
       word-break: auto-phrase;
@@ -192,36 +173,20 @@
     id="app-frame"
     class="app-bg w-full max-w-[420px] h-[100dvh] sm:h-[min(820px,92dvh)] sm:rounded-[34px] sm:shadow-[0_24px_60px_rgba(37,99,235,0.16)] sm:border sm:border-white/90 flex flex-col relative overflow-hidden"
   >
-    <!-- 起動画面（スプラッシュ / now loading） -->
-    <div
-      id="splash-screen"
-      class="app-bg absolute inset-0 z-50 flex flex-col items-center justify-center px-8 py-12 transition-opacity duration-500"
-    >
+    <!-- 起動画面 -->
+    <div id="splash-screen" class="app-bg absolute inset-0 z-50 flex flex-col items-center justify-center px-8 py-12 transition-opacity duration-500">
       <div class="w-full flex flex-col items-center gap-8">
-        <h1 class="text-[38px] font-black tracking-[0.06em] text-[var(--ink-primary)] leading-none">
-          とりびあい
-        </h1>
-
-        <div class="w-40 h-40 rounded-[32px] bg-white border-2 border-blue-200/80 shadow-[0_12px_32px_rgba(37,99,235,0.14)] flex items-center justify-center p-3 overflow-hidden">
-          <img
-            id="splash-sei-img"
-            src="./sei.PNG"
-            alt="星（せい）"
-            decoding="sync"
-            fetchpriority="high"
-            onload="this.classList.remove('opacity-0')"
-            class="opacity-0 transition-opacity duration-300 w-full h-full object-contain select-none pointer-events-none sei-breath"
-          />
+        <div class="text-center space-y-1">
+          <p class="text-[10px] font-black tracking-[0.28em] text-amber-600">TRUE OR FALSE QUIZ</p>
+          <h1 class="text-[40px] font-black tracking-[0.06em] text-[var(--ink-primary)] leading-none">とりびあい</h1>
         </div>
-
+        <div class="w-40 h-40 rounded-[32px] bg-white border-2 border-blue-200/80 shadow-[0_12px_32px_rgba(37,99,235,0.14)] flex items-center justify-center p-3 overflow-hidden">
+          <img id="splash-sei-img" src="./sei.PNG" alt="星（せい）" decoding="sync" fetchpriority="high" onload="this.classList.remove('opacity-0')" class="opacity-0 transition-opacity duration-300 w-full h-full object-contain select-none pointer-events-none sei-breath" />
+        </div>
         <div class="w-full max-w-[260px] space-y-2.5 mt-1">
           <div class="flex items-center justify-between px-0.5">
-            <span id="loading-label" class="text-xs font-extrabold tracking-[0.08em] text-blue-600 loading-pulse">
-              now loading...
-            </span>
-            <span id="loading-percent" class="text-xs font-mono font-bold text-indigo-700 tabular-nums">
-              0%
-            </span>
+            <span id="loading-label" class="text-xs font-extrabold tracking-[0.08em] text-blue-600 loading-pulse">now loading...</span>
+            <span id="loading-percent" class="text-xs font-mono font-bold text-indigo-700 tabular-nums">0%</span>
           </div>
           <div class="w-full h-2.5 rounded-full bg-blue-100 overflow-hidden">
             <div id="loading-bar" class="h-full w-0 bg-gradient-to-r from-blue-500 via-indigo-500 to-amber-400 transition-[width] duration-75 ease-linear rounded-full"></div>
@@ -230,18 +195,11 @@
       </div>
     </div>
 
-    <!-- 初回ユーザー名入力画面（変更は1回のみ・空欄なら自動命名） -->
-    <div
-      id="name-setup-screen"
-      class="app-bg hidden absolute inset-0 z-40 flex flex-col items-center justify-center px-7 py-10 overflow-y-auto"
-    >
+    <!-- 初回ユーザー名入力画面 -->
+    <div id="name-setup-screen" class="app-bg hidden absolute inset-0 z-40 flex flex-col items-center justify-center px-7 py-10 overflow-y-auto">
       <div class="w-full bg-white border border-blue-100 rounded-[28px] p-6 shadow-[0_14px_34px_rgba(37,99,235,0.1)] flex flex-col items-center gap-5 my-auto">
         <div class="w-24 h-24 rounded-[24px] bg-blue-50 border border-blue-200/70 flex items-center justify-center p-2 overflow-hidden">
-          <img
-            src="./sei.PNG"
-            alt="星（せい）"
-            class="w-full h-full object-contain select-none pointer-events-none sei-breath"
-          />
+          <img src="./sei.PNG" alt="星（せい）" class="w-full h-full object-contain select-none pointer-events-none sei-breath" />
         </div>
         <div class="text-center space-y-1">
           <h2 id="name-setup-title" class="text-xl font-black tracking-tight text-[var(--ink-primary)]">はじめまして！</h2>
@@ -250,73 +208,47 @@
           </p>
         </div>
         <div class="w-full space-y-3">
-          <input
-            id="player-name-input"
-            type="text"
-            maxlength="12"
-            placeholder="例：とりびあ好き"
-            class="w-full rounded-2xl border-2 border-blue-100 bg-blue-50/40 px-4 py-3 text-[16px] font-bold text-center text-[var(--ink-primary)] focus:outline-none focus:border-blue-500 focus:bg-white transition"
-          />
-          <button
-            id="start-with-name-btn"
-            type="button"
-            class="btn-primary w-full py-3 rounded-2xl font-extrabold text-sm active:scale-[0.99] transition"
-          >
-            キャラクターを選ぶ
-          </button>
+          <input id="player-name-input" type="text" maxlength="12" placeholder="例：とりびあ好き" class="w-full rounded-2xl border-2 border-blue-100 bg-blue-50/40 px-4 py-3 text-[16px] font-bold text-center text-[var(--ink-primary)] focus:outline-none focus:border-blue-500 focus:bg-white transition" />
+          <button id="start-with-name-btn" type="button" class="btn-primary w-full py-3 rounded-2xl font-extrabold text-sm active:scale-[0.99] transition">キャラクターを選ぶ</button>
         </div>
       </div>
     </div>
 
-    <!-- キャラクター（アイコン）選択画面（6枚を横2×縦3） -->
-    <div
-      id="avatar-setup-screen"
-      class="app-bg hidden absolute inset-0 z-40 flex flex-col items-center justify-center px-4 py-4 overflow-y-auto"
-    >
+    <!-- キャラクター選択画面 -->
+    <div id="avatar-setup-screen" class="app-bg hidden absolute inset-0 z-40 flex flex-col items-center justify-center px-4 py-4 overflow-y-auto">
       <div class="w-full max-w-[348px] bg-white border border-blue-100 rounded-[28px] p-5 shadow-[0_14px_34px_rgba(37,99,235,0.1)] flex flex-col items-center gap-3.5 my-auto">
         <div class="text-center space-y-1">
           <h2 class="text-[19px] font-black tracking-tight text-[var(--ink-primary)]">キャラクターを選ぼう</h2>
           <p class="text-xs text-[var(--ink-muted)]">あとからでも選び直せます</p>
         </div>
-
         <div id="avatar-grid" class="w-full grid grid-cols-2 gap-3"></div>
-
-        <p class="text-xs text-[var(--ink-muted)]">
-          選択中：<span id="avatar-selected-label" class="font-extrabold text-[var(--ink-primary)]">探偵</span>
-        </p>
-
-        <button
-          id="confirm-avatar-btn"
-          type="button"
-          class="btn-primary w-full py-3 rounded-2xl font-extrabold text-sm active:scale-[0.99] transition"
-        >
-          次へ
-        </button>
+        <p class="text-xs text-[var(--ink-muted)]">選択中：<span id="avatar-selected-label" class="font-extrabold text-[var(--ink-primary)]">探偵</span></p>
+        <button id="confirm-avatar-btn" type="button" class="btn-primary w-full py-3 rounded-2xl font-extrabold text-sm active:scale-[0.99] transition">次へ</button>
       </div>
     </div>
 
-    <!-- ゲーム概要の説明画面 -->
-    <div
-      id="intro-screen"
-      class="app-bg hidden absolute inset-0 z-40 flex flex-col items-center justify-center px-5 py-8 overflow-y-auto"
-    >
+    <!-- ゲーム概要の説明画面（せいの読み上げボイス付き） -->
+    <div id="intro-screen" class="app-bg hidden absolute inset-0 z-40 flex flex-col items-center justify-center px-5 py-8 overflow-y-auto">
       <div class="w-full flex flex-col items-center gap-6 pt-6 my-auto">
         <div class="relative flex flex-col items-center">
           <div class="w-56 h-56 rounded-[36px] bg-white border-2 border-amber-200 shadow-[0_16px_36px_rgba(245,158,11,0.16)] flex items-center justify-center p-3 overflow-hidden">
-            <img
-              id="intro-sei-img"
-              src="./arm.PNG"
-              alt="星（せい）"
-              class="w-full h-full object-contain select-none pointer-events-none sei-breath"
-            />
+            <img id="intro-sei-img" src="./arm.PNG" alt="星（せい）" class="w-full h-full object-contain select-none pointer-events-none sei-breath" />
           </div>
-          <span class="-mt-3 px-4 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-white text-[11px] font-black tracking-wider shadow-md">
-            星（せい）
-          </span>
+          <span class="-mt-3 px-4 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-white text-[11px] font-black tracking-wider shadow-md">星（せい）</span>
         </div>
 
-        <div class="w-full bg-white border border-blue-100 rounded-[28px] p-6 shadow-[0_14px_34px_rgba(37,99,235,0.1)] space-y-5">
-          <p class="text-[15px] font-bold leading-[2] text-[var(--ink-primary)] text-center">
+        <div class="w-full bg-white border border-blue-100 rounded-[28px] p-6 shadow-[0_14px_34px_rgba(37,99,235,0.1)] space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <button id="voice-play-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 border border-amber-300 text-[11px] font-extrabold text-amber-800 hover:bg-amber-100 transition">
+              <span id="voice-play-label">ボイスを再生</span>
+            </button>
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-bold text-[var(--ink-muted)] cursor-pointer">
+              <input id="voice-auto-toggle" type="checkbox" checked class="accent-blue-600 rounded" />
+              自動読み上げ
+            </label>
+          </div>
+
+          <p id="intro-script" class="text-[15px] font-bold leading-[2] text-[var(--ink-primary)] text-center">
             僕はAIの星(せい)だよ。<br />
             僕が出す雑学が本当か嘘かを<br />
             1問10秒で見抜いてみてね。<br />
@@ -329,67 +261,33 @@
             <span class="px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-[11px] font-bold text-amber-700">全5問</span>
           </div>
 
-          <button
-            id="start-intro-btn"
-            type="button"
-            class="btn-primary w-full py-3.5 rounded-2xl font-extrabold text-sm active:scale-[0.99] transition"
-          >
-            5問チャレンジをはじめる
-          </button>
+          <button id="start-intro-btn" type="button" class="btn-primary w-full py-3.5 rounded-2xl font-extrabold text-sm active:scale-[0.99] transition">5問チャレンジをはじめる</button>
         </div>
       </div>
     </div>
 
     <!-- ホーム画面 -->
-    <div
-      id="home-screen"
-      class="app-bg hidden absolute inset-0 z-30 flex flex-col px-5 pt-6 pb-6 overflow-y-auto"
-    >
+    <div id="home-screen" class="app-bg hidden absolute inset-0 z-30 flex flex-col px-5 pt-6 pb-6 overflow-y-auto">
       <div class="flex items-center justify-between mb-2">
-        <span class="text-[20px] font-black tracking-[0.04em] text-[var(--ink-primary)]">
-          とりびあい
-        </span>
-        <button
-          id="home-profile-btn"
-          type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-blue-200 text-[11px] font-extrabold text-blue-700 shadow-[0_2px_8px_rgba(37,99,235,0.08)] active:scale-95 transition"
-        >
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-2xl bg-white/90 border border-blue-200/80 shadow-[0_4px_14px_rgba(37,99,235,0.08)]">
+          <span class="w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-amber-400 to-orange-500"></span>
+          <span class="brand-logo-text text-[19px] font-black tracking-[0.06em] leading-none">とりびあい</span>
+          <span class="text-[9px] font-black tracking-widest text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded-md">★</span>
+        </div>
+        <button id="home-profile-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white border border-blue-200 text-[11px] font-extrabold text-blue-700 shadow-[0_2px_8px_rgba(37,99,235,0.08)] active:scale-95 transition">
           プロフィール
         </button>
       </div>
 
       <div class="flex-1 flex flex-col items-center justify-center gap-5 -mt-4">
         <div class="flex flex-col items-center gap-3">
-          <button
-            id="home-avatar-btn"
-            type="button"
-            title="タップしてキャラクターを変更"
-            class="w-36 h-36 rounded-[34px] bg-white border-[3px] border-blue-200 shadow-[0_14px_34px_rgba(37,99,235,0.16)] overflow-hidden p-1 hover:border-blue-500 active:scale-95 transition"
-          >
-            <img
-              id="home-player-img"
-              src="./detective.jpeg"
-              alt="プレイヤーアイコン"
-              class="w-full h-full object-cover rounded-[28px] select-none pointer-events-none"
-            />
+          <button id="home-avatar-btn" type="button" title="タップしてキャラクターを変更" class="w-36 h-36 rounded-[34px] bg-white border-[3px] border-blue-200 shadow-[0_14px_34px_rgba(37,99,235,0.16)] overflow-hidden p-1 hover:border-blue-500 active:scale-95 transition">
+            <img id="home-player-img" src="./detective.jpeg" alt="プレイヤーアイコン" class="w-full h-full object-cover rounded-[28px] select-none pointer-events-none" />
           </button>
 
-          <!-- キャラ名表示を削除し、ユーザー名の横にLv（レベル）バッジを配置 -->
           <div class="flex items-center justify-center gap-2">
-            <button
-              id="home-name-btn"
-              type="button"
-              title="タップして名前を変更（1回のみ）"
-              class="text-[22px] font-black tracking-tight text-[var(--ink-primary)] hover:underline underline-offset-4"
-            >
-              あなた
-            </button>
-            <span
-              id="home-level-badge"
-              class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-white text-[12px] font-black tracking-tight shadow-sm tabular-nums"
-            >
-              Lv.1
-            </span>
+            <button id="home-name-btn" type="button" title="タップして名前を変更（1回のみ）" class="text-[22px] font-black tracking-tight text-[var(--ink-primary)] hover:underline underline-offset-4">あなた</button>
+            <span id="home-level-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-white text-[12px] font-black tracking-tight shadow-sm tabular-nums">Lv.1</span>
           </div>
         </div>
 
@@ -409,39 +307,14 @@
         </div>
       </div>
 
-      <!-- 下部アクション：分野別10問 / ランダム10問 / ランキング / フレンド -->
       <div class="w-full space-y-2.5 pt-4">
         <div class="grid grid-cols-2 gap-2.5">
-          <button
-            id="home-genre-play-btn"
-            type="button"
-            class="btn-secondary py-4 rounded-[20px] font-black text-[14px] tracking-wide active:scale-[0.98] transition"
-          >
-            分野別10問
-          </button>
-          <button
-            id="home-random-play-btn"
-            type="button"
-            class="btn-primary py-4 rounded-[20px] font-black text-[14px] tracking-wide active:scale-[0.98] transition"
-          >
-            ランダム10問
-          </button>
+          <button id="home-genre-play-btn" type="button" class="btn-secondary py-4 rounded-[20px] font-black text-[14px] tracking-wide active:scale-[0.98] transition">分野別10問</button>
+          <button id="home-random-play-btn" type="button" class="btn-primary py-4 rounded-[20px] font-black text-[14px] tracking-wide active:scale-[0.98] transition">ランダム10問</button>
         </div>
         <div class="grid grid-cols-2 gap-2.5">
-          <button
-            id="home-ranking-btn"
-            type="button"
-            class="py-3 rounded-[18px] font-extrabold text-xs bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 active:scale-[0.98] transition"
-          >
-            ランキング
-          </button>
-          <button
-            id="home-friend-btn"
-            type="button"
-            class="py-3 rounded-[18px] font-extrabold text-xs bg-white border border-emerald-200 text-emerald-700 hover:bg-emerald-50 active:scale-[0.98] transition"
-          >
-            フレンド
-          </button>
+          <button id="home-ranking-btn" type="button" class="py-3 rounded-[18px] font-extrabold text-xs bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 active:scale-[0.98] transition">ランキング</button>
+          <button id="home-friend-btn" type="button" class="py-3 rounded-[18px] font-extrabold text-xs bg-white border border-emerald-200 text-emerald-700 hover:bg-emerald-50 active:scale-[0.98] transition">フレンド</button>
         </div>
       </div>
     </div>
@@ -458,7 +331,7 @@
       </div>
     </div>
 
-    <!-- ランキングモーダル（仮置き） -->
+    <!-- ランキングモーダル -->
     <div id="ranking-modal" class="fixed inset-0 z-50 hidden flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px]">
       <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-4 shadow-2xl">
         <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
@@ -470,7 +343,7 @@
       </div>
     </div>
 
-    <!-- フレンドモーダル（仮置き） -->
+    <!-- フレンドモーダル -->
     <div id="friend-modal" class="fixed inset-0 z-50 hidden flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px]">
       <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-4 shadow-2xl">
         <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
@@ -478,9 +351,7 @@
           <h3 class="text-base font-extrabold text-[var(--ink-primary)]">フレンド（準備中・仮表示）</h3>
           <button id="close-friend-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
         </div>
-        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-bold text-center">
-          フレンド対戦・ID追加機能は今後アップデートで公開予定です
-        </div>
+        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 font-bold text-center">フレンド対戦・ID追加機能は今後アップデートで公開予定です</div>
         <div class="space-y-2 text-xs">
           <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
             <span class="font-bold text-[var(--ink-primary)]">雑学マスター（例）</span>
@@ -502,23 +373,16 @@
           <h3 class="text-base font-extrabold text-[var(--ink-primary)]">プロフィール</h3>
           <button id="close-profile-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
         </div>
-
         <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-blue-50/70 border border-blue-100">
-          <img
-            id="profile-avatar-img"
-            src="./detective.jpeg"
-            alt="アイコン"
-            class="w-14 h-14 rounded-2xl object-cover border-2 border-white shadow-sm bg-white"
-          />
+          <img id="profile-avatar-img" src="./detective.jpeg" alt="アイコン" class="w-14 h-14 rounded-2xl object-cover border-2 border-white shadow-sm bg-white" />
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2">
               <p id="profile-name" class="text-base font-black text-[var(--ink-primary)] truncate">あなた</p>
               <span id="profile-level-badge" class="px-2 py-0.5 rounded-full bg-amber-400 text-white text-[10px] font-black tabular-nums">Lv.1</span>
             </div>
-            <p id="profile-xp-text" class="text-[11px] font-bold text-blue-600 mt-0.5">次のレベルまであと 100 XP</p>
+            <p id="profile-xp-text" class="text-[11px] font-bold text-blue-600 mt-0.5">次のレベルまであと 150 XP</p>
           </div>
         </div>
-
         <div class="grid grid-cols-2 gap-2.5 text-center">
           <div class="p-3 rounded-2xl bg-slate-50 border border-[var(--line-soft)]">
             <p class="text-[11px] font-bold text-[var(--ink-muted)]">プレイ回数</p>
@@ -529,33 +393,24 @@
             <p id="profile-total-q" class="text-lg font-black text-[var(--ink-primary)] tabular-nums">0問</p>
           </div>
         </div>
-
         <div class="grid grid-cols-2 gap-2.5">
-          <button id="profile-edit-name-btn" type="button" class="py-3 rounded-2xl font-extrabold text-xs border border-blue-200 bg-blue-50 text-blue-700">
-            名前を変更
-          </button>
-          <button id="profile-edit-avatar-btn" type="button" class="btn-primary py-3 rounded-2xl font-extrabold text-xs">
-            キャラを変更
-          </button>
+          <button id="profile-edit-name-btn" type="button" class="py-3 rounded-2xl font-extrabold text-xs border border-blue-200 bg-blue-50 text-blue-700">名前を変更</button>
+          <button id="profile-edit-avatar-btn" type="button" class="btn-primary py-3 rounded-2xl font-extrabold text-xs">キャラを変更</button>
         </div>
       </div>
     </div>
 
-    <!-- ヘッダー（初回ロード中・設定中はhiddenでチラつき防止） -->
+    <!-- ヘッダー -->
     <header id="app-header" class="hidden shrink-0 bg-white/85 backdrop-blur-md px-4 pt-3.5 pb-2.5 border-b border-blue-100 space-y-2">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span id="question-ordinal" class="text-[17px] font-black tracking-tight text-[var(--ink-primary)]">1問目</span>
-          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700">
-            とりびあい
-          </span>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700">とりびあい</span>
         </div>
-
         <div class="px-4 py-1.5 rounded-full bg-white border-2 border-blue-200 shadow-[0_2px_10px_rgba(37,99,235,0.1)] text-[14px] font-black text-blue-700 tabular-nums tracking-tight">
           残り <span id="timer-sec" class="text-[16px]">10</span>秒
         </div>
       </div>
-
       <div class="space-y-1">
         <div class="w-full h-2 rounded-full bg-blue-100 overflow-hidden">
           <div id="timer-bar" class="h-full w-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-[width] duration-200 ease-linear"></div>
@@ -570,111 +425,47 @@
     <!-- メインコンテンツ -->
     <main id="app-main" class="hidden flex-1 overflow-y-auto px-4 py-3 space-y-3">
       <section id="quiz-view" class="hidden space-y-3">
-        <!-- 対戦行：左 あなた / VS / 右 星（せい） -->
         <div class="bg-white border border-blue-100 rounded-[22px] p-3 shadow-[0_4px_16px_rgba(37,99,235,0.06)]">
           <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <div class="flex flex-col items-center gap-1">
-              <button
-                id="player-avatar-btn"
-                type="button"
-                title="タップしてキャラクターを変更"
-                class="w-16 h-16 rounded-2xl bg-blue-50 border-2 border-blue-200 flex items-center justify-center overflow-hidden hover:border-blue-500 transition"
-              >
-                <img
-                  id="play-player-img"
-                  src="./detective.jpeg"
-                  alt="あなたのアイコン"
-                  class="w-full h-full object-cover select-none pointer-events-none"
-                />
+              <button id="player-avatar-btn" type="button" title="タップしてキャラクターを変更" class="w-16 h-16 rounded-2xl bg-blue-50 border-2 border-blue-200 flex items-center justify-center overflow-hidden hover:border-blue-500 transition">
+                <img id="play-player-img" src="./detective.jpeg" alt="あなたのアイコン" class="w-full h-full object-cover select-none pointer-events-none" />
               </button>
-              <button
-                id="player-name-btn"
-                type="button"
-                title="タップして名前を変更（1回のみ）"
-                class="text-xs font-extrabold text-[var(--ink-primary)] hover:underline underline-offset-2 truncate max-w-[110px]"
-              >
-                あなた
-              </button>
+              <button id="player-name-btn" type="button" title="タップして名前を変更（1回のみ）" class="text-xs font-extrabold text-[var(--ink-primary)] hover:underline underline-offset-2 truncate max-w-[110px]">あなた</button>
             </div>
-
             <div class="flex flex-col items-center justify-center px-1 gap-1.5">
-              <span class="text-sm font-black tracking-wider text-blue-700 bg-blue-50 border border-blue-200 rounded-full px-3 py-1">
-                VS
-              </span>
-              <span
-                id="streak-badge"
-                class="inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[13px] font-black tracking-tight tabular-nums bg-slate-100 text-slate-500 border border-slate-200 transition-all duration-200"
-              >
-                0連続
-              </span>
+              <span class="text-sm font-black tracking-wider text-blue-700 bg-blue-50 border border-blue-200 rounded-full px-3 py-1">VS</span>
+              <span id="streak-badge" class="inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[13px] font-black tracking-tight tabular-nums bg-slate-100 text-slate-500 border border-slate-200 transition-all duration-200">0連続</span>
             </div>
-
             <div class="flex flex-col items-center gap-1">
               <div class="w-16 h-16 rounded-2xl bg-amber-50 border-2 border-amber-200 flex items-center justify-center overflow-hidden p-1.5">
-                <img
-                  id="play-sei-img"
-                  src="./sei.PNG"
-                  alt="星（せい）"
-                  decoding="sync"
-                  fetchpriority="high"
-                  class="w-full h-full object-contain select-none pointer-events-none sei-breath"
-                />
+                <img id="play-sei-img" src="./sei.PNG" alt="星（せい）" decoding="sync" fetchpriority="high" class="w-full h-full object-contain select-none pointer-events-none sei-breath" />
               </div>
               <span class="text-xs font-extrabold text-amber-700">星（せい）</span>
             </div>
           </div>
         </div>
 
-        <!-- 分野＆レベルバッジ -->
         <div class="flex items-center gap-2 px-1">
-          <span
-            id="q-genre"
-            class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-blue-200 text-xs font-extrabold text-blue-700 shadow-[0_2px_8px_rgba(37,99,235,0.06)]"
-          >
-            科学・宇宙
-          </span>
-          <span
-            id="q-level"
-            class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-black tracking-tight shadow-[0_2px_8px_rgba(15,23,42,0.04)] bg-emerald-50 text-emerald-700 border border-emerald-200"
-          >
-            Lv.1
-          </span>
+          <span id="q-genre" class="inline-flex items-center px-3 py-1 rounded-full bg-white border border-blue-200 text-xs font-extrabold text-blue-700 shadow-[0_2px_8px_rgba(37,99,235,0.06)]">科学・宇宙</span>
+          <span id="q-level" class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-black tracking-tight shadow-[0_2px_8px_rgba(15,23,42,0.04)] bg-emerald-50 text-emerald-700 border border-emerald-200">Lv.1</span>
         </div>
 
-        <!-- 問題カード（タップで全文表示） -->
-        <div
-          id="question-card"
-          class="bg-white border border-blue-100 rounded-[22px] p-4 shadow-[0_6px_20px_rgba(37,99,235,0.06)] min-h-[118px] flex flex-col justify-between cursor-pointer select-none"
-        >
+        <div id="question-card" class="bg-white border border-blue-100 rounded-[22px] p-4 shadow-[0_6px_20px_rgba(37,99,235,0.06)] min-h-[118px] flex flex-col justify-between cursor-pointer select-none">
           <p id="question-statement" class="jp-copy text-[16.5px] font-bold leading-[1.7] text-[var(--ink-primary)]"></p>
-          <div class="pt-2.5 flex items-center text-[11px] text-[var(--ink-muted)]">
-            <span id="reveal-hint">タップで全文表示</span>
-          </div>
+          <div class="pt-2.5 flex items-center text-[11px] text-[var(--ink-muted)]"><span id="reveal-hint">タップで全文表示</span></div>
         </div>
 
-        <!-- 真偽判定ボタン -->
         <div id="judgment-area" class="grid grid-cols-2 gap-3">
-          <button
-            id="btn-false"
-            type="button"
-            class="py-3.5 px-3 rounded-[20px] bg-amber-50 border-2 border-amber-300 hover:bg-amber-100 active:scale-[0.98] shadow-[0_4px_14px_rgba(245,158,11,0.14)] flex items-center justify-center transition"
-          >
+          <button id="btn-false" type="button" class="py-3.5 px-3 rounded-[20px] bg-amber-50 border-2 border-amber-300 hover:bg-amber-100 active:scale-[0.98] shadow-[0_4px_14px_rgba(245,158,11,0.14)] flex items-center justify-center transition">
             <span class="text-base font-black text-amber-700">偽</span>
           </button>
-          <button
-            id="btn-true"
-            type="button"
-            class="py-3.5 px-3 rounded-[20px] bg-emerald-50 border-2 border-emerald-300 hover:bg-emerald-100 active:scale-[0.98] shadow-[0_4px_14px_rgba(16,185,129,0.14)] flex items-center justify-center transition"
-          >
+          <button id="btn-true" type="button" class="py-3.5 px-3 rounded-[20px] bg-emerald-50 border-2 border-emerald-300 hover:bg-emerald-100 active:scale-[0.98] shadow-[0_4px_14px_rgba(16,185,129,0.14)] flex items-center justify-center transition">
             <span class="text-base font-black text-emerald-700">真</span>
           </button>
         </div>
 
-        <!-- 解説カード -->
-        <div
-          id="explanation-card"
-          class="hidden bg-white border border-blue-100 rounded-[22px] p-4 shadow-[0_6px_20px_rgba(37,99,235,0.07)] space-y-3"
-        >
+        <div id="explanation-card" class="hidden bg-white border border-blue-100 rounded-[22px] p-4 shadow-[0_6px_20px_rgba(37,99,235,0.07)] space-y-3">
           <div class="flex items-center justify-between">
             <span id="result-pill" class="text-xs font-extrabold px-3 py-1 rounded-full"></span>
             <span id="truth-answer" class="text-xs font-bold text-[var(--ink-muted)]"></span>
@@ -682,24 +473,10 @@
           <p id="explanation-text" class="jp-copy text-[13.5px] leading-relaxed text-[var(--ink-primary)]"></p>
           <div class="pt-2.5 border-t border-blue-100 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2">
-              <button
-                id="open-fb-btn"
-                type="button"
-                class="text-xs font-semibold text-[var(--ink-muted)] hover:text-blue-700 underline underline-offset-4 transition"
-              >
-                この問題にFBを送る
-              </button>
-              <span id="fb-done-badge" class="hidden text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
-                送信済み
-              </span>
+              <button id="open-fb-btn" type="button" class="text-xs font-semibold text-[var(--ink-muted)] hover:text-blue-700 underline underline-offset-4 transition">この問題にFBを送る</button>
+              <span id="fb-done-badge" class="hidden text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">送信済み</span>
             </div>
-            <button
-              id="next-btn"
-              type="button"
-              class="btn-primary px-5 py-2.5 rounded-xl font-extrabold text-xs active:scale-[0.98] transition shrink-0"
-            >
-              次の問題へ
-            </button>
+            <button id="next-btn" type="button" class="btn-primary px-5 py-2.5 rounded-xl font-extrabold text-xs active:scale-[0.98] transition shrink-0">次の問題へ</button>
           </div>
         </div>
       </section>
@@ -708,57 +485,25 @@
       <section id="result-view" class="hidden space-y-2.5">
         <div id="result-card" class="bg-white border-2 border-blue-200 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(37,99,235,0.08)] space-y-2">
           <div id="result-img-box" class="w-24 h-24 mx-auto rounded-[20px] bg-blue-50 border border-blue-200 flex items-center justify-center p-1.5 overflow-hidden">
-            <img
-              id="result-sei-img"
-              src="./sei.PNG"
-              alt="星（せい）"
-              decoding="sync"
-              fetchpriority="high"
-              class="w-full h-full object-contain select-none pointer-events-none sei-breath"
-            />
+            <img id="result-sei-img" src="./sei.PNG" alt="星（せい）" decoding="sync" fetchpriority="high" class="w-full h-full object-contain select-none pointer-events-none sei-breath" />
           </div>
           <div id="result-score" class="text-[34px] font-black leading-none text-blue-700 tabular-nums">0 / 5</div>
-          <div>
-            <span
-              id="result-message"
-              class="inline-flex items-center px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[13px] font-extrabold text-blue-800"
-            ></span>
-          </div>
+          <div><span id="result-message" class="inline-flex items-center px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[13px] font-extrabold text-blue-800"></span></div>
           <div class="pt-1 space-y-1.5">
-            <button
-              id="restart-btn"
-              type="button"
-              class="btn-primary w-full py-2.5 rounded-2xl font-extrabold text-sm active:scale-[0.99] transition"
-            >
-              もう一度遊ぶ
-            </button>
+            <button id="restart-btn" type="button" class="btn-primary w-full py-2.5 rounded-2xl font-extrabold text-sm active:scale-[0.99] transition">もう一度遊ぶ</button>
             <div class="grid grid-cols-2 gap-1.5">
-              <button
-                id="result-share-btn"
-                type="button"
-                class="py-2 rounded-2xl font-extrabold text-xs bg-sky-50 border border-sky-200 text-sky-700 hover:bg-sky-100 active:scale-[0.99] transition"
-              >
-                結果をSNSでシェア
-              </button>
-              <button
-                id="result-home-btn"
-                type="button"
-                class="hidden py-2 rounded-2xl font-extrabold text-xs bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 active:scale-[0.99] transition"
-              >
-                ホームに戻る
-              </button>
+              <button id="result-share-image-btn" type="button" class="py-2 rounded-2xl font-extrabold text-xs bg-amber-50 border border-amber-200 text-amber-800 hover:bg-amber-100 active:scale-[0.99] transition">画像でシェア</button>
+              <button id="result-share-btn" type="button" class="py-2 rounded-2xl font-extrabold text-xs bg-sky-50 border border-sky-200 text-sky-700 hover:bg-sky-100 active:scale-[0.99] transition">テキスト共有</button>
             </div>
+            <button id="result-home-btn" type="button" class="hidden w-full py-2 rounded-2xl font-extrabold text-xs bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 active:scale-[0.99] transition">ホームに戻る</button>
           </div>
         </div>
         <div id="result-breakdown" class="space-y-1.5 pb-4"></div>
       </section>
     </main>
 
-    <!-- フラッシュ＆パーティクル演出レイヤー -->
     <div id="flash-layer" class="pointer-events-none absolute inset-0 z-30 bg-gradient-to-br from-amber-300/60 via-fuchsia-400/50 to-indigo-400/60 hidden"></div>
     <div id="fx-layer" class="pointer-events-none absolute inset-0 z-40 overflow-hidden"></div>
-
-    <!-- リボン演出 -->
     <div id="ribbon-layer" class="pointer-events-none fixed inset-0 z-40 flex items-center justify-center overflow-hidden hidden">
       <div id="ribbon-banner" class="ribbon-banner w-[130%] py-4 text-center text-white font-extrabold text-2xl tracking-wider shadow-xl">
         <span id="ribbon-text">正解！</span>
@@ -788,10 +533,11 @@
   </div>
 
   <script>
-    // GASでスプレッドシートをWebアプリ化したURLをここに入れると最新DB（全150問＋チュートリアル5問）を自動取得します
+    // GAS WebアプリURLを設定すると最新DBを自動取得
     const GAS_DB_URL = '';
 
     const STORAGE_KEY = 'toribiai_fb_logs_v1';
+    const DB_CACHE_KEY = 'toribiai_db_cache_v1';
     const PLAYER_NAME_KEY = 'toribiai_player_name_v1';
     const PLAYER_NAME_CHANGED_KEY = 'toribiai_player_name_changed_v1';
     const PLAYER_AVATAR_KEY = 'toribiai_player_avatar_v1';
@@ -803,37 +549,21 @@
     const TIME_LIMIT_SEC = 10;
     const LOAD_DURATION_MS = 2200;
 
-    // 仮置きレベル計算（1問正解=+20XP, プレイ完了=+15XP, 100XPごとにLvUP）
+    // シビア化したレベル計算（1問正解=+12XP, 完了=+10XP, 150XPごとにLvUP, 正答率60%未満は伸び減衰）
     function calcLevelFromStats(stats) {
-      const xp = (stats.totalCorrect * 20) + (stats.games * 15);
-      const level = Math.floor(xp / 100) + 1;
-      const toNext = 100 - (xp % 100);
+      const acc = stats.totalQ > 0 ? stats.totalCorrect / stats.totalQ : 0;
+      const rateFactor = stats.totalQ >= 5 && acc < 0.6 ? 0.75 : 1;
+      const xp = Math.floor(((stats.totalCorrect * 12) + (stats.games * 10)) * rateFactor);
+      const step = 150;
+      const level = Math.floor(xp / step) + 1;
+      const toNext = step - (xp % step);
       return { level, xp, toNext };
     }
 
-    const AUTO_NAMES = [
-      'とりびあ見習い',
-      '雑学ハンター',
-      '星読みびと',
-      '豆知識マニア',
-      'クイズ旅人',
-      'ものしりルーキー',
-      '真偽チェッカー',
-      'ひらめきチャレンジャー',
-    ];
-    function getRandomAutoName() {
-      return AUTO_NAMES[Math.floor(Math.random() * AUTO_NAMES.length)];
-    }
+    const AUTO_NAMES = ['とりびあ見習い', '雑学ハンター', '星読みびと', '豆知識マニア', 'クイズ旅人', 'ものしりルーキー', '真偽チェッカー', 'ひらめきチャレンジャー'];
+    function getRandomAutoName() { return AUTO_NAMES[Math.floor(Math.random() * AUTO_NAMES.length)]; }
 
-    const GENRE_LIST = [
-      '科学・宇宙',
-      '歴史・偉人',
-      '食べ物・日常',
-      '言葉・ことわざ',
-      '生き物',
-      'エンタメ',
-    ];
-
+    const GENRE_LIST = ['科学・宇宙', '歴史・偉人', '食べ物・日常', '言葉・ことわざ', '生き物', 'エンタメ'];
     const AVATAR_LIST = [
       { id: 'detective', label: '探偵', src: './detective.jpeg' },
       { id: 'sleepy', label: '猫耳パーカー', src: './sleepy.jpeg' },
@@ -843,10 +573,7 @@
       { id: 'kitsune', label: '狐面', src: './kitsune.jpeg' },
     ];
 
-    const PRELOAD_IMAGES = [
-      './sei.PNG', './arm.PNG', './check.PNG', './amazed.PNG', './happy.PNG',
-      ...AVATAR_LIST.map((a) => a.src),
-    ];
+    const PRELOAD_IMAGES = ['./sei.PNG', './arm.PNG', './check.PNG', './amazed.PNG', './happy.PNG', ...AVATAR_LIST.map((a) => a.src)];
     const imageCache = {};
     function preloadAllImages() {
       PRELOAD_IMAGES.forEach((src) => {
@@ -858,7 +585,6 @@
     }
     preloadAllImages();
 
-    // チュートリアル5問（歴史を坂本龍馬の問題に変更済み）
     let TUTORIAL_DB = [
       { id: 'T001', genre: '科学・宇宙', level: 1, statement: '金星は地球と同じ向きではなく、逆向きに自転している。', isTrue: true, explanation: '金星は公転向きと逆の時計回り（東から西）に自転している。' },
       { id: 'T002', genre: '歴史・偉人', level: 1, statement: '坂本龍馬は薩長同盟の仲介に関わったとされる。', isTrue: true, explanation: '対立していた薩摩藩と長州藩の同盟（1866年）の仲介に関わったことで知られる。' },
@@ -867,83 +593,43 @@
       { id: 'T005', genre: '生き物', level: 1, statement: 'キリンの首の骨（頸椎）の数は、人間の2倍の14個である。', isTrue: false, explanation: '多くの哺乳類と同様、頸椎は人間と同じ7個。1つひとつの骨が長く伸びている。' },
     ];
 
-    // 通常出題用DB（チュートリアル5問を除いた精査済みプール。GAS_DB_URL設定時は全150問で自動上書き）
     let MAIN_DB = [
-      // 科学・宇宙
       { id: 'S001', genre: '科学・宇宙', level: 1, statement: '地球の自然衛星は月1つだけである。', isTrue: true, hallucination: '地球の自然衛星は月と火星の2つである。', explanation: '地球の自然衛星は月1つだけです。火星は太陽を公転する別の惑星です。' },
       { id: 'S002', genre: '科学・宇宙', level: 1, statement: '水は1気圧で0℃で凍り、100℃で沸騰する。', isTrue: true, hallucination: '水は1気圧で0℃で凍り、90℃で沸騰する。', explanation: '1気圧における純水の融点は0℃、沸点は100℃です。標高が高いと沸点は下がります。' },
       { id: 'S004', genre: '科学・宇宙', level: 2, statement: '火星の衛星フォボスは、太陽系で最も重い衛星である。', isTrue: false, hallucination: '火星の衛星フォボスは、太陽系で最も重い衛星である。', explanation: '太陽系で最も大きい・重い衛星は木星のガニメデです。' },
       { id: 'S005', genre: '科学・宇宙', level: 2, statement: '音は真空中でも光と同じ速さで伝わる。', isTrue: false, hallucination: '音は真空中でも光と同じ速さで伝わる。', explanation: '音は空気などの媒質が必要なため、真空中では伝わりません。' },
       { id: 'S006', genre: '科学・宇宙', level: 3, statement: '国際宇宙ステーションは約90分で地球を1周する。', isTrue: true, hallucination: '国際宇宙ステーションは約24時間で地球を1周する。', explanation: '高度約400kmを秒速約7.7kmで周回するため、約90分（1日約16周）で地球を回ります。' },
-      { id: 'S007', genre: '科学・宇宙', level: 3, statement: '冥王星は2006年に準惑星へ再分類された。', isTrue: true, hallucination: '冥王星は2006年に小惑星へ再分類された。', explanation: '国際天文学連合（IAU）の定義変更により「準惑星」となりました。' },
-      { id: 'S008', genre: '科学・宇宙', level: 3, statement: '光の速さは水の中より真空中の方が遅い。', isTrue: false, hallucination: '光の速さは水の中より真空中の方が遅い。', explanation: '光の速さは真空中が最大で、水中では屈折率の分だけ遅くなります。' },
-      { id: 'S009', genre: '科学・宇宙', level: 4, statement: 'パルサーは高速回転する中性子星の一種である。', isTrue: true, hallucination: 'パルサーは恒星になる前のガス雲である。', explanation: '強い磁場と高速自転を持ち、電磁波を規則的に放つ中性子星です。' },
-      { id: 'S010', genre: '科学・宇宙', level: 4, statement: '海王星は数学的予測によって存在が先に示された。', isTrue: true, hallucination: '海王星は肉眼での古代観測によって発見された。', explanation: '天王星の軌道計算のズレから位置が予測され、後に望遠鏡の観測で確認されました。' },
-      // 歴史・偉人
       { id: 'H002', genre: '歴史・偉人', level: 1, statement: '平城京へ遷都されたのは710年である。', isTrue: true, hallucination: '平城京へ遷都されたのは794年である。', explanation: '平城京遷都は710年です。794年は平安京への遷都です。' },
       { id: 'H003', genre: '歴史・偉人', level: 1, statement: '織田信長は安土城を築いた武将である。', isTrue: true, hallucination: '織田信長は大阪城を築いた武将である。', explanation: '織田信長が築いたのは安土城です。大阪城（大坂城）を築いたのは豊臣秀吉です。' },
-      { id: 'H004', genre: '歴史・偉人', level: 2, statement: '伊能忠敬は50代から全国測量を本格化させた。', isTrue: true, hallucination: '伊能忠敬は30代から全国測量を本格化させた。', explanation: '満55歳頃から全国測量を開始し、実測による日本地図を作成しました。' },
-      { id: 'H005', genre: '歴史・偉人', level: 2, statement: '聖徳太子は鎌倉時代に活躍した人物である。', isTrue: false, hallucination: '聖徳太子は鎌倉時代に活躍した人物である。', explanation: '聖徳太子は飛鳥時代の皇族・政治家です。' },
-      { id: 'H006', genre: '歴史・偉人', level: 2, statement: '明治維新は1868年に戊辰戦争などと共に進んだ。', isTrue: true, hallucination: '明治維新は1853年のペリー来航の年に完了した。', explanation: '1853年はペリー来航の年で、明治元年は1868年です。' },
-      { id: 'H007', genre: '歴史・偉人', level: 3, statement: '和同開珎は奈良時代に発行された銭貨である。', isTrue: true, hallucination: '和同開珎は室町時代に発行された銭貨である。', explanation: '708年（和銅元年）に発行された銅銭・銀銭です。' },
-      { id: 'H008', genre: '歴史・偉人', level: 3, statement: '遣唐使は平安時代末期まで毎年欠かさず派遣された。', isTrue: false, hallucination: '遣唐使は平安時代末期まで毎年欠かさず派遣された。', explanation: '遣唐使は不定期派遣で、894年に菅原道真の建議で停止されました。' },
-      { id: 'H009', genre: '歴史・偉人', level: 1, statement: '江戸時代は1600年の関ヶ原の戦いの直後に徳川家康が初代将軍となり始まった。', isTrue: false, hallucination: '江戸時代は1600年の関ヶ原の戦いの直後に徳川家康が初代将軍となり始まった。', explanation: '1600年は関ヶ原の戦いの年。徳川家康が征夷大将軍に任命され江戸幕府を開いたのは1603年。' },
-      { id: 'H010', genre: '歴史・偉人', level: 4, statement: 'ローマ帝国の公用語はラテン語のみに固定されていた。', isTrue: false, hallucination: 'ローマ帝国の公用語はラテン語のみに固定されていた。', explanation: '東方地域を中心にギリシャ語も行政や文化で広く使われました。' },
-      // 食べ物・日常
       { id: 'F001', genre: '食べ物・日常', level: 1, statement: 'はちみつは糖度が高く水分が少ないため腐りにくい。', isTrue: true, hallucination: 'はちみつは未開封でも常温で1か月ほどで腐る。', explanation: '水分活性が低く微生物が繁殖しにくいため、長期間保存できます。' },
-      { id: 'F003', genre: '食べ物・日常', level: 1, statement: '醤油の主な原料は大豆・小麦・塩である。', isTrue: true, hallucination: '醤油の主な原料は大豆・米・砂糖である。', explanation: '一般的な濃口醤油の主原料は大豆・小麦・塩です。' },
-      { id: 'F004', genre: '食べ物・日常', level: 2, statement: 'カレー粉は単一のスパイス植物の実から作られる。', isTrue: false, hallucination: 'カレー粉は単一のスパイス植物の実から作られる。', explanation: 'ターメリックやクミンなど複数のスパイスを調合して作ります。' },
-      { id: 'F005', genre: '食べ物・日常', level: 2, statement: 'わさびの辛み成分は加熱すると弱まりやすい。', isTrue: true, hallucination: 'わさびの辛み成分は加熱すると強まりやすい。', explanation: '辛み成分は揮発性が高く熱で飛ぶため、すりたてを後に添えます。' },
-      { id: 'F006', genre: '食べ物・日常', level: 2, statement: '食パンの耳が茶色いのは焼き色がつく化学反応によるものである。', isTrue: true, hallucination: '食パンの耳が白いのは焼成温度が低いからである。', explanation: 'メイラード反応やカラメル化によって香ばしい焼き色がつきます。' },
-      { id: 'F007', genre: '食べ物・日常', level: 3, statement: 'レモン果汁は酸性なので重曹と混ぜると泡立つ。', isTrue: true, hallucination: 'レモン果汁はアルカリ性なので重曹と混ぜても反応しない。', explanation: '酸性のクエン酸とアルカリ性の重曹が中和反応を起こし、二酸化炭素が発生します。' },
-      { id: 'F008', genre: '食べ物・日常', level: 3, statement: 'うどんのコシは塩分を一切入れない方が強くなる。', isTrue: false, hallucination: 'うどんのコシは塩分を一切入れない方が強くなる。', explanation: '塩分はグルテンを引き締め、うどんのコシを強くします。' },
-      { id: 'F009', genre: '食べ物・日常', level: 4, statement: 'サフランはクロッカスのめしべから採取される香辛料である。', isTrue: true, hallucination: 'サフランはクロッカスの根を乾燥させた香辛料である。', explanation: '1輪の花から数本しか採れない「めしべ」を使うため非常に高価です。' },
-      { id: 'F010', genre: '食べ物・日常', level: 4, statement: 'テンパリングはチョコレートを常温放置するだけの工程である。', isTrue: false, hallucination: 'テンパリングはチョコレートを常温放置するだけの工程である。', explanation: '温度を厳密に調整してココアバターの結晶を整える工程です。' },
-      // 言葉・ことわざ
       { id: 'W001', genre: '言葉・ことわざ', level: 1, statement: '「煮え湯を飲まされる」は、大きな喜びを表す慣用句である。', isTrue: false, hallucination: '「煮え湯を飲まされる」は、大きな喜びを表す慣用句である。', explanation: '信用していた人に裏切られ、ひどい目に遭うことを指します。' },
-      { id: 'W003', genre: '言葉・ことわざ', level: 1, statement: '「猿も木から落ちる」は名人でも失敗することがある意味である。', isTrue: true, hallucination: '「猿も木から落ちる」は誰でも努力すれば上達する意味である。', explanation: '熟練者でも油断すれば失敗するたとえです。' },
-      { id: 'W004', genre: '言葉・ことわざ', level: 2, statement: '「漁夫の利」は当事者同士が争う隙に第三者が得をすることである。', isTrue: true, hallucination: '「漁夫の利」は当事者同士が協力して全員が得をすることである。', explanation: '『戦国策』の故事に由来し、争いの隙に第三者が利益を得る意味です。' },
-      { id: 'W005', genre: '言葉・ことわざ', level: 2, statement: '「ゲシュタルト崩壊」は漢字を書き忘れる病気のことである。', isTrue: false, hallucination: '「ゲシュタルト崩壊」は漢字を書き忘れる病気のことである。', explanation: '見慣れた文字や図形の意味が急にわからなくなる知覚現象です。病気ではありません。' },
-      { id: 'W006', genre: '言葉・ことわざ', level: 3, statement: '「姑息」は本来、一時しのぎやごまかしを意味する。', isTrue: true, hallucination: '「姑息」は本来、計画的で用意周到なことを意味する。', explanation: '原義は「一時しのぎ」です。現代では「卑怯」の意味でも使われがちです。' },
-      { id: 'W007', genre: '言葉・ことわざ', level: 3, statement: '「青天の霹靂」は晴天に雷が落ちるような突然の出来事である。', isTrue: true, hallucination: '「青天の霹靂」はあらかじめ予想していた通りの出来事である。', explanation: '予期しない急変を表す四字熟語です。' },
-      { id: 'W008', genre: '言葉・ことわざ', level: 3, statement: '「情けは人の為ならず」は他人に親切にすべきではないという意味である。', isTrue: false, hallucination: '「情けは人の為ならず」は他人に親切にすべきではないという意味である。', explanation: '巡り巡って自分に返ってくるため、親切にすべきだという教えです。' },
-      { id: 'W009', genre: '言葉・ことわざ', level: 4, statement: '「推敲」は唐の詩人・賈島の故事に由来する語である。', isTrue: true, hallucination: '「推敲」は江戸時代の俳諧師・松尾芭蕉が作った語である。', explanation: '「推す」と「敲く」のどちらが良いか悩んだ唐の詩人・賈島の逸話に由来します。' },
-      { id: 'W010', genre: '言葉・ことわざ', level: 4, statement: '「矛盾」は中国古典の盾と矛の説話に由来する。', isTrue: true, hallucination: '「矛盾」は古代ギリシャの論理学書に由来する。', explanation: '中国古典『韓非子』の「どんな盾も突き通す矛と、どんな矛も防ぐ盾」の説話が由来です。' },
-      // 生き物
       { id: 'A001', genre: '生き物', level: 1, statement: 'クジラは魚類ではなく哺乳類である。', isTrue: true, hallucination: 'クジラはエラ呼吸をする大型の魚類である。', explanation: '肺呼吸を行い、乳で子を育てる哺乳類です。' },
-      { id: 'A002', genre: '生き物', level: 2, statement: 'フラミンゴは生まれた時から鮮やかなピンク色である。', isTrue: false, hallucination: 'フラミンゴは生まれた時から鮮やかなピンク色である。', explanation: 'ひなは白や灰色で、餌に含まれる色素（アスタキサンチンなど）でピンク色になります。' },
-      { id: 'A004', genre: '生き物', level: 2, statement: 'コアラはユーカリの葉を主食とする有袋類である。', isTrue: true, hallucination: 'コアラはユーカリの葉を主食とする霊長類である。', explanation: 'お腹に袋を持つオーストラリア原産の有袋類です。' },
-      { id: 'A005', genre: '生き物', level: 2, statement: 'ペンギンは南半球に生息する鳥類の仲間である。', isTrue: true, hallucination: 'ペンギンは北極圏を中心に生息する鳥類である。', explanation: '主に南半球に生息する、水中を泳ぐことに特化した鳥類です。' },
-      { id: 'A006', genre: '生き物', level: 3, statement: 'タコの心臓は1つしかなく、血液は赤色である。', isTrue: false, hallucination: 'タコの心臓は1つしかなく、血液は赤色である。', explanation: 'タコの心臓は3つあり、銅を含むヘモシアニンにより血液は青色です。' },
-      { id: 'A007', genre: '生き物', level: 3, statement: 'ラッコは寝ている時に流されないよう海藻を体に巻くことがある。', isTrue: true, hallucination: 'ラッコは寝ている時に海底の砂に潜って体を固定する。', explanation: 'ケルプなどの海藻に絡まって、流されないようにする行動が知られています。' },
-      { id: 'A008', genre: '生き物', level: 3, statement: 'カモノハシは卵を産む哺乳類である。', isTrue: true, hallucination: 'カモノハシは卵を産む両生類である。', explanation: '単孔類に属し、卵を産んで母乳で子を育てる珍しい哺乳類です。' },
-      { id: 'A009', genre: '生き物', level: 4, statement: 'ナマケモノは代謝が非常に低く、消化に数週間かかることがある。', isTrue: true, hallucination: 'ナマケモノは代謝が非常に高く、1日に体重の半分以上を食べる。', explanation: '省エネ型の生活に適応しており、胃の中の葉の消化に数週間かかることもあります。' },
-      { id: 'A010', genre: '生き物', level: 4, statement: 'コウモリは鳥類に分類されるため羽毛を持つ。', isTrue: false, hallucination: 'コウモリは鳥類に分類されるため羽毛を持つ。', explanation: 'コウモリは皮膚が伸びた翼膜を持つ哺乳類です。' },
-      // エンタメ
       { id: 'E001', genre: 'エンタメ', level: 1, statement: '標準的なピアノの鍵盤数は88鍵である。', isTrue: true, hallucination: '標準的なピアノの鍵盤数は76鍵である。', explanation: '白鍵52・黒鍵36の計88鍵が標準的です。' },
-      { id: 'E002', genre: 'エンタメ', level: 1, statement: '映画のフィルムは静止画を連続再生して動きを見せる。', isTrue: true, hallucination: '一般的な映画は1秒間に6コマの静止画で上映される。', explanation: '一般的な映画は1秒間に24コマの静止画を連続再生し、残像効果で動きに見せます。' },
-      { id: 'E003', genre: 'エンタメ', level: 2, statement: '将棋の駒は全部で40枚ある。', isTrue: true, hallucination: '将棋の駒は全部で32枚ある。', explanation: '将棋は1人20枚ずつ計40枚です。32枚なのはチェスの駒の総数です。' },
-      { id: 'E004', genre: 'エンタメ', level: 2, statement: 'チェスの盤面は8×8の64マスで構成される。', isTrue: true, hallucination: 'チェスの盤面は9×9の81マスで構成される。', explanation: 'チェスは8×8の64マスです。9×9の81マスなのは将棋盤です。' },
-      { id: 'E005', genre: 'エンタメ', level: 2, statement: 'トランプのジョーカーは必ず1枚しか存在しない。', isTrue: false, hallucination: 'トランプのジョーカーは必ず1枚しか存在しない。', explanation: '市販の多くのデッキでは、色違いやデザイン違いで2枚入っています。' },
-      { id: 'E006', genre: 'エンタメ', level: 3, statement: 'ギターの標準的な弦の数は6本である。', isTrue: true, hallucination: 'ギターの標準的な弦の数は4本である。', explanation: '標準的なギターは6弦です。4弦なのは一般的なベースやウクレレです。' },
-      { id: 'E007', genre: 'エンタメ', level: 3, statement: 'アニメ制作の「原画」は仕上げ彩色だけを専門に行う工程である。', isTrue: false, hallucination: 'アニメ制作の「原画」は仕上げ彩色だけを専門に行う工程である。', explanation: '動きの要となる絵を描く工程です。彩色は「仕上げ」担当が行います。' },
-      { id: 'E008', genre: 'エンタメ', level: 3, statement: '囲碁の盤面は19×19の交点を持つ。', isTrue: true, hallucination: '囲碁の盤面は15×15の交点を持つ。', explanation: '一般的な公式碁盤は19路盤（19×19）です。' },
-      { id: 'E009', genre: 'エンタメ', level: 4, statement: '52枚のトランプは7回リフルシャッフルすると混ざりやすいとされる。', isTrue: true, hallucination: '52枚のトランプは3回リフルシャッフルすると完全に混ざるとされる。', explanation: '確率論の研究では、約7回のリフルシャッフルで十分にランダム化される目安が示されています。' },
-      { id: 'E010', genre: 'エンタメ', level: 4, statement: 'オーケストラでチューニングの基準音にA（ラ）が使われることが多い。', isTrue: true, hallucination: 'オーケストラでチューニングの基準音にC（ド）が使われることが多い。', explanation: '一般的に440Hz〜442HzのA（ラ）の音が基準として広く使われます。' },
     ];
 
-    async function syncExternalDB() {
+    function applyDbPayload(data) {
+      if (!data || typeof data !== 'object') return;
+      if (Array.isArray(data.tutorial) && data.tutorial.length >= 5) TUTORIAL_DB = data.tutorial;
+      if (Array.isArray(data.questions) && data.questions.length > 0) MAIN_DB = data.questions;
+    }
+
+    function loadCachedDb() {
+      try {
+        const raw = localStorage.getItem(DB_CACHE_KEY);
+        if (raw) applyDbPayload(JSON.parse(raw));
+      } catch (_) {}
+    }
+
+    async function syncExternalDB(force = false) {
       if (!GAS_DB_URL) return;
       try {
-        const res = await fetch(GAS_DB_URL);
+        const sep = GAS_DB_URL.includes('?') ? '&' : '?';
+        const url = force ? `${GAS_DB_URL}${sep}_t=${Date.now()}` : GAS_DB_URL;
+        const res = await fetch(url, { cache: 'no-store' });
         if (!res.ok) return;
         const data = await res.json();
-        if (Array.isArray(data.tutorial) && data.tutorial.length >= 5) {
-          TUTORIAL_DB = data.tutorial;
-        }
-        if (Array.isArray(data.questions) && data.questions.length > 0) {
-          MAIN_DB = data.questions;
-        }
+        applyDbPayload(data);
+        try { localStorage.setItem(DB_CACHE_KEY, JSON.stringify(data)); } catch (_) {}
       } catch (_) {}
     }
 
@@ -974,59 +660,41 @@
         const raw = localStorage.getItem(RECENT_IDS_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
         return Array.isArray(parsed) ? parsed : [];
-      } catch (_) {
-        return [];
-      }
+      } catch (_) { return []; }
     }
     function saveRecentIds(ids) {
-      try {
-        localStorage.setItem(RECENT_IDS_KEY, JSON.stringify(ids.slice(-30)));
-      } catch (_) {}
+      try { localStorage.setItem(RECENT_IDS_KEY, JSON.stringify(ids.slice(-30))); } catch (_) {}
     }
 
     function drawTutorialQuestions() {
       return shuffleArray(TUTORIAL_DB).slice(0, INTRO_ROUND_SIZE).map((item) => ({
-        id: item.id,
-        genre: item.genre,
-        level: item.level || 1,
+        id: item.id, genre: item.genre, level: item.level || 1,
         statement: formatJapanesePhraseBreaks(item.statement),
         isTrue: Boolean(item.isTrue),
         explanation: formatJapanesePhraseBreaks(item.explanation),
       }));
     }
 
-    // 選ぶ際に毎回完全シャッフル（直近で出た問題もできるだけ避ける）
     function drawRoundQuestions(count = STANDARD_ROUND_SIZE, genreFilter = null) {
-      const source = genreFilter
-        ? MAIN_DB.filter((q) => q.genre === genreFilter)
-        : MAIN_DB;
+      const source = genreFilter ? MAIN_DB.filter((q) => q.genre === genreFilter) : MAIN_DB;
       const recent = new Set(loadRecentIds());
       const fresh = shuffleArray(source.filter((q) => !recent.has(q.id)));
       const seen = shuffleArray(source.filter((q) => recent.has(q.id)));
-      const combined = fresh.concat(seen);
-      const picked = shuffleArray(combined.slice(0, count));
-
+      const picked = shuffleArray(fresh.concat(seen).slice(0, count));
       saveRecentIds(Array.from(recent).concat(picked.map((q) => q.id)));
 
       let falseCount = 0;
       const maxFalse = Math.ceil(picked.length * 0.6);
-
       return picked.map((item, idx) => {
         const hasDistinctFalse = item.hallucination && item.hallucination !== item.statement;
         const canFlipToFalse = hasDistinctFalse && Boolean(item.isTrue) && falseCount < maxFalse;
-        const remaining = picked.length - idx;
-        const mustFlip = canFlipToFalse && falseCount === 0 && remaining <= 2;
-
+        const mustFlip = canFlipToFalse && falseCount === 0 && (picked.length - idx) <= 2;
         const flipToFalse = mustFlip || (canFlipToFalse && Math.random() < 0.45);
         const isTrue = flipToFalse ? false : Boolean(item.isTrue);
         if (!isTrue) falseCount += 1;
-
-        const statement = isTrue ? item.statement : (item.hallucination || item.statement);
         return {
-          id: item.id,
-          genre: item.genre,
-          level: item.level || 1,
-          statement: formatJapanesePhraseBreaks(statement),
+          id: item.id, genre: item.genre, level: item.level || 1,
+          statement: formatJapanesePhraseBreaks(isTrue ? item.statement : (item.hallucination || item.statement)),
           isTrue,
           explanation: formatJapanesePhraseBreaks(item.explanation),
         };
@@ -1036,223 +704,120 @@
     let QUESTIONS = drawTutorialQuestions();
 
     const els = {
-      appFrame: document.getElementById('app-frame'),
-      appHeader: document.getElementById('app-header'),
-      appMain: document.getElementById('app-main'),
-      splashScreen: document.getElementById('splash-screen'),
-      nameSetupScreen: document.getElementById('name-setup-screen'),
-      nameSetupTitle: document.getElementById('name-setup-title'),
-      nameSetupDesc: document.getElementById('name-setup-desc'),
-      playerNameInput: document.getElementById('player-name-input'),
-      startWithNameBtn: document.getElementById('start-with-name-btn'),
-      avatarSetupScreen: document.getElementById('avatar-setup-screen'),
-      avatarGrid: document.getElementById('avatar-grid'),
-      avatarSelectedLabel: document.getElementById('avatar-selected-label'),
-      confirmAvatarBtn: document.getElementById('confirm-avatar-btn'),
-      introScreen: document.getElementById('intro-screen'),
-      introSeiImg: document.getElementById('intro-sei-img'),
-      startIntroBtn: document.getElementById('start-intro-btn'),
-      homeScreen: document.getElementById('home-screen'),
-      homeProfileBtn: document.getElementById('home-profile-btn'),
-      homeAvatarBtn: document.getElementById('home-avatar-btn'),
-      homePlayerImg: document.getElementById('home-player-img'),
-      homeNameBtn: document.getElementById('home-name-btn'),
-      homeLevelBadge: document.getElementById('home-level-badge'),
-      statAccuracy: document.getElementById('stat-accuracy'),
-      statMaxStreak: document.getElementById('stat-max-streak'),
-      statTotalCorrect: document.getElementById('stat-total-correct'),
-      homeGenrePlayBtn: document.getElementById('home-genre-play-btn'),
-      homeRandomPlayBtn: document.getElementById('home-random-play-btn'),
-      homeRankingBtn: document.getElementById('home-ranking-btn'),
-      homeFriendBtn: document.getElementById('home-friend-btn'),
-      genreModal: document.getElementById('genre-modal'),
-      closeGenreBtn: document.getElementById('close-genre-btn'),
-      genreGrid: document.getElementById('genre-grid'),
-      rankingModal: document.getElementById('ranking-modal'),
-      closeRankingBtn: document.getElementById('close-ranking-btn'),
-      rankingList: document.getElementById('ranking-list'),
-      friendModal: document.getElementById('friend-modal'),
-      closeFriendBtn: document.getElementById('close-friend-btn'),
-      profileModal: document.getElementById('profile-modal'),
-      closeProfileBtn: document.getElementById('close-profile-btn'),
-      profileAvatarImg: document.getElementById('profile-avatar-img'),
-      profileName: document.getElementById('profile-name'),
-      profileLevelBadge: document.getElementById('profile-level-badge'),
-      profileXpText: document.getElementById('profile-xp-text'),
-      profileGames: document.getElementById('profile-games'),
-      profileTotalQ: document.getElementById('profile-total-q'),
-      profileEditNameBtn: document.getElementById('profile-edit-name-btn'),
-      profileEditAvatarBtn: document.getElementById('profile-edit-avatar-btn'),
-      playerAvatarBtn: document.getElementById('player-avatar-btn'),
-      playPlayerImg: document.getElementById('play-player-img'),
-      playerNameBtn: document.getElementById('player-name-btn'),
-      loadingLabel: document.getElementById('loading-label'),
-      loadingPercent: document.getElementById('loading-percent'),
-      loadingBar: document.getElementById('loading-bar'),
-      ordinal: document.getElementById('question-ordinal'),
-      timerSec: document.getElementById('timer-sec'),
-      timerBar: document.getElementById('timer-bar'),
-      dots: document.getElementById('progress-dots'),
-      progressLabel: document.getElementById('progress-label'),
-      quizView: document.getElementById('quiz-view'),
-      resultView: document.getElementById('result-view'),
-      resultCard: document.getElementById('result-card'),
-      resultImgBox: document.getElementById('result-img-box'),
-      resultSeiImg: document.getElementById('result-sei-img'),
-      resultScore: document.getElementById('result-score'),
-      resultMessage: document.getElementById('result-message'),
-      resultBreakdown: document.getElementById('result-breakdown'),
-      streakBadge: document.getElementById('streak-badge'),
-      qGenre: document.getElementById('q-genre'),
-      qLevel: document.getElementById('q-level'),
-      questionCard: document.getElementById('question-card'),
-      questionStatement: document.getElementById('question-statement'),
-      revealHint: document.getElementById('reveal-hint'),
-      btnFalse: document.getElementById('btn-false'),
-      btnTrue: document.getElementById('btn-true'),
-      explanationCard: document.getElementById('explanation-card'),
-      resultPill: document.getElementById('result-pill'),
-      truthAnswer: document.getElementById('truth-answer'),
-      explanationText: document.getElementById('explanation-text'),
-      openFbBtn: document.getElementById('open-fb-btn'),
-      fbDoneBadge: document.getElementById('fb-done-badge'),
-      nextBtn: document.getElementById('next-btn'),
-      restartBtn: document.getElementById('restart-btn'),
-      resultShareBtn: document.getElementById('result-share-btn'),
-      resultHomeBtn: document.getElementById('result-home-btn'),
-      flashLayer: document.getElementById('flash-layer'),
-      fxLayer: document.getElementById('fx-layer'),
-      ribbonLayer: document.getElementById('ribbon-layer'),
-      ribbonBanner: document.getElementById('ribbon-banner'),
-      ribbonText: document.getElementById('ribbon-text'),
-      fbModal: document.getElementById('fb-modal'),
-      closeFbBtn: document.getElementById('close-fb-btn'),
-      fbComment: document.getElementById('fb-comment'),
-      sendFbBtn: document.getElementById('send-fb-btn'),
+      appFrame: document.getElementById('app-frame'), appHeader: document.getElementById('app-header'), appMain: document.getElementById('app-main'),
+      splashScreen: document.getElementById('splash-screen'), nameSetupScreen: document.getElementById('name-setup-screen'),
+      nameSetupTitle: document.getElementById('name-setup-title'), nameSetupDesc: document.getElementById('name-setup-desc'),
+      playerNameInput: document.getElementById('player-name-input'), startWithNameBtn: document.getElementById('start-with-name-btn'),
+      avatarSetupScreen: document.getElementById('avatar-setup-screen'), avatarGrid: document.getElementById('avatar-grid'),
+      avatarSelectedLabel: document.getElementById('avatar-selected-label'), confirmAvatarBtn: document.getElementById('confirm-avatar-btn'),
+      introScreen: document.getElementById('intro-screen'), introSeiImg: document.getElementById('intro-sei-img'),
+      voicePlayBtn: document.getElementById('voice-play-btn'), voicePlayLabel: document.getElementById('voice-play-label'),
+      voiceAutoToggle: document.getElementById('voice-auto-toggle'), introScript: document.getElementById('intro-script'),
+      startIntroBtn: document.getElementById('start-intro-btn'), homeScreen: document.getElementById('home-screen'),
+      homeProfileBtn: document.getElementById('home-profile-btn'), homeAvatarBtn: document.getElementById('home-avatar-btn'),
+      homePlayerImg: document.getElementById('home-player-img'), homeNameBtn: document.getElementById('home-name-btn'),
+      homeLevelBadge: document.getElementById('home-level-badge'), statAccuracy: document.getElementById('stat-accuracy'),
+      statMaxStreak: document.getElementById('stat-max-streak'), statTotalCorrect: document.getElementById('stat-total-correct'),
+      homeGenrePlayBtn: document.getElementById('home-genre-play-btn'), homeRandomPlayBtn: document.getElementById('home-random-play-btn'),
+      homeRankingBtn: document.getElementById('home-ranking-btn'), homeFriendBtn: document.getElementById('home-friend-btn'),
+      genreModal: document.getElementById('genre-modal'), closeGenreBtn: document.getElementById('close-genre-btn'), genreGrid: document.getElementById('genre-grid'),
+      rankingModal: document.getElementById('ranking-modal'), closeRankingBtn: document.getElementById('close-ranking-btn'), rankingList: document.getElementById('ranking-list'),
+      friendModal: document.getElementById('friend-modal'), closeFriendBtn: document.getElementById('close-friend-btn'),
+      profileModal: document.getElementById('profile-modal'), closeProfileBtn: document.getElementById('close-profile-btn'),
+      profileAvatarImg: document.getElementById('profile-avatar-img'), profileName: document.getElementById('profile-name'),
+      profileLevelBadge: document.getElementById('profile-level-badge'), profileXpText: document.getElementById('profile-xp-text'),
+      profileGames: document.getElementById('profile-games'), profileTotalQ: document.getElementById('profile-total-q'),
+      profileEditNameBtn: document.getElementById('profile-edit-name-btn'), profileEditAvatarBtn: document.getElementById('profile-edit-avatar-btn'),
+      playerAvatarBtn: document.getElementById('player-avatar-btn'), playPlayerImg: document.getElementById('play-player-img'), playerNameBtn: document.getElementById('player-name-btn'),
+      loadingLabel: document.getElementById('loading-label'), loadingPercent: document.getElementById('loading-percent'), loadingBar: document.getElementById('loading-bar'),
+      ordinal: document.getElementById('question-ordinal'), timerSec: document.getElementById('timer-sec'), timerBar: document.getElementById('timer-bar'),
+      dots: document.getElementById('progress-dots'), progressLabel: document.getElementById('progress-label'),
+      quizView: document.getElementById('quiz-view'), resultView: document.getElementById('result-view'),
+      resultCard: document.getElementById('result-card'), resultImgBox: document.getElementById('result-img-box'),
+      resultSeiImg: document.getElementById('result-sei-img'), resultScore: document.getElementById('result-score'), resultMessage: document.getElementById('result-message'),
+      resultBreakdown: document.getElementById('result-breakdown'), streakBadge: document.getElementById('streak-badge'),
+      qGenre: document.getElementById('q-genre'), qLevel: document.getElementById('q-level'),
+      questionCard: document.getElementById('question-card'), questionStatement: document.getElementById('question-statement'), revealHint: document.getElementById('reveal-hint'),
+      btnFalse: document.getElementById('btn-false'), btnTrue: document.getElementById('btn-true'),
+      explanationCard: document.getElementById('explanation-card'), resultPill: document.getElementById('result-pill'), truthAnswer: document.getElementById('truth-answer'),
+      explanationText: document.getElementById('explanation-text'), openFbBtn: document.getElementById('open-fb-btn'), fbDoneBadge: document.getElementById('fb-done-badge'),
+      nextBtn: document.getElementById('next-btn'), restartBtn: document.getElementById('restart-btn'),
+      resultShareImageBtn: document.getElementById('result-share-image-btn'), resultShareBtn: document.getElementById('result-share-btn'), resultHomeBtn: document.getElementById('result-home-btn'),
+      flashLayer: document.getElementById('flash-layer'), fxLayer: document.getElementById('fx-layer'),
+      ribbonLayer: document.getElementById('ribbon-layer'), ribbonBanner: document.getElementById('ribbon-banner'), ribbonText: document.getElementById('ribbon-text'),
+      fbModal: document.getElementById('fb-modal'), closeFbBtn: document.getElementById('close-fb-btn'), fbComment: document.getElementById('fb-comment'), sendFbBtn: document.getElementById('send-fb-btn'),
       toast: document.getElementById('toast'),
     };
 
-    function showGameShell() {
-      els.homeScreen.classList.add('hidden');
-      els.appHeader.classList.remove('hidden');
-      els.appMain.classList.remove('hidden');
-    }
+    function showGameShell() { els.homeScreen.classList.add('hidden'); els.appHeader.classList.remove('hidden'); els.appMain.classList.remove('hidden'); }
+    function hideGameShell() { els.appHeader.classList.add('hidden'); els.appMain.classList.add('hidden'); }
 
-    function hideGameShell() {
-      els.appHeader.classList.add('hidden');
-      els.appMain.classList.add('hidden');
-    }
-
-    function loadPlayerName() {
-      try { return (localStorage.getItem(PLAYER_NAME_KEY) || '').trim(); } catch (_) { return ''; }
-    }
-    function savePlayerName(name) {
-      const cleaned = String(name || '').trim().slice(0, 12);
-      try { if (cleaned) localStorage.setItem(PLAYER_NAME_KEY, cleaned); } catch (_) {}
-      return cleaned;
-    }
-    function loadNameChangedFlag() {
-      try { return localStorage.getItem(PLAYER_NAME_CHANGED_KEY) === '1'; } catch (_) { return false; }
-    }
-    function saveNameChangedFlag() {
-      try { localStorage.setItem(PLAYER_NAME_CHANGED_KEY, '1'); } catch (_) {}
-    }
-    function loadPlayerAvatarId() {
-      try { return (localStorage.getItem(PLAYER_AVATAR_KEY) || '').trim(); } catch (_) { return ''; }
-    }
-    function savePlayerAvatarId(id) {
-      try { if (id) localStorage.setItem(PLAYER_AVATAR_KEY, id); } catch (_) {}
-    }
-    function loadIntroDoneFlag() {
-      try { return localStorage.getItem(INTRO_DONE_KEY) === '1'; } catch (_) { return false; }
-    }
-    function saveIntroDoneFlag() {
-      try { localStorage.setItem(INTRO_DONE_KEY, '1'); } catch (_) {}
-    }
+    function loadPlayerName() { try { return (localStorage.getItem(PLAYER_NAME_KEY) || '').trim(); } catch (_) { return ''; } }
+    function savePlayerName(name) { const c = String(name || '').trim().slice(0, 12); try { if (c) localStorage.setItem(PLAYER_NAME_KEY, c); } catch (_) {} return c; }
+    function loadNameChangedFlag() { try { return localStorage.getItem(PLAYER_NAME_CHANGED_KEY) === '1'; } catch (_) { return false; } }
+    function saveNameChangedFlag() { try { localStorage.setItem(PLAYER_NAME_CHANGED_KEY, '1'); } catch (_) {} }
+    function loadPlayerAvatarId() { try { return (localStorage.getItem(PLAYER_AVATAR_KEY) || '').trim(); } catch (_) { return ''; } }
+    function savePlayerAvatarId(id) { try { if (id) localStorage.setItem(PLAYER_AVATAR_KEY, id); } catch (_) {} }
+    function loadIntroDoneFlag() { try { return localStorage.getItem(INTRO_DONE_KEY) === '1'; } catch (_) { return false; } }
+    function saveIntroDoneFlag() { try { localStorage.setItem(INTRO_DONE_KEY, '1'); } catch (_) {} }
     function loadStats() {
       try {
-        const raw = localStorage.getItem(STATS_KEY);
-        const p = raw ? JSON.parse(raw) : null;
-        if (p && typeof p === 'object') {
-          return {
-            games: Number(p.games) || 0,
-            totalQ: Number(p.totalQ) || 0,
-            totalCorrect: Number(p.totalCorrect) || 0,
-            maxStreak: Number(p.maxStreak) || 0,
-          };
-        }
+        const p = JSON.parse(localStorage.getItem(STATS_KEY) || 'null');
+        if (p && typeof p === 'object') return { games: Number(p.games) || 0, totalQ: Number(p.totalQ) || 0, totalCorrect: Number(p.totalCorrect) || 0, maxStreak: Number(p.maxStreak) || 0 };
       } catch (_) {}
       return { games: 0, totalQ: 0, totalCorrect: 0, maxStreak: 0 };
     }
-    function saveStats(stats) {
-      try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (_) {}
-    }
-    function loadStoredLogs() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        const parsed = raw ? JSON.parse(raw) : [];
-        return Array.isArray(parsed) ? parsed : [];
-      } catch (_) {
-        return [];
-      }
-    }
-    function saveStoredLogs(logs) {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(logs)); } catch (_) {}
-    }
+    function saveStats(stats) { try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (_) {} }
+    function loadStoredLogs() { try { const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); return Array.isArray(p) ? p : []; } catch (_) { return []; } }
+    function saveStoredLogs(logs) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(logs)); } catch (_) {} }
 
     const state = {
-      index: 0,
-      answered: false,
-      userAnswer: null,
-      score: 0,
-      streak: 0,
-      maxStreak: 0,
-      results: [],
-      timeLeft: TIME_LIMIT_SEC,
-      timerId: null,
-      typeTimerId: null,
-      typingDone: false,
-      fbReason: null,
-      fbLogs: loadStoredLogs(),
-      playerName: loadPlayerName(),
-      nameChangedOnce: loadNameChangedFlag(),
-      avatarId: loadPlayerAvatarId(),
-      pendingAvatarId: loadPlayerAvatarId() || AVATAR_LIST[0].id,
-      introDone: loadIntroDoneFlag(),
-      stats: loadStats(),
-      isRenaming: false,
-      isChangingAvatar: false,
-      returnTarget: 'game',
-      currentGenreFilter: null,
-      currentRoundSize: INTRO_ROUND_SIZE,
+      index: 0, answered: false, userAnswer: null, score: 0, streak: 0, maxStreak: 0, results: [],
+      timeLeft: TIME_LIMIT_SEC, timerId: null, typeTimerId: null, typingDone: false,
+      fbReason: null, fbLogs: loadStoredLogs(), playerName: loadPlayerName(), nameChangedOnce: loadNameChangedFlag(),
+      avatarId: loadPlayerAvatarId(), pendingAvatarId: loadPlayerAvatarId() || AVATAR_LIST[0].id,
+      introDone: loadIntroDoneFlag(), stats: loadStats(), isRenaming: false, isChangingAvatar: false,
+      returnTarget: 'game', currentGenreFilter: null, currentRoundSize: INTRO_ROUND_SIZE, isSpeaking: false,
     };
 
-    function applyPlayerNameToUI(name) {
-      const display = name || 'あなた';
-      els.playerNameBtn.textContent = display;
-      els.homeNameBtn.textContent = display;
-      els.profileName.textContent = display;
+    // せいの読み上げボイス制御
+    function stopIntroVoice() {
+      try { if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel(); } catch (_) {}
+      state.isSpeaking = false;
+      els.voicePlayLabel.textContent = 'ボイスを再生';
     }
+    function playIntroVoice() {
+      if (typeof speechSynthesis === 'undefined') { showToast('この端末は音声読み上げに非対応です'); return; }
+      stopIntroVoice();
+      const text = '僕はAIの星、せいだよ。僕が出す雑学が本当か嘘かを、1問10秒で見抜いてみてね。まずは5問チャレンジしよう！';
+      const utt = new SpeechSynthesisUtterance(text);
+      utt.lang = 'ja-JP';
+      utt.rate = 1.05;
+      utt.pitch = 1.1;
+      utt.onend = () => stopIntroVoice();
+      utt.onerror = () => stopIntroVoice();
+      state.isSpeaking = true;
+      els.voicePlayLabel.textContent = '停止する';
+      speechSynthesis.speak(utt);
+    }
+    els.voicePlayBtn.addEventListener('click', () => { if (state.isSpeaking) stopIntroVoice(); else playIntroVoice(); });
 
+    function applyPlayerNameToUI(name) { const d = name || 'あなた'; els.playerNameBtn.textContent = d; els.homeNameBtn.textContent = d; els.profileName.textContent = d; }
     function applyPlayerAvatarToUI(avatarId) {
       const found = AVATAR_LIST.find((a) => a.id === avatarId) || AVATAR_LIST[0];
-      const setImg = (el) => {
+      [els.playPlayerImg, els.homePlayerImg, els.profileAvatarImg].forEach((el) => {
         el.onerror = () => { el.onerror = null; el.src = './sei.PNG'; };
-        el.src = found.src;
-        el.alt = found.label;
-      };
-      setImg(els.playPlayerImg);
-      setImg(els.homePlayerImg);
-      setImg(els.profileAvatarImg);
+        el.src = found.src; el.alt = found.label;
+      });
     }
 
     function updateStatsUI() {
       const s = state.stats;
       const acc = s.totalQ > 0 ? Math.round((s.totalCorrect / s.totalQ) * 100) : 0;
-      const lvInfo = calcLevelFromStats(s);
-      els.homeLevelBadge.textContent = `Lv.${lvInfo.level}`;
-      els.profileLevelBadge.textContent = `Lv.${lvInfo.level}`;
-      els.profileXpText.textContent = `次のレベルまであと ${lvInfo.toNext} XP`;
+      const lv = calcLevelFromStats(s);
+      els.homeLevelBadge.textContent = `Lv.${lv.level}`;
+      els.profileLevelBadge.textContent = `Lv.${lv.level}`;
+      els.profileXpText.textContent = `次のレベルまであと ${lv.toNext} XP`;
       els.statAccuracy.textContent = `${acc}%`;
       els.statMaxStreak.textContent = `${s.maxStreak}問`;
       els.statTotalCorrect.textContent = `${s.totalCorrect}問`;
@@ -1267,52 +832,32 @@
       if (lv === 2) colorClass = 'bg-sky-50 text-sky-700 border-sky-200';
       else if (lv === 3) colorClass = 'bg-amber-50 text-amber-700 border-amber-200';
       else if (lv >= 4) colorClass = 'bg-rose-50 text-rose-700 border-rose-200';
-      els.qLevel.className = `${base} ${colorClass}`;
-      els.qLevel.textContent = `Lv.${lv}`;
+      els.qLevel.className = `${base} ${colorClass}`; els.qLevel.textContent = `Lv.${lv}`;
     }
 
     function showToast(msg) {
-      els.toast.textContent = msg;
-      els.toast.classList.remove('hidden', 'toast-pop');
-      void els.toast.offsetWidth;
-      els.toast.classList.add('toast-pop');
+      els.toast.textContent = msg; els.toast.classList.remove('hidden', 'toast-pop'); void els.toast.offsetWidth; els.toast.classList.add('toast-pop');
       setTimeout(() => els.toast.classList.add('hidden'), 2000);
     }
 
     function openHomeScreen() {
-      stopTimers();
-      hideGameShell();
-      els.introScreen.classList.add('hidden');
-      els.nameSetupScreen.classList.add('hidden');
-      els.avatarSetupScreen.classList.add('hidden');
-      applyPlayerNameToUI(state.playerName);
-      applyPlayerAvatarToUI(state.avatarId);
-      updateStatsUI();
+      stopTimers(); stopIntroVoice(); hideGameShell();
+      els.introScreen.classList.add('hidden'); els.nameSetupScreen.classList.add('hidden'); els.avatarSetupScreen.classList.add('hidden');
+      applyPlayerNameToUI(state.playerName); applyPlayerAvatarToUI(state.avatarId); updateStatsUI();
       els.homeScreen.classList.remove('hidden');
+      syncExternalDB(true);
     }
 
     function openIntroScreen() {
-      stopTimers();
-      hideGameShell();
-      els.homeScreen.classList.add('hidden');
-      els.introSeiImg.onerror = () => {
-        els.introSeiImg.onerror = null;
-        els.introSeiImg.src = './sei.PNG';
-      };
+      stopTimers(); hideGameShell(); els.homeScreen.classList.add('hidden');
+      els.introSeiImg.onerror = () => { els.introSeiImg.onerror = null; els.introSeiImg.src = './sei.PNG'; };
       els.introSeiImg.src = './arm.PNG';
       els.introScreen.classList.remove('hidden');
+      if (els.voiceAutoToggle.checked) playIntroVoice();
     }
 
-    els.startIntroBtn.addEventListener('click', () => {
-      els.introScreen.classList.add('hidden');
-      startTutorialRound();
-    });
-
-    els.homeRandomPlayBtn.addEventListener('click', () => {
-      els.homeScreen.classList.add('hidden');
-      startNewRound(STANDARD_ROUND_SIZE, null);
-    });
-
+    els.startIntroBtn.addEventListener('click', () => { stopIntroVoice(); els.introScreen.classList.add('hidden'); startTutorialRound(); });
+    els.homeRandomPlayBtn.addEventListener('click', () => { els.homeScreen.classList.add('hidden'); startNewRound(STANDARD_ROUND_SIZE, null); });
     els.homeGenrePlayBtn.addEventListener('click', () => {
       els.genreGrid.innerHTML = '';
       GENRE_LIST.forEach((genre) => {
@@ -1320,554 +865,340 @@
         btn.type = 'button';
         btn.className = 'py-3.5 px-3 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs font-extrabold text-amber-800 hover:bg-amber-100 active:scale-[0.98] transition';
         btn.textContent = genre;
-        btn.addEventListener('click', () => {
-          els.genreModal.classList.add('hidden');
-          els.homeScreen.classList.add('hidden');
-          startNewRound(STANDARD_ROUND_SIZE, genre);
-        });
+        btn.addEventListener('click', () => { els.genreModal.classList.add('hidden'); els.homeScreen.classList.add('hidden'); startNewRound(STANDARD_ROUND_SIZE, genre); });
         els.genreGrid.appendChild(btn);
       });
       els.genreModal.classList.remove('hidden');
     });
     els.closeGenreBtn.addEventListener('click', () => els.genreModal.classList.add('hidden'));
-    els.genreModal.addEventListener('click', (e) => {
-      if (e.target === els.genreModal) els.genreModal.classList.add('hidden');
-    });
+    els.genreModal.addEventListener('click', (e) => { if (e.target === els.genreModal) els.genreModal.classList.add('hidden'); });
 
     els.homeRankingBtn.addEventListener('click', () => {
+      const acc = state.stats.totalQ > 0 ? Math.round((state.stats.totalCorrect / state.stats.totalQ) * 100) : 0;
       const dummy = [
-        { name: '雑学キング', score: 94 },
-        { name: '星読みマスター', score: 88 },
-        { name: `${state.playerName || 'あなた'}（あなた）`, score: state.stats.totalQ > 0 ? Math.round((state.stats.totalCorrect / state.stats.totalQ) * 100) : 0, isMe: true },
-        { name: '豆知識ハンター', score: 71 },
+        { name: '雑学キング', score: 94 }, { name: '星読みマスター', score: 88 },
+        { name: `${state.playerName || 'あなた'}（あなた）`, score: acc, isMe: true }, { name: '豆知識ハンター', score: 71 },
       ].sort((a, b) => b.score - a.score);
       els.rankingList.innerHTML = '';
       dummy.forEach((row, idx) => {
         const card = document.createElement('div');
-        card.className = `p-3 rounded-2xl border flex items-center justify-between ${
-          row.isMe ? 'bg-blue-50 border-blue-300' : 'bg-slate-50 border-slate-200'
-        }`;
-        card.innerHTML = `
-          <div class="flex items-center gap-2.5">
-            <span class="w-6 text-center font-black text-blue-700">${idx + 1}位</span>
-            <span class="font-bold text-[var(--ink-primary)]">${row.name}</span>
-          </div>
-          <span class="font-black text-[var(--ink-primary)] tabular-nums">${row.score}%</span>
-        `;
+        card.className = `p-3 rounded-2xl border flex items-center justify-between ${row.isMe ? 'bg-blue-50 border-blue-300' : 'bg-slate-50 border-slate-200'}`;
+        card.innerHTML = `<div class="flex items-center gap-2.5"><span class="w-6 text-center font-black text-blue-700">${idx + 1}位</span><span class="font-bold text-[var(--ink-primary)]">${row.name}</span></div><span class="font-black text-[var(--ink-primary)] tabular-nums">${row.score}%</span>`;
         els.rankingList.appendChild(card);
       });
       els.rankingModal.classList.remove('hidden');
     });
     els.closeRankingBtn.addEventListener('click', () => els.rankingModal.classList.add('hidden'));
-    els.rankingModal.addEventListener('click', (e) => {
-      if (e.target === els.rankingModal) els.rankingModal.classList.add('hidden');
-    });
-
+    els.rankingModal.addEventListener('click', (e) => { if (e.target === els.rankingModal) els.rankingModal.classList.add('hidden'); });
     els.homeFriendBtn.addEventListener('click', () => els.friendModal.classList.remove('hidden'));
     els.closeFriendBtn.addEventListener('click', () => els.friendModal.classList.add('hidden'));
-    els.friendModal.addEventListener('click', (e) => {
-      if (e.target === els.friendModal) els.friendModal.classList.add('hidden');
-    });
-
-    els.homeAvatarBtn.addEventListener('click', () => {
-      state.returnTarget = 'home';
-      openAvatarSetup(true);
-    });
-    els.homeNameBtn.addEventListener('click', () => {
-      if (state.nameChangedOnce) {
-        showToast('ユーザー名は変更済みです（変更は1回のみ）');
-        return;
-      }
-      state.returnTarget = 'home';
-      openNameSetup(true);
-    });
-
-    els.homeProfileBtn.addEventListener('click', () => {
-      updateStatsUI();
-      els.profileModal.classList.remove('hidden');
-    });
+    els.friendModal.addEventListener('click', (e) => { if (e.target === els.friendModal) els.friendModal.classList.add('hidden'); });
+    els.homeAvatarBtn.addEventListener('click', () => { state.returnTarget = 'home'; openAvatarSetup(true); });
+    els.homeNameBtn.addEventListener('click', () => { if (state.nameChangedOnce) { showToast('ユーザー名は変更済みです（変更は1回のみ）'); return; } state.returnTarget = 'home'; openNameSetup(true); });
+    els.homeProfileBtn.addEventListener('click', () => { updateStatsUI(); els.profileModal.classList.remove('hidden'); });
     els.closeProfileBtn.addEventListener('click', () => els.profileModal.classList.add('hidden'));
-    els.profileModal.addEventListener('click', (e) => {
-      if (e.target === els.profileModal) els.profileModal.classList.add('hidden');
-    });
-    els.profileEditNameBtn.addEventListener('click', () => {
-      els.profileModal.classList.add('hidden');
-      if (state.nameChangedOnce) {
-        showToast('ユーザー名は変更済みです（変更は1回のみ）');
-        return;
+    els.profileModal.addEventListener('click', (e) => { if (e.target === els.profileModal) els.profileModal.classList.add('hidden'); });
+    els.profileEditNameBtn.addEventListener('click', () => { els.profileModal.classList.add('hidden'); if (state.nameChangedOnce) { showToast('ユーザー名は変更済みです（変更は1回のみ）'); return; } state.returnTarget = 'home'; openNameSetup(true); });
+    els.profileEditAvatarBtn.addEventListener('click', () => { els.profileModal.classList.add('hidden'); state.returnTarget = 'home'; openAvatarSetup(true); });
+
+    // 画像シェア（Canvasで1080x1350のシェアカードを生成）
+    async function buildShareImageBlob() {
+      const canvas = document.createElement('canvas');
+      canvas.width = 1080;
+      canvas.height = 1350;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, 1080, 1350);
+      grad.addColorStop(0, '#1D4ED8');
+      grad.addColorStop(0.55, '#4338CA');
+      grad.addColorStop(1, '#F59E0B');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.roundRect(70, 90, 940, 1170, 56);
+      ctx.fill();
+
+      ctx.fillStyle = '#1E293B';
+      ctx.font = '900 54px "Noto Sans JP", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('とりびあい RESULT', 540, 215);
+
+      const lv = calcLevelFromStats(state.stats).level;
+      ctx.fillStyle = '#2563EB';
+      ctx.font = '800 38px "Noto Sans JP", sans-serif';
+      ctx.fillText(`${state.playerName || 'あなた'}  Lv.${lv}`, 540, 295);
+
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '900 170px "Noto Sans JP", sans-serif';
+      ctx.fillText(`${state.score} / ${QUESTIONS.length}`, 540, 560);
+
+      ctx.fillStyle = '#D97706';
+      ctx.font = '900 46px "Noto Sans JP", sans-serif';
+      ctx.fillText(`最大連続正解：${state.maxStreak}問`, 540, 665);
+
+      const boxW = 68;
+      const gap = 14;
+      const totalW = QUESTIONS.length * boxW + (QUESTIONS.length - 1) * gap;
+      const startX = (1080 - totalW) / 2;
+      state.results.forEach((r, i) => {
+        ctx.fillStyle = r.isCorrect ? '#10B981' : '#F59E0B';
+        ctx.beginPath();
+        ctx.roundRect(startX + i * (boxW + gap), 770, boxW, 68, 16);
+        ctx.fill();
+      });
+
+      const modeLabel = state.currentGenreFilter ? `分野：${state.currentGenreFilter}` : 'モード：ランダム';
+      ctx.fillStyle = '#64748B';
+      ctx.font = '700 34px "Noto Sans JP", sans-serif';
+      ctx.fillText(`${modeLabel}   #とりびあい`, 540, 1130);
+
+      return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
+    }
+
+    els.resultShareImageBtn.addEventListener('click', async () => {
+      try {
+        const blob = await buildShareImageBlob();
+        const file = new File([blob], 'toribiai-result.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: 'とりびあい結果', text: `${state.score}/${QUESTIONS.length} 正解！ #とりびあい`, files: [file] });
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'toribiai-result.png'; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+        showToast('結果画像を保存しました！');
+      } catch (_) {
+        showToast('画像シェアに失敗しました');
       }
-      state.returnTarget = 'home';
-      openNameSetup(true);
-    });
-    els.profileEditAvatarBtn.addEventListener('click', () => {
-      els.profileModal.classList.add('hidden');
-      state.returnTarget = 'home';
-      openAvatarSetup(true);
     });
 
-    // SNS共有ボタン（Web Share API優先・非対応時はX投稿かクリップボードコピー）
     els.resultShareBtn.addEventListener('click', async () => {
       const modeLabel = state.currentGenreFilter ? `【${state.currentGenreFilter}】` : '【ランダム】';
       const shareText = `「とりびあい」${modeLabel}で ${state.score}/${QUESTIONS.length} 正解！（最大${state.maxStreak}連続）\n#とりびあい`;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: 'とりびあい', text: shareText });
-          return;
-        } catch (_) {}
-      }
-      try {
-        await navigator.clipboard.writeText(shareText);
-        showToast('結果をコピーしました！SNSに貼ってね');
-      } catch (_) {
-        const intentUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`;
-        window.open(intentUrl, '_blank', 'noopener,noreferrer');
-      }
+      if (navigator.share) { try { await navigator.share({ title: 'とりびあい', text: shareText }); return; } catch (_) {} }
+      try { await navigator.clipboard.writeText(shareText); showToast('結果をコピーしました！'); }
+      catch (_) { window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}`, '_blank', 'noopener,noreferrer'); }
     });
 
     function renderAvatarGrid() {
       els.avatarGrid.innerHTML = '';
       const current = AVATAR_LIST.find((a) => a.id === state.pendingAvatarId) || AVATAR_LIST[0];
       els.avatarSelectedLabel.textContent = current.label;
-
       AVATAR_LIST.forEach((avatar) => {
         const selected = avatar.id === state.pendingAvatarId;
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `aspect-square rounded-2xl overflow-hidden border-[3px] transition active:scale-95 bg-blue-50/40 ${
-          selected
-            ? 'border-blue-600 ring-4 ring-blue-500/20 shadow-md'
-            : 'border-slate-200 hover:border-blue-300'
-        }`;
+        btn.className = `aspect-square rounded-2xl overflow-hidden border-[3px] transition active:scale-95 bg-blue-50/40 ${selected ? 'border-blue-600 ring-4 ring-blue-500/20 shadow-md' : 'border-slate-200 hover:border-blue-300'}`;
         btn.innerHTML = `<img src="${avatar.src}" alt="${avatar.label}" class="w-full h-full object-cover select-none pointer-events-none" />`;
-        btn.addEventListener('click', () => {
-          state.pendingAvatarId = avatar.id;
-          renderAvatarGrid();
-        });
+        btn.addEventListener('click', () => { state.pendingAvatarId = avatar.id; renderAvatarGrid(); });
         els.avatarGrid.appendChild(btn);
       });
     }
 
     function openAvatarSetup(isChanging = false) {
-      hideGameShell();
-      els.homeScreen.classList.add('hidden');
-      state.isChangingAvatar = isChanging;
+      hideGameShell(); els.homeScreen.classList.add('hidden'); state.isChangingAvatar = isChanging;
       state.pendingAvatarId = state.avatarId || AVATAR_LIST[0].id;
       els.confirmAvatarBtn.textContent = isChanging ? 'このキャラに変更する' : '次へ';
-      renderAvatarGrid();
-      els.avatarSetupScreen.classList.remove('hidden');
+      renderAvatarGrid(); els.avatarSetupScreen.classList.remove('hidden');
     }
 
     els.confirmAvatarBtn.addEventListener('click', () => {
-      state.avatarId = state.pendingAvatarId;
-      savePlayerAvatarId(state.avatarId);
-      applyPlayerAvatarToUI(state.avatarId);
+      state.avatarId = state.pendingAvatarId; savePlayerAvatarId(state.avatarId); applyPlayerAvatarToUI(state.avatarId);
       els.avatarSetupScreen.classList.add('hidden');
       if (state.isChangingAvatar) {
         const found = AVATAR_LIST.find((a) => a.id === state.avatarId);
-        if (state.returnTarget === 'home') {
-          openHomeScreen();
-        } else {
-          showGameShell();
-          if (!state.answered && els.resultView.classList.contains('hidden')) startCountdown();
-        }
+        if (state.returnTarget === 'home') openHomeScreen();
+        else { showGameShell(); if (!state.answered && els.resultView.classList.contains('hidden')) startCountdown(); }
         showToast(`キャラを「${found ? found.label : ''}」にしました`);
-      } else {
-        openIntroScreen();
-      }
+      } else openIntroScreen();
     });
 
-    els.playerAvatarBtn.addEventListener('click', () => {
-      stopTimers();
-      state.returnTarget = 'game';
-      openAvatarSetup(true);
-    });
+    els.playerAvatarBtn.addEventListener('click', () => { stopTimers(); state.returnTarget = 'game'; openAvatarSetup(true); });
 
     function openNameSetup(isRenaming = false) {
-      hideGameShell();
-      els.homeScreen.classList.add('hidden');
-      state.isRenaming = isRenaming;
+      hideGameShell(); els.homeScreen.classList.add('hidden'); state.isRenaming = isRenaming;
       els.playerNameInput.value = state.playerName || '';
-      if (isRenaming) {
-        els.nameSetupTitle.textContent = 'ユーザー名の変更';
-        els.nameSetupDesc.innerHTML = '変更できるのは<strong>あと1回のみ</strong>です。';
-        els.startWithNameBtn.textContent = 'この名前に変更する';
-      } else {
-        els.nameSetupTitle.textContent = 'はじめまして！';
-        els.nameSetupDesc.innerHTML = '対戦に使うプレイヤー名を入力してね<br />（空欄のままでも自動で名前がつきます）';
-        els.startWithNameBtn.textContent = 'キャラクターを選ぶ';
-      }
-      els.nameSetupScreen.classList.remove('hidden');
-      setTimeout(() => els.playerNameInput.focus(), 80);
+      if (isRenaming) { els.nameSetupTitle.textContent = 'ユーザー名の変更'; els.nameSetupDesc.innerHTML = '変更できるのは<strong>あと1回のみ</strong>です。'; els.startWithNameBtn.textContent = 'この名前に変更する'; }
+      else { els.nameSetupTitle.textContent = 'はじめまして！'; els.nameSetupDesc.innerHTML = '対戦に使うプレイヤー名を入力してね<br />（空欄のままでも自動で名前がつきます）'; els.startWithNameBtn.textContent = 'キャラクターを選ぶ'; }
+      els.nameSetupScreen.classList.remove('hidden'); setTimeout(() => els.playerNameInput.focus(), 80);
     }
 
     function submitPlayerName() {
       let entered = els.playerNameInput.value.trim();
       if (!entered) {
-        if (state.isRenaming) {
-          showToast('名前を入力してね');
-          return;
-        }
-        entered = getRandomAutoName();
-        showToast(`名前を「${entered}」にしました`);
+        if (state.isRenaming) { showToast('名前を入力してね'); return; }
+        entered = getRandomAutoName(); showToast(`名前を「${entered}」にしました`);
       }
       if (state.isRenaming) {
-        if (entered !== state.playerName) {
-          state.playerName = savePlayerName(entered);
-          state.nameChangedOnce = true;
-          saveNameChangedFlag();
-          applyPlayerNameToUI(state.playerName);
-          showToast(`名前を「${state.playerName}」に変更しました`);
-        }
+        if (entered !== state.playerName) { state.playerName = savePlayerName(entered); state.nameChangedOnce = true; saveNameChangedFlag(); applyPlayerNameToUI(state.playerName); showToast(`名前を「${state.playerName}」に変更しました`); }
         els.nameSetupScreen.classList.add('hidden');
-        if (state.returnTarget === 'home') {
-          openHomeScreen();
-        } else {
-          showGameShell();
-          if (!state.answered && els.resultView.classList.contains('hidden')) startCountdown();
-        }
+        if (state.returnTarget === 'home') openHomeScreen();
+        else { showGameShell(); if (!state.answered && els.resultView.classList.contains('hidden')) startCountdown(); }
       } else {
-        state.playerName = savePlayerName(entered);
-        applyPlayerNameToUI(state.playerName);
-        els.nameSetupScreen.classList.add('hidden');
-        openAvatarSetup(false);
+        state.playerName = savePlayerName(entered); applyPlayerNameToUI(state.playerName);
+        els.nameSetupScreen.classList.add('hidden'); openAvatarSetup(false);
       }
     }
 
     els.startWithNameBtn.addEventListener('click', submitPlayerName);
-    els.playerNameInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') submitPlayerName();
-    });
-    els.playerNameBtn.addEventListener('click', () => {
-      if (state.nameChangedOnce) {
-        showToast('ユーザー名は変更済みです（変更は1回のみ）');
-        return;
-      }
-      stopTimers();
-      state.returnTarget = 'game';
-      openNameSetup(true);
-    });
+    els.playerNameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') submitPlayerName(); });
+    els.playerNameBtn.addEventListener('click', () => { if (state.nameChangedOnce) { showToast('ユーザー名は変更済みです（変更は1回のみ）'); return; } stopTimers(); state.returnTarget = 'game'; openNameSetup(true); });
 
     function updateStreakBadge(streak, animate = false) {
       const base = 'inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[13px] font-black tracking-tight tabular-nums transition-all duration-200';
       let styleClass = 'bg-slate-100 text-slate-500 border border-slate-200';
-      if (streak >= 1 && streak <= 2) {
-        styleClass = 'bg-emerald-500 text-white shadow-[0_3px_10px_rgba(16,185,129,0.38)]';
-      } else if (streak >= 3 && streak <= 4) {
-        styleClass = 'bg-gradient-to-r from-teal-500 to-sky-500 text-white shadow-[0_4px_12px_rgba(14,165,233,0.42)]';
-      } else if (streak >= 5 && streak <= 6) {
-        styleClass = 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-[0_4px_16px_rgba(245,158,11,0.55)]';
-      } else if (streak >= 7 && streak <= 8) {
-        styleClass = 'bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 text-white shadow-[0_4px_20px_rgba(244,63,94,0.65)]';
-      } else if (streak >= 9) {
-        styleClass = 'bg-gradient-to-r from-amber-400 via-fuchsia-500 to-indigo-600 text-white streak-glow';
-      }
-      els.streakBadge.className = `${base} ${styleClass}`;
-      els.streakBadge.textContent = `${streak}連続`;
-      if (animate && streak > 0) {
-        els.streakBadge.classList.remove('streak-pop');
-        void els.streakBadge.offsetWidth;
-        els.streakBadge.classList.add('streak-pop');
-      }
+      if (streak >= 1 && streak <= 2) styleClass = 'bg-emerald-500 text-white shadow-[0_3px_10px_rgba(16,185,129,0.38)]';
+      else if (streak >= 3 && streak <= 4) styleClass = 'bg-gradient-to-r from-teal-500 to-sky-500 text-white shadow-[0_4px_12px_rgba(14,165,233,0.42)]';
+      else if (streak >= 5 && streak <= 6) styleClass = 'bg-gradient-to-r from-amber-500 to-orange-500 text-white shadow-[0_4px_16px_rgba(245,158,11,0.55)]';
+      else if (streak >= 7 && streak <= 8) styleClass = 'bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 text-white shadow-[0_4px_20px_rgba(244,63,94,0.65)]';
+      else if (streak >= 9) styleClass = 'bg-gradient-to-r from-amber-400 via-fuchsia-500 to-indigo-600 text-white streak-glow';
+      els.streakBadge.className = `${base} ${styleClass}`; els.streakBadge.textContent = `${streak}連続`;
+      if (animate && streak > 0) { els.streakBadge.classList.remove('streak-pop'); void els.streakBadge.offsetWidth; els.streakBadge.classList.add('streak-pop'); }
     }
 
     function spawnConfetti(count, colors) {
       els.fxLayer.innerHTML = '';
       for (let i = 0; i < count; i += 1) {
-        const piece = document.createElement('div');
-        piece.className = 'confetti-piece';
-        const angle = Math.random() * Math.PI * 2;
-        const dist = 70 + Math.random() * 170;
-        const size = 6 + Math.floor(Math.random() * 7);
-        piece.style.width = `${size}px`;
-        piece.style.height = `${Math.round(size * 0.6)}px`;
-        piece.style.backgroundColor = colors[i % colors.length];
-        piece.style.setProperty('--tx', `${Math.round(Math.cos(angle) * dist)}px`);
-        piece.style.setProperty('--ty', `${Math.round(Math.sin(angle) * dist - 40)}px`);
-        piece.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 720)}deg`);
-        piece.style.setProperty('--dur', `${(0.75 + Math.random() * 0.55).toFixed(2)}s`);
+        const piece = document.createElement('div'); piece.className = 'confetti-piece';
+        const angle = Math.random() * Math.PI * 2; const dist = 70 + Math.random() * 170; const size = 6 + Math.floor(Math.random() * 7);
+        piece.style.width = `${size}px`; piece.style.height = `${Math.round(size * 0.6)}px`; piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.setProperty('--tx', `${Math.round(Math.cos(angle) * dist)}px`); piece.style.setProperty('--ty', `${Math.round(Math.sin(angle) * dist - 40)}px`);
+        piece.style.setProperty('--rot', `${Math.round((Math.random() - 0.5) * 720)}deg`); piece.style.setProperty('--dur', `${(0.75 + Math.random() * 0.55).toFixed(2)}s`);
         els.fxLayer.appendChild(piece);
       }
       setTimeout(() => { els.fxLayer.innerHTML = ''; }, 1400);
     }
 
     function triggerFrameEffect(level) {
-      els.appFrame.classList.remove('shake-light', 'shake-strong');
-      void els.appFrame.offsetWidth;
-      if (level === 'light') {
-        els.appFrame.classList.add('shake-light');
-      } else if (level === 'strong') {
-        els.appFrame.classList.add('shake-strong');
-        els.flashLayer.classList.remove('hidden', 'flash-pop');
-        void els.flashLayer.offsetWidth;
-        els.flashLayer.classList.add('flash-pop');
-        setTimeout(() => els.flashLayer.classList.add('hidden'), 520);
+      els.appFrame.classList.remove('shake-light', 'shake-strong'); void els.appFrame.offsetWidth;
+      if (level === 'light') els.appFrame.classList.add('shake-light');
+      else if (level === 'strong') {
+        els.appFrame.classList.add('shake-strong'); els.flashLayer.classList.remove('hidden', 'flash-pop'); void els.flashLayer.offsetWidth;
+        els.flashLayer.classList.add('flash-pop'); setTimeout(() => els.flashLayer.classList.add('hidden'), 520);
       }
     }
 
     function triggerRibbon(label, variantClass) {
       els.ribbonLayer.classList.remove('hidden');
-      els.ribbonBanner.className = `ribbon-banner w-[130%] py-4 text-center text-white font-extrabold tracking-wider shadow-xl ${variantClass}`;
-      els.ribbonText.textContent = label;
-      setTimeout(() => els.ribbonLayer.classList.add('hidden'), 960);
+      els.ribbonBanner.className = `ribbon-banner w-[130%] py-4 text-center text-white font-extrabold text-2xl tracking-wider shadow-xl ${variantClass}`;
+      els.ribbonText.textContent = label; setTimeout(() => els.ribbonLayer.classList.add('hidden'), 960);
     }
 
     function triggerStreakCelebration(streak) {
-      if (streak <= 2) {
-        triggerRibbon(streak === 1 ? '正解！' : '2連続正解！', 'bg-emerald-500 text-2xl');
-      } else if (streak <= 4) {
-        triggerRibbon(`${streak}連続正解！`, 'bg-gradient-to-r from-teal-500 to-sky-500 text-2xl shadow-[0_0_20px_rgba(14,165,233,0.45)]');
-        spawnConfetti(16, ['#14B8A6', '#0EA5E9', '#38BDF8', '#FFFFFF']);
-      } else if (streak <= 6) {
-        triggerRibbon(`${streak}連続正解！`, 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 text-[26px] shadow-[0_0_28px_rgba(245,158,11,0.6)]');
-        spawnConfetti(30, ['#F59E0B', '#F97316', '#FDE047', '#FFFFFF']);
-      } else if (streak <= 8) {
-        triggerRibbon(`${streak}連続正解!!`, 'bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 text-[28px] shadow-[0_0_34px_rgba(244,63,94,0.65)]');
-        spawnConfetti(45, ['#F43F5E', '#EC4899', '#FB923C', '#FACC15', '#FFFFFF']);
-        triggerFrameEffect('light');
-      } else {
-        triggerRibbon(`${streak}連続正解!!!`, 'bg-gradient-to-r from-amber-400 via-fuchsia-500 to-indigo-600 text-[30px] shadow-[0_0_44px_rgba(217,70,239,0.75)]');
-        spawnConfetti(68, ['#FACC15', '#F43F5E', '#D946EF', '#6366F1', '#38BDF8', '#FFFFFF']);
-        triggerFrameEffect('strong');
-      }
+      if (streak <= 2) triggerRibbon(streak === 1 ? '正解！' : '2連続正解！', 'bg-emerald-500 text-2xl');
+      else if (streak <= 4) { triggerRibbon(`${streak}連続正解！`, 'bg-gradient-to-r from-teal-500 to-sky-500 text-2xl shadow-[0_0_20px_rgba(14,165,233,0.45)]'); spawnConfetti(16, ['#14B8A6', '#0EA5E9', '#38BDF8', '#FFFFFF']); }
+      else if (streak <= 6) { triggerRibbon(`${streak}連続正解！`, 'bg-gradient-to-r from-amber-500 via-orange-500 to-amber-500 text-[26px] shadow-[0_0_28px_rgba(245,158,11,0.6)]'); spawnConfetti(30, ['#F59E0B', '#F97316', '#FDE047', '#FFFFFF']); }
+      else if (streak <= 8) { triggerRibbon(`${streak}連続正解!!`, 'bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 text-[28px] shadow-[0_0_34px_rgba(244,63,94,0.65)]'); spawnConfetti(45, ['#F43F5E', '#EC4899', '#FB923C', '#FACC15', '#FFFFFF']); triggerFrameEffect('light'); }
+      else { triggerRibbon(`${streak}連続正解!!!`, 'bg-gradient-to-r from-amber-400 via-fuchsia-500 to-indigo-600 text-[30px] shadow-[0_0_44px_rgba(217,70,239,0.75)]'); spawnConfetti(68, ['#FACC15', '#F43F5E', '#D946EF', '#6366F1', '#38BDF8', '#FFFFFF']); triggerFrameEffect('strong'); }
     }
 
-    function stopTimers() {
-      if (state.timerId) { clearInterval(state.timerId); state.timerId = null; }
-      if (state.typeTimerId) { clearInterval(state.typeTimerId); state.typeTimerId = null; }
-    }
+    function stopTimers() { if (state.timerId) { clearInterval(state.timerId); state.timerId = null; } if (state.typeTimerId) { clearInterval(state.typeTimerId); state.typeTimerId = null; } }
 
     function startTypewriter(text) {
       if (state.typeTimerId) clearInterval(state.typeTimerId);
-      state.typingDone = false;
-      els.questionStatement.textContent = '';
-      els.revealHint.textContent = 'タップで全文表示';
+      state.typingDone = false; els.questionStatement.textContent = ''; els.revealHint.textContent = 'タップで全文表示';
       let i = 0;
       state.typeTimerId = setInterval(() => {
-        i += 1;
-        els.questionStatement.textContent = text.slice(0, i);
-        if (i >= text.length) {
-          clearInterval(state.typeTimerId);
-          state.typeTimerId = null;
-          state.typingDone = true;
-          els.revealHint.textContent = '';
-        }
+        i += 1; els.questionStatement.textContent = text.slice(0, i);
+        if (i >= text.length) { clearInterval(state.typeTimerId); state.typeTimerId = null; state.typingDone = true; els.revealHint.textContent = ''; }
       }, 28);
     }
 
     function revealFullStatement() {
       const q = QUESTIONS[state.index];
       if (state.typeTimerId) { clearInterval(state.typeTimerId); state.typeTimerId = null; }
-      els.questionStatement.textContent = q.statement;
-      state.typingDone = true;
-      els.revealHint.textContent = '';
+      els.questionStatement.textContent = q.statement; state.typingDone = true; els.revealHint.textContent = '';
     }
 
     function startCountdown() {
       if (state.timerId) clearInterval(state.timerId);
-      state.timeLeft = TIME_LIMIT_SEC;
-      els.timerSec.textContent = String(state.timeLeft);
-      els.timerBar.style.width = '100%';
-      els.timerBar.className = 'h-full w-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-[width] duration-200 ease-linear';
-
-      const startedAt = Date.now();
-      const totalMs = TIME_LIMIT_SEC * 1000;
+      state.timeLeft = TIME_LIMIT_SEC; els.timerSec.textContent = String(state.timeLeft);
+      els.timerBar.style.width = '100%'; els.timerBar.className = 'h-full w-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-[width] duration-200 ease-linear';
+      const startedAt = Date.now(); const totalMs = TIME_LIMIT_SEC * 1000;
       state.timerId = setInterval(() => {
         if (state.answered) { clearInterval(state.timerId); state.timerId = null; return; }
-        const remainMs = Math.max(0, totalMs - (Date.now() - startedAt));
-        const sec = Math.ceil(remainMs / 1000);
-        els.timerSec.textContent = String(sec);
-        els.timerBar.style.width = `${(remainMs / totalMs) * 100}%`;
+        const remainMs = Math.max(0, totalMs - (Date.now() - startedAt)); const sec = Math.ceil(remainMs / 1000);
+        els.timerSec.textContent = String(sec); els.timerBar.style.width = `${(remainMs / totalMs) * 100}%`;
         if (sec <= 4) els.timerBar.className = 'h-full bg-gradient-to-r from-amber-500 to-rose-500 transition-[width] duration-200 ease-linear';
-        if (remainMs <= 0) {
-          clearInterval(state.timerId);
-          state.timerId = null;
-          evaluateJudgment(null, true);
-        }
+        if (remainMs <= 0) { clearInterval(state.timerId); state.timerId = null; evaluateJudgment(null, true); }
       }, 100);
     }
 
     function renderProgressDots() {
-      const len = QUESTIONS.length;
-      els.dots.className = `grid gap-1 flex-1 ${len === 10 ? 'grid-cols-10' : 'grid-cols-5'}`;
-      els.dots.innerHTML = '';
+      const len = QUESTIONS.length; els.dots.className = `grid gap-1 flex-1 ${len === 10 ? 'grid-cols-10' : 'grid-cols-5'}`; els.dots.innerHTML = '';
       QUESTIONS.forEach((_, idx) => {
-        const dot = document.createElement('div');
-        dot.className = 'h-1.5 rounded-full transition-colors';
-        const res = state.results[idx];
-        if (res && res.isCorrect) dot.classList.add('bg-emerald-500');
-        else if (res && !res.isCorrect) dot.classList.add('bg-amber-400');
-        else if (idx === state.index) dot.classList.add('bg-blue-600');
-        else dot.classList.add('bg-blue-100');
+        const dot = document.createElement('div'); dot.className = 'h-1.5 rounded-full transition-colors'; const res = state.results[idx];
+        if (res && res.isCorrect) dot.classList.add('bg-emerald-500'); else if (res && !res.isCorrect) dot.classList.add('bg-amber-400');
+        else if (idx === state.index) dot.classList.add('bg-blue-600'); else dot.classList.add('bg-blue-100');
         els.dots.appendChild(dot);
       });
       els.progressLabel.textContent = `${state.index + 1} / ${len}`;
     }
 
     function startTutorialRound() {
-      stopTimers();
-      state.currentRoundSize = INTRO_ROUND_SIZE;
-      state.currentGenreFilter = null;
-      QUESTIONS = drawTutorialQuestions();
-      state.index = 0;
-      state.answered = false;
-      state.userAnswer = null;
-      state.score = 0;
-      state.streak = 0;
-      state.maxStreak = 0;
-      state.results = [];
-      updateStreakBadge(0, false);
-      renderQuestion();
+      stopTimers(); state.currentRoundSize = INTRO_ROUND_SIZE; state.currentGenreFilter = null; QUESTIONS = drawTutorialQuestions();
+      state.index = 0; state.answered = false; state.userAnswer = null; state.score = 0; state.streak = 0; state.maxStreak = 0; state.results = [];
+      updateStreakBadge(0, false); renderQuestion();
     }
 
-    function startNewRound(count = STANDARD_ROUND_SIZE, genreFilter = null) {
+    async function startNewRound(count = STANDARD_ROUND_SIZE, genreFilter = null) {
       stopTimers();
-      state.currentRoundSize = count;
-      state.currentGenreFilter = genreFilter;
-      QUESTIONS = drawRoundQuestions(count, genreFilter);
-      state.index = 0;
-      state.answered = false;
-      state.userAnswer = null;
-      state.score = 0;
-      state.streak = 0;
-      state.maxStreak = 0;
-      state.results = [];
-      updateStreakBadge(0, false);
-      renderQuestion();
+      await syncExternalDB(true);
+      state.currentRoundSize = count; state.currentGenreFilter = genreFilter; QUESTIONS = drawRoundQuestions(count, genreFilter);
+      state.index = 0; state.answered = false; state.userAnswer = null; state.score = 0; state.streak = 0; state.maxStreak = 0; state.results = [];
+      updateStreakBadge(0, false); renderQuestion();
     }
 
     function renderQuestion() {
-      const q = QUESTIONS[state.index];
-      state.answered = false;
-      state.userAnswer = null;
-
-      showGameShell();
-      els.quizView.classList.remove('hidden');
-      els.resultView.classList.add('hidden');
+      const q = QUESTIONS[state.index]; state.answered = false; state.userAnswer = null;
+      showGameShell(); els.quizView.classList.remove('hidden'); els.resultView.classList.add('hidden');
       els.nextBtn.textContent = state.index === QUESTIONS.length - 1 ? '結果を見る' : '次の問題へ';
-
-      els.ordinal.textContent = `${state.index + 1}問目`;
-      els.qGenre.textContent = q.genre;
-      updateLevelBadge(q.level);
-      els.explanationCard.classList.add('hidden');
-      els.btnFalse.disabled = false;
-      els.btnTrue.disabled = false;
-
-      const alreadySent = state.fbLogs.some((item) => item.questionId === q.id);
-      els.fbDoneBadge.classList.toggle('hidden', !alreadySent);
-
-      renderProgressDots();
-      startTypewriter(q.statement);
-      startCountdown();
+      els.ordinal.textContent = `${state.index + 1}問目`; els.qGenre.textContent = q.genre; updateLevelBadge(q.level);
+      els.explanationCard.classList.add('hidden'); els.btnFalse.disabled = false; els.btnTrue.disabled = false;
+      els.fbDoneBadge.classList.toggle('hidden', !state.fbLogs.some((item) => item.questionId === q.id));
+      renderProgressDots(); startTypewriter(q.statement); startCountdown();
     }
 
     function evaluateJudgment(choiceIsTrue, isTimeout = false) {
       if (state.answered) return;
-      stopTimers();
-      revealFullStatement();
-
-      const q = QUESTIONS[state.index];
-      state.answered = true;
-      state.userAnswer = choiceIsTrue;
-
+      stopTimers(); revealFullStatement();
+      const q = QUESTIONS[state.index]; state.answered = true; state.userAnswer = choiceIsTrue;
       const isCorrect = !isTimeout && choiceIsTrue === q.isTrue;
-      if (isCorrect) {
-        state.score += 1;
-        state.streak += 1;
-        state.maxStreak = Math.max(state.maxStreak, state.streak);
-      } else {
-        state.streak = 0;
-      }
-
+      if (isCorrect) { state.score += 1; state.streak += 1; state.maxStreak = Math.max(state.maxStreak, state.streak); }
+      else state.streak = 0;
       updateStreakBadge(state.streak, isCorrect);
-      state.results[state.index] = {
-        id: q.id,
-        genre: q.genre,
-        statement: q.statement,
-        userAnswer: choiceIsTrue,
-        isTrue: q.isTrue,
-        isCorrect,
-        isTimeout,
-      };
-
-      els.btnFalse.disabled = true;
-      els.btnTrue.disabled = true;
-
-      if (isCorrect) triggerStreakCelebration(state.streak);
-      else triggerRibbon(isTimeout ? '時間切れ！' : 'おしい！', 'bg-slate-600 text-2xl');
-
+      state.results[state.index] = { id: q.id, genre: q.genre, statement: q.statement, userAnswer: choiceIsTrue, isTrue: q.isTrue, isCorrect, isTimeout };
+      els.btnFalse.disabled = true; els.btnTrue.disabled = true;
+      if (isCorrect) triggerStreakCelebration(state.streak); else triggerRibbon(isTimeout ? '時間切れ！' : 'おしい！', 'bg-slate-600 text-2xl');
       els.explanationCard.classList.remove('hidden');
       els.resultPill.textContent = isCorrect ? '正解' : isTimeout ? '時間切れ' : '不正解';
-      els.resultPill.className = isCorrect
-        ? 'text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700'
-        : 'text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-700';
-      els.truthAnswer.textContent = `判定：${q.isTrue ? '真' : '偽'}`;
-      els.explanationText.textContent = q.explanation;
-
+      els.resultPill.className = isCorrect ? 'text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700' : 'text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-700';
+      els.truthAnswer.textContent = `判定：${q.isTrue ? '真' : '偽'}`; els.explanationText.textContent = q.explanation;
       renderProgressDots();
     }
 
     function showResult() {
-      stopTimers();
-      showGameShell();
-      els.quizView.classList.add('hidden');
-      els.resultView.classList.remove('hidden');
-
-      state.stats.games += 1;
-      state.stats.totalQ += QUESTIONS.length;
-      state.stats.totalCorrect += state.score;
-      state.stats.maxStreak = Math.max(state.stats.maxStreak, state.maxStreak);
-      saveStats(state.stats);
-      updateStatsUI();
+      stopTimers(); showGameShell(); els.quizView.classList.add('hidden'); els.resultView.classList.remove('hidden');
+      state.stats.games += 1; state.stats.totalQ += QUESTIONS.length; state.stats.totalCorrect += state.score;
+      state.stats.maxStreak = Math.max(state.stats.maxStreak, state.maxStreak); saveStats(state.stats); updateStatsUI();
 
       const isFirstRun = !state.introDone;
-      if (isFirstRun) {
-        els.restartBtn.textContent = 'ホーム画面に移動';
-        els.restartBtn.dataset.action = 'home';
-        els.resultHomeBtn.classList.add('hidden');
-        state.introDone = true;
-        saveIntroDoneFlag();
-      } else {
-        els.restartBtn.textContent = 'もう一度遊ぶ';
-        els.restartBtn.dataset.action = 'restart';
-        els.resultHomeBtn.classList.remove('hidden');
-      }
+      if (isFirstRun) { els.restartBtn.textContent = 'ホーム画面に移動'; els.restartBtn.dataset.action = 'home'; els.resultHomeBtn.classList.add('hidden'); state.introDone = true; saveIntroDoneFlag(); }
+      else { els.restartBtn.textContent = 'もう一度遊ぶ'; els.restartBtn.dataset.action = 'restart'; els.resultHomeBtn.classList.remove('hidden'); }
 
       const rate = QUESTIONS.length > 0 ? state.score / QUESTIONS.length : 0;
       let resultImg = './arm.PNG';
-      if (rate >= 1) {
-        resultImg = './happy.PNG';
-        els.resultCard.className = 'bg-white border-2 border-amber-300 rounded-[24px] p-4 text-center shadow-[0_8px_28px_rgba(245,158,11,0.18)] space-y-2';
-        els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-amber-50 border border-amber-200 flex items-center justify-center p-1.5 overflow-hidden';
-        els.resultScore.className = 'text-[34px] font-black leading-none text-amber-600 tabular-nums';
-        els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[13px] font-extrabold text-amber-800';
-      } else if (rate >= 0.8) {
-        resultImg = './amazed.PNG';
-        els.resultCard.className = 'bg-white border-2 border-blue-300 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(37,99,235,0.12)] space-y-2';
-        els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-blue-50 border border-blue-200 flex items-center justify-center p-1.5 overflow-hidden';
-        els.resultScore.className = 'text-[34px] font-black leading-none text-blue-700 tabular-nums';
-        els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[13px] font-extrabold text-blue-800';
-      } else if (rate >= 0.6) {
-        resultImg = './check.PNG';
-        els.resultCard.className = 'bg-white border-2 border-emerald-300 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(16,185,129,0.12)] space-y-2';
-        els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-emerald-50 border border-emerald-200 flex items-center justify-center p-1.5 overflow-hidden';
-        els.resultScore.className = 'text-[34px] font-black leading-none text-emerald-700 tabular-nums';
-        els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[13px] font-extrabold text-emerald-800';
-      } else {
-        els.resultCard.className = 'bg-white border-2 border-slate-200 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(15,23,42,0.06)] space-y-2';
-        els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-slate-50 border border-slate-200 flex items-center justify-center p-1.5 overflow-hidden';
-        els.resultScore.className = 'text-[34px] font-black leading-none text-slate-700 tabular-nums';
-        els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[13px] font-extrabold text-slate-700';
-      }
+      if (rate >= 1) { resultImg = './happy.PNG'; els.resultCard.className = 'bg-white border-2 border-amber-300 rounded-[24px] p-4 text-center shadow-[0_8px_28px_rgba(245,158,11,0.18)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-amber-50 border border-amber-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-amber-600 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[13px] font-extrabold text-amber-800'; }
+      else if (rate >= 0.8) { resultImg = './amazed.PNG'; els.resultCard.className = 'bg-white border-2 border-blue-300 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(37,99,235,0.12)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-blue-50 border border-blue-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-blue-700 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[13px] font-extrabold text-blue-800'; }
+      else if (rate >= 0.6) { resultImg = './check.PNG'; els.resultCard.className = 'bg-white border-2 border-emerald-300 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(16,185,129,0.12)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-emerald-50 border border-emerald-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-emerald-700 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[13px] font-extrabold text-emerald-800'; }
+      else { els.resultCard.className = 'bg-white border-2 border-slate-200 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(15,23,42,0.06)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-slate-50 border border-slate-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-slate-700 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[13px] font-extrabold text-slate-700'; }
 
-      els.resultSeiImg.onerror = () => {
-        els.resultSeiImg.onerror = null;
-        els.resultSeiImg.src = './sei.PNG';
-      };
+      els.resultSeiImg.onerror = () => { els.resultSeiImg.onerror = null; els.resultSeiImg.src = './sei.PNG'; };
       els.resultSeiImg.src = resultImg;
-
-      els.ordinal.textContent = 'RESULT';
-      els.timerSec.textContent = '0';
-      els.timerBar.style.width = '0%';
+      els.ordinal.textContent = 'RESULT'; els.timerSec.textContent = '0'; els.timerBar.style.width = '0%';
       els.resultScore.textContent = `${state.score} / ${QUESTIONS.length}`;
       els.resultMessage.textContent = `${state.playerName || 'あなた'}の最大連続正解：${state.maxStreak}問`;
 
@@ -1875,60 +1206,24 @@
       state.results.forEach((r, i) => {
         const row = document.createElement('div');
         row.className = 'bg-white border border-blue-100 rounded-[14px] px-3.5 py-2 flex items-center justify-between gap-2 text-xs shadow-[0_2px_8px_rgba(37,99,235,0.04)]';
-        row.innerHTML = `
-          <div class="min-w-0">
-            <span class="font-mono font-bold text-blue-500 mr-1.5">${i + 1}問目</span>
-            <span class="font-bold text-[var(--ink-primary)]">${r.genre}</span>
-          </div>
-          <span class="shrink-0 font-extrabold px-2.5 py-0.5 rounded-full ${r.isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">
-            ${r.isCorrect ? '正解' : r.isTimeout ? '時間切れ' : 'ミス'}
-          </span>
-        `;
+        row.innerHTML = `<div class="min-w-0"><span class="font-mono font-bold text-blue-500 mr-1.5">${i + 1}問目</span><span class="font-bold text-[var(--ink-primary)]">${r.genre}</span></div><span class="shrink-0 font-extrabold px-2.5 py-0.5 rounded-full ${r.isCorrect ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}">${r.isCorrect ? '正解' : r.isTimeout ? '時間切れ' : 'ミス'}</span>`;
         els.resultBreakdown.appendChild(row);
       });
     }
 
-    els.questionCard.addEventListener('click', () => {
-      if (!state.answered && !state.typingDone) revealFullStatement();
-    });
-
+    els.questionCard.addEventListener('click', () => { if (!state.answered && !state.typingDone) revealFullStatement(); });
     els.btnFalse.addEventListener('click', () => evaluateJudgment(false));
     els.btnTrue.addEventListener('click', () => evaluateJudgment(true));
-
-    els.nextBtn.addEventListener('click', () => {
-      if (!state.answered) return;
-      if (state.index < QUESTIONS.length - 1) {
-        state.index += 1;
-        renderQuestion();
-      } else {
-        showResult();
-      }
-    });
-
-    els.restartBtn.addEventListener('click', () => {
-      if (els.restartBtn.dataset.action === 'home') {
-        openHomeScreen();
-      } else {
-        startNewRound(state.currentRoundSize, state.currentGenreFilter);
-      }
-    });
+    els.nextBtn.addEventListener('click', () => { if (!state.answered) return; if (state.index < QUESTIONS.length - 1) { state.index += 1; renderQuestion(); } else showResult(); });
+    els.restartBtn.addEventListener('click', () => { if (els.restartBtn.dataset.action === 'home') openHomeScreen(); else startNewRound(state.currentRoundSize, state.currentGenreFilter); });
     els.resultHomeBtn.addEventListener('click', () => openHomeScreen());
 
-    els.openFbBtn.addEventListener('click', () => {
-      state.fbReason = null;
-      els.fbComment.value = '';
-      document.querySelectorAll('.fb-chip').forEach((chip) => {
-        chip.className = 'fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--line-soft)] bg-[var(--bg-canvas)]';
-      });
-      els.fbModal.classList.remove('hidden');
-    });
+    els.openFbBtn.addEventListener('click', () => { state.fbReason = null; els.fbComment.value = ''; document.querySelectorAll('.fb-chip').forEach((chip) => { chip.className = 'fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--line-soft)] bg-[var(--bg-canvas)]'; }); els.fbModal.classList.remove('hidden'); });
     els.closeFbBtn.addEventListener('click', () => els.fbModal.classList.add('hidden'));
     els.fbModal.addEventListener('click', (e) => { if (e.target === els.fbModal) els.fbModal.classList.add('hidden'); });
     document.querySelectorAll('.fb-chip').forEach((chip) => {
       chip.addEventListener('click', () => {
-        document.querySelectorAll('.fb-chip').forEach((c) => {
-          c.className = 'fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--line-soft)] bg-[var(--bg-canvas)]';
-        });
+        document.querySelectorAll('.fb-chip').forEach((c) => { c.className = 'fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--line-soft)] bg-[var(--bg-canvas)]'; });
         chip.className = 'fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-blue-600 bg-blue-50 text-blue-800';
         state.fbReason = chip.dataset.reason;
       });
@@ -1936,49 +1231,27 @@
     els.sendFbBtn.addEventListener('click', () => {
       if (!state.fbReason) { showToast('理由を1つ選んでね'); return; }
       const q = QUESTIONS[state.index];
-      state.fbLogs.unshift({
-        questionId: q.id,
-        userAnswer: state.userAnswer,
-        isTrue: q.isTrue,
-        reason: state.fbReason,
-        comment: els.fbComment.value.trim(),
-        timestamp: new Date().toISOString(),
-      });
-      saveStoredLogs(state.fbLogs);
-      els.fbDoneBadge.classList.remove('hidden');
-      els.fbModal.classList.add('hidden');
-      showToast('FBを保存しました');
+      state.fbLogs.unshift({ questionId: q.id, userAnswer: state.userAnswer, isTrue: q.isTrue, reason: state.fbReason, comment: els.fbComment.value.trim(), timestamp: new Date().toISOString() });
+      saveStoredLogs(state.fbLogs); els.fbDoneBadge.classList.remove('hidden'); els.fbModal.classList.add('hidden'); showToast('FBを保存しました');
     });
 
     function startSplashAndBoot() {
-      syncExternalDB();
-      updateStreakBadge(0, false);
-      applyPlayerNameToUI(state.playerName);
-      applyPlayerAvatarToUI(state.avatarId);
-      updateStatsUI();
+      loadCachedDb();
+      syncExternalDB(true);
+      updateStreakBadge(0, false); applyPlayerNameToUI(state.playerName); applyPlayerAvatarToUI(state.avatarId); updateStatsUI();
       const startedAt = Date.now();
       const timer = setInterval(() => {
         const progress = Math.min(1, (Date.now() - startedAt) / LOAD_DURATION_MS);
         const pct = Math.round(progress * 100);
-        els.loadingBar.style.width = `${pct}%`;
-        els.loadingPercent.textContent = `${pct}%`;
+        els.loadingBar.style.width = `${pct}%`; els.loadingPercent.textContent = `${pct}%`;
         if (progress >= 1) {
-          clearInterval(timer);
-          els.loadingLabel.textContent = 'ready!';
-          els.loadingLabel.classList.remove('loading-pulse');
-          if (!state.playerName) {
-            openNameSetup(false);
-          } else if (!state.avatarId) {
-            openAvatarSetup(false);
-          } else if (!state.introDone) {
-            openIntroScreen();
-          } else {
-            openHomeScreen();
-          }
+          clearInterval(timer); els.loadingLabel.textContent = 'ready!'; els.loadingLabel.classList.remove('loading-pulse');
+          if (!state.playerName) openNameSetup(false);
+          else if (!state.avatarId) openAvatarSetup(false);
+          else if (!state.introDone) openIntroScreen();
+          else openHomeScreen();
           els.splashScreen.style.opacity = '0';
-          setTimeout(() => {
-            els.splashScreen.classList.add('hidden');
-          }, 420);
+          setTimeout(() => { els.splashScreen.classList.add('hidden'); }, 420);
         }
       }, 30);
     }
