@@ -89,6 +89,42 @@
     }
     .btn-dojo:hover { filter: brightness(1.07); }
 
+    /* ランク別アバターフレーム */
+    .rank-frame-bronze {
+      border-color: #B45309 !important;
+      box-shadow: 0 10px 24px rgba(180, 83, 9, 0.24) !important;
+    }
+    .rank-frame-silver {
+      border-color: #94A3B8 !important;
+      box-shadow: 0 10px 24px rgba(100, 116, 139, 0.26) !important;
+    }
+    .rank-frame-gold {
+      border-color: #F59E0B !important;
+      box-shadow: 0 12px 28px rgba(245, 158, 11, 0.34) !important;
+    }
+    .rank-frame-platinum {
+      border-color: #14B8A6 !important;
+      box-shadow: 0 12px 28px rgba(20, 184, 166, 0.34) !important;
+    }
+    .rank-frame-diamond {
+      border-color: #3B82F6 !important;
+      box-shadow: 0 12px 30px rgba(59, 130, 246, 0.38) !important;
+    }
+    .rank-frame-master {
+      border-color: #A855F7 !important;
+      box-shadow: 0 12px 32px rgba(168, 85, 247, 0.42) !important;
+    }
+    .rank-frame-legend {
+      border-color: #F59E0B !important;
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.55), 0 0 38px rgba(236, 72, 153, 0.35) !important;
+      animation: legendPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes legendPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(245, 158, 11, 0.52), 0 0 34px rgba(236, 72, 153, 0.32); }
+      50% { box-shadow: 0 0 28px rgba(250, 204, 21, 0.8), 0 0 46px rgba(139, 92, 246, 0.48); }
+    }
+
     @keyframes seiBreath {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-4px); }
@@ -291,7 +327,7 @@
       </div>
     </div>
 
-    <!-- ホーム画面（上半分：大きめアイコン＋名前Lv＋3カード / 下半分：道場＋分野別・ランダム＋ランキング・フレンド） -->
+    <!-- ホーム画面 -->
     <div id="home-screen" class="app-bg hidden absolute inset-0 z-30 flex flex-col px-4 pt-3.5 pb-4 overflow-y-auto">
       <div class="flex items-center justify-between gap-2 mb-1">
         <div class="flex items-center gap-2">
@@ -326,14 +362,49 @@
         </div>
       </div>
 
-      <!-- 上半分：大きめプレイヤーアイコン＋名前・Lv＋3カード -->
+      <!-- 上半分：大きめプレイヤーアイコン（ランク連動フレーム）＋名前・Lv＋3カード -->
       <div class="flex-1 flex flex-col items-center justify-center gap-3 py-2">
         <div class="flex flex-col items-center gap-2">
-          <button id="home-avatar-btn" type="button" title="タップしてキャラクターを変更" class="w-32 h-32 rounded-[30px] bg-white border-[3px] border-blue-200 shadow-[0_12px_28px_rgba(37,99,235,0.16)] overflow-hidden p-1 hover:border-blue-500 active:scale-95 transition">
-            <img id="home-player-img" src="./detective.jpeg" alt="プレイヤーアイコン" class="w-full h-full object-cover rounded-[24px] select-none pointer-events-none" />
-          </button>
+          <div class="relative flex items-center justify-center">
+            <button id="home-avatar-btn" type="button" title="タップしてキャラクターを変更" class="w-32 h-32 rounded-[30px] bg-white border-[4px] border-blue-200 shadow-[0_12px_28px_rgba(37,99,235,0.16)] overflow-hidden p-1 active:scale-95 transition relative z-10">
+              <img id="home-player-img" src="./detective.jpeg" alt="プレイヤーアイコン" class="w-full h-full object-cover rounded-[24px] select-none pointer-events-none" />
+            </button>
 
-          <div class="flex items-center justify-center gap-2">
+            <!-- レジェンド専用：王冠＆翼＆クリスタル装飾オーバーレイ -->
+            <div id="home-legend-overlay" class="hidden pointer-events-none absolute -inset-4 z-20 flex items-center justify-center">
+              <svg class="w-full h-full drop-shadow-[0_4px_10px_rgba(245,158,11,0.45)]" viewBox="0 0 180 180" fill="none">
+                <defs>
+                  <linearGradient id="legGold" x1="20" y1="10" x2="160" y2="170" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FEF08A" />
+                    <stop offset="50%" stop-color="#F59E0B" />
+                    <stop offset="100%" stop-color="#B45309" />
+                  </linearGradient>
+                  <linearGradient id="legPrism" x1="0" y1="0" x2="180" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#38BDF8" />
+                    <stop offset="50%" stop-color="#E879F9" />
+                    <stop offset="100%" stop-color="#FDE047" />
+                  </linearGradient>
+                </defs>
+                <!-- 上部：翼と王冠 -->
+                <path d="M52 24 C36 16, 26 22, 34 32 C42 36, 56 32, 68 28 Z" fill="url(#legGold)" stroke="#78350F" stroke-width="1.6" />
+                <path d="M128 24 C144 16, 154 22, 146 32 C138 36, 124 32, 112 28 Z" fill="url(#legGold)" stroke="#78350F" stroke-width="1.6" />
+                <path d="M72 28 L77 12 L90 22 L103 12 L108 28 Z" fill="url(#legGold)" stroke="#78350F" stroke-width="1.8" stroke-linejoin="round" />
+                <circle cx="90" cy="21" r="2.8" fill="#F43F5E" />
+                <!-- 四隅のクリスタル＆ゴールド装飾 -->
+                <polygon points="22,26 32,16 38,30 28,40" fill="url(#legPrism)" stroke="#78350F" stroke-width="1.5" />
+                <polygon points="158,26 148,16 142,30 152,40" fill="url(#legPrism)" stroke="#78350F" stroke-width="1.5" />
+                <polygon points="22,154 32,164 38,150 28,140" fill="url(#legPrism)" stroke="#78350F" stroke-width="1.5" />
+                <polygon points="158,154 148,164 142,150 152,140" fill="url(#legPrism)" stroke="#78350F" stroke-width="1.5" />
+                <!-- 下部中央の宝石 -->
+                <polygon points="90,152 99,161 90,170 81,161" fill="url(#legPrism)" stroke="#78350F" stroke-width="1.6" />
+                <!-- サイドの小さなキラ星 -->
+                <path d="M14 90 L18 86 L22 90 L18 94 Z" fill="#FEF08A" stroke="#B45309" stroke-width="1" />
+                <path d="M158 90 L162 86 L166 90 L162 94 Z" fill="#FEF08A" stroke="#B45309" stroke-width="1" />
+              </svg>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-2 mt-0.5">
             <button id="home-name-btn" type="button" title="タップして名前を変更（1回のみ）" class="text-[21px] font-black tracking-tight text-[var(--ink-primary)] hover:underline underline-offset-4">あなた</button>
             <span id="home-level-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-white text-[12px] font-black tracking-tight shadow-sm tabular-nums">Lv.1</span>
           </div>
@@ -355,7 +426,7 @@
         </div>
       </div>
 
-      <!-- 下半分：とりびあ道場（程よいサイズ）＋分野別・ランダム＋ランキング・フレンド -->
+      <!-- 下半分：とりびあ道場＋分野別・ランダム＋ランキング・フレンド -->
       <div class="w-full space-y-2.5 pt-1">
         <button id="home-dojo-btn" type="button" class="btn-dojo w-full py-3 px-4 rounded-[24px] active:scale-[0.985] transition flex items-center justify-between gap-3 border border-indigo-400/35 relative overflow-hidden">
           <div class="flex flex-col items-start justify-center gap-1.5 z-10 text-left">
@@ -579,7 +650,7 @@
           <button id="close-profile-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
         </div>
         <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-blue-50/70 border border-blue-100">
-          <img id="profile-avatar-img" src="./detective.jpeg" alt="アイコン" class="w-14 h-14 rounded-2xl object-cover border-2 border-white shadow-sm bg-white" />
+          <img id="profile-avatar-img" src="./detective.jpeg" alt="アイコン" class="w-14 h-14 rounded-2xl object-cover border-[3px] border-white shadow-sm bg-white" />
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2">
               <p id="profile-name" class="text-base font-black text-[var(--ink-primary)] truncate">あなた</p>
@@ -648,7 +719,7 @@
         <div class="bg-white border border-blue-100 rounded-[22px] p-3 shadow-[0_4px_16px_rgba(37,99,235,0.06)]">
           <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <div class="flex flex-col items-center gap-1">
-              <button id="player-avatar-btn" type="button" title="タップしてキャラクターを変更" class="w-16 h-16 rounded-2xl bg-blue-50 border-2 border-blue-200 flex items-center justify-center overflow-hidden hover:border-blue-500 transition">
+              <button id="player-avatar-btn" type="button" title="タップしてキャラクターを変更" class="w-16 h-16 rounded-2xl bg-blue-50 border-[3px] border-blue-200 flex items-center justify-center overflow-hidden transition">
                 <img id="play-player-img" src="./detective.jpeg" alt="あなたのアイコン" class="w-full h-full object-cover select-none pointer-events-none" />
               </button>
               <button id="player-name-btn" type="button" title="タップして名前を変更（1回のみ）" class="text-xs font-extrabold text-[var(--ink-primary)] hover:underline underline-offset-2 truncate max-w-[110px]">あなた</button>
@@ -779,16 +850,17 @@
     const TIME_LIMIT_SEC = 10;
     const LOAD_DURATION_MS = 1400;
 
-    // 7段階ランク（ブロンズ〜レジェンド）
+    // 7段階ランク（ブロンズ〜レジェンド）＋フレーム＆バッジ配色
     const DOJO_RANKS = [
-      { id: 'bronze', name: 'ブロンズ', en: 'BRONZE', min: 0 },
-      { id: 'silver', name: 'シルバー', en: 'SILVER', min: 3 },
-      { id: 'gold', name: 'ゴールド', en: 'GOLD', min: 6 },
-      { id: 'platinum', name: 'プラチナ', en: 'PLATINUM', min: 12 },
-      { id: 'diamond', name: 'ダイヤ', en: 'DIAMOND', min: 22 },
-      { id: 'master', name: 'マスター', en: 'MASTER', min: 40 },
-      { id: 'legend', name: 'レジェンド', en: 'LEGEND', min: 75 },
+      { id: 'bronze', name: 'ブロンズ', en: 'BRONZE', min: 0, badgeClass: 'bg-amber-700 text-amber-50' },
+      { id: 'silver', name: 'シルバー', en: 'SILVER', min: 3, badgeClass: 'bg-slate-300 text-slate-900' },
+      { id: 'gold', name: 'ゴールド', en: 'GOLD', min: 6, badgeClass: 'bg-amber-400 text-slate-950' },
+      { id: 'platinum', name: 'プラチナ', en: 'PLATINUM', min: 12, badgeClass: 'bg-teal-400 text-slate-950' },
+      { id: 'diamond', name: 'ダイヤ', en: 'DIAMOND', min: 22, badgeClass: 'bg-sky-400 text-slate-950' },
+      { id: 'master', name: 'マスター', en: 'MASTER', min: 40, badgeClass: 'bg-purple-500 text-white' },
+      { id: 'legend', name: 'レジェンド', en: 'LEGEND', min: 75, badgeClass: 'bg-gradient-to-r from-amber-300 via-pink-400 to-indigo-400 text-slate-950 ring-1 ring-amber-200' },
     ];
+    const RANK_FRAME_CLASSES = DOJO_RANKS.map((r) => `rank-frame-${r.id}`);
 
     // Apex風シールドエンブレム（外部画像なし・インラインSVG）
     function getRankSvg(id, sizeClass = 'w-full h-full') {
@@ -1187,6 +1259,7 @@
       homeGemBtn: document.getElementById('home-gem-btn'), homeGemCount: document.getElementById('home-gem-count'),
       gemModal: document.getElementById('gem-modal'), closeGemBtn: document.getElementById('close-gem-btn'), gemModalCount: document.getElementById('gem-modal-count'),
       homeProfileBtn: document.getElementById('home-profile-btn'), homeAvatarBtn: document.getElementById('home-avatar-btn'),
+      homeLegendOverlay: document.getElementById('home-legend-overlay'),
       homePlayerImg: document.getElementById('home-player-img'), homeNameBtn: document.getElementById('home-name-btn'),
       homeLevelBadge: document.getElementById('home-level-badge'), statAccuracy: document.getElementById('stat-accuracy'),
       statMaxStreak: document.getElementById('stat-max-streak'), statTotalCorrect: document.getElementById('stat-total-correct'),
@@ -1293,6 +1366,24 @@
       dojoHumanVerified: false, isSpeaking: false,
     };
 
+    function applyRankFrameToUI(rankObj) {
+      const frameClass = `rank-frame-${rankObj.id}`;
+      [els.homeAvatarBtn, els.playerAvatarBtn, els.profileAvatarImg].forEach((el) => {
+        if (!el) return;
+        el.classList.remove(...RANK_FRAME_CLASSES);
+        el.classList.add(frameClass);
+      });
+      // レジェンド到達時のみ王冠＆翼＆クリスタル装飾を表示
+      if (els.homeLegendOverlay) {
+        els.homeLegendOverlay.classList.toggle('hidden', rankObj.id !== 'legend');
+      }
+      // ホーム画面「とりびあ道場」内の現在ランクバッジ配色も連動
+      if (els.homeDojoRank) {
+        els.homeDojoRank.className = `px-2.5 py-0.5 rounded-full text-[11px] font-black shadow-sm ${rankObj.badgeClass}`;
+        els.homeDojoRank.textContent = rankObj.name;
+      }
+    }
+
     function addGems(amount, reason = '') {
       if (!amount || amount <= 0) return;
       state.gems += amount;
@@ -1390,7 +1481,7 @@
       const lv = calcLevelFromStats(s);
       const dojoInfo = getDojoRankInfo(state.dojoBest);
       els.homeLevelBadge.textContent = `Lv.${lv.level}`;
-      els.homeDojoRank.textContent = dojoInfo.current.name;
+      applyRankFrameToUI(dojoInfo.current);
       els.homeGemCount.textContent = String(state.gems);
       els.gemModalCount.textContent = String(state.gems);
       els.profileLevelBadge.textContent = `Lv.${lv.level}`;
