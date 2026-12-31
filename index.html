@@ -9,15 +9,15 @@
   <meta name="apple-mobile-web-app-title" content="とりびあい" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#EFF6FF" />
-  <link rel="preload" as="image" href="./sei.PNG" />
+  <link rel="preload" as="image" href="./sei.PNG" fetchpriority="high" />
   <link rel="preload" as="image" href="./arms.png" />
   <link rel="preload" as="image" href="./check.png" />
   <link rel="preload" as="image" href="./amazed.png" />
   <link rel="preload" as="image" href="./happy.PNG" />
-  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
       --bg-canvas: #F5F7FC;
@@ -33,12 +33,15 @@
     * {
       -webkit-tap-highlight-color: transparent;
       touch-action: manipulation;
+      box-sizing: border-box;
     }
 
     html, body {
+      margin: 0;
+      padding: 0;
       background: linear-gradient(160deg, #E0ECFF 0%, #F7F5EE 55%, #EBF2FF 100%);
       color: var(--ink-primary);
-      font-family: 'Noto Sans JP', 'Inter', sans-serif;
+      font-family: 'Noto Sans JP', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
       overscroll-behavior-y: none;
       -webkit-text-size-adjust: 100%;
@@ -61,6 +64,13 @@
       box-shadow: 0 8px 20px rgba(245, 158, 11, 0.26);
     }
     .btn-secondary:hover { filter: brightness(1.05); }
+
+    .btn-dojo {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #312E81 100%);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.28);
+    }
+    .btn-dojo:hover { filter: brightness(1.08); }
 
     @keyframes seiBreath {
       0%, 100% { transform: translateY(0px); }
@@ -160,28 +170,29 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex items-center justify-center sm:p-4">
+<body class="min-h-screen flex items-center justify-center sm:p-4" style="min-height:100dvh;display:flex;align-items:center;justify-content:center;">
   <div
     id="app-frame"
     class="app-bg w-full max-w-[420px] h-[100dvh] sm:h-[min(820px,92dvh)] sm:rounded-[34px] sm:shadow-[0_24px_60px_rgba(37,99,235,0.16)] sm:border sm:border-white/90 flex flex-col relative overflow-hidden"
+    style="width:100%;max-width:420px;height:100dvh;position:relative;overflow:hidden;display:flex;flex-direction:column;"
   >
-    <!-- 起動画面 -->
-    <div id="splash-screen" class="app-bg absolute inset-0 z-50 flex flex-col items-center justify-center px-8 py-12 transition-opacity duration-500">
-      <div class="w-full flex flex-col items-center gap-8">
-        <div class="text-center space-y-1">
-          <p class="text-[10px] font-black tracking-[0.28em] text-amber-600">TRIVIA × AI</p>
-          <h1 class="text-[40px] font-black tracking-[0.06em] text-[var(--ink-primary)] leading-[1.3]">とりびあい</h1>
+    <!-- 起動画面（Tailwind読み込み前でも0msで即表示されるようにインラインスタイル併用） -->
+    <div id="splash-screen" class="app-bg absolute inset-0 z-50 flex flex-col items-center justify-center px-8 py-12 transition-opacity duration-300" style="position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 32px;background:linear-gradient(180deg,#EFF6FF 0%,#F8FAFC 45%,#FFFBEB 100%);">
+      <div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:28px;">
+        <div style="text-align:center;">
+          <p style="font-size:10px;font-weight:900;letter-spacing:0.28em;color:#D97706;margin:0 0 4px;">TRIVIA × AI</p>
+          <h1 style="font-size:40px;font-weight:900;letter-spacing:0.06em;color:#1E293B;line-height:1.3;margin:0;">とりびあい</h1>
         </div>
-        <div class="w-40 h-40 rounded-[32px] bg-white border-2 border-blue-200/80 shadow-[0_12px_32px_rgba(37,99,235,0.14)] flex items-center justify-center p-3 overflow-hidden">
-          <img id="splash-sei-img" src="./sei.PNG" alt="星（せい）" decoding="sync" fetchpriority="high" onload="this.classList.remove('opacity-0')" class="opacity-0 transition-opacity duration-300 w-full h-full object-contain select-none pointer-events-none sei-breath" />
+        <div style="width:160px;height:160px;border-radius:32px;background:#FFFFFF;border:2px solid rgba(191,219,254,0.8);box-shadow:0 12px 32px rgba(37,99,235,0.14);display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden;">
+          <img id="splash-sei-img" src="./sei.PNG" alt="星（せい）" decoding="sync" fetchpriority="high" class="w-full h-full object-contain select-none pointer-events-none sei-breath" style="width:100%;height:100%;object-fit:contain;" />
         </div>
-        <div class="w-full max-w-[260px] space-y-2.5 mt-1">
-          <div class="flex items-center justify-between px-0.5">
-            <span id="loading-label" class="text-xs font-extrabold tracking-[0.08em] text-blue-600 loading-pulse">now loading...</span>
-            <span id="loading-percent" class="text-xs font-mono font-bold text-indigo-700 tabular-nums">0%</span>
+        <div style="width:100%;max-width:260px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <span id="loading-label" class="text-xs font-extrabold tracking-[0.08em] text-blue-600 loading-pulse" style="font-size:12px;font-weight:800;color:#2563EB;">now loading...</span>
+            <span id="loading-percent" class="text-xs font-mono font-bold text-indigo-700 tabular-nums" style="font-size:12px;font-weight:700;color:#4338CA;">0%</span>
           </div>
-          <div class="w-full h-2.5 rounded-full bg-blue-100 overflow-hidden">
-            <div id="loading-bar" class="h-full w-0 bg-gradient-to-r from-blue-500 via-indigo-500 to-amber-400 transition-[width] duration-75 ease-linear rounded-full"></div>
+          <div style="width:100%;height:10px;border-radius:9999px;background:#DBEAFE;overflow:hidden;">
+            <div id="loading-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#3B82F6,#6366F1,#FBBF24);border-radius:9999px;transition:width 60ms linear;"></div>
           </div>
         </div>
       </div>
@@ -259,14 +270,14 @@
     </div>
 
     <!-- ホーム画面 -->
-    <div id="home-screen" class="app-bg hidden absolute inset-0 z-30 flex flex-col px-5 pt-5 pb-6 overflow-y-auto">
-      <div class="flex items-center justify-between gap-3 mb-3">
+    <div id="home-screen" class="app-bg hidden absolute inset-0 z-30 flex flex-col px-5 pt-4 pb-5 overflow-y-auto">
+      <div class="flex items-center justify-between gap-3 mb-2">
         <div class="flex items-center gap-2.5">
           <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-amber-500 shadow-[0_6px_16px_rgba(37,99,235,0.28)] flex items-center justify-center shrink-0">
             <span class="text-white text-lg font-black leading-none">★</span>
           </div>
           <div class="flex flex-col">
-            <span class="text-[24px] font-black tracking-[0.04em] text-[var(--ink-primary)] leading-[1.25] py-0.5">とりびあい</span>
+            <span class="text-[22px] font-black tracking-[0.04em] text-[var(--ink-primary)] leading-[1.2] py-0.5">とりびあい</span>
             <span class="text-[9.5px] font-extrabold tracking-[0.22em] text-blue-600 leading-none">TRIVIA × AI</span>
           </div>
         </div>
@@ -275,38 +286,37 @@
         </button>
       </div>
 
-      <div class="flex-1 flex flex-col items-center justify-center gap-3.5 -mt-2">
-        <div class="flex flex-col items-center gap-2.5">
-          <button id="home-avatar-btn" type="button" title="タップしてキャラクターを変更" class="w-36 h-36 rounded-[34px] bg-white border-[3px] border-blue-200 shadow-[0_14px_34px_rgba(37,99,235,0.16)] overflow-hidden p-1 hover:border-blue-500 active:scale-95 transition">
-            <img id="home-player-img" src="./detective.png" alt="プレイヤーアイコン" class="w-full h-full object-cover rounded-[28px] select-none pointer-events-none" />
+      <div class="flex-1 flex flex-col items-center justify-center gap-3">
+        <div class="flex flex-col items-center gap-2">
+          <button id="home-avatar-btn" type="button" title="タップしてキャラクターを変更" class="w-32 h-32 rounded-[30px] bg-white border-[3px] border-blue-200 shadow-[0_12px_28px_rgba(37,99,235,0.16)] overflow-hidden p-1 hover:border-blue-500 active:scale-95 transition">
+            <img id="home-player-img" src="./detective.jpeg" alt="プレイヤーアイコン" class="w-full h-full object-cover rounded-[24px] select-none pointer-events-none" />
           </button>
 
           <div class="flex items-center justify-center gap-2">
-            <button id="home-name-btn" type="button" title="タップして名前を変更（1回のみ）" class="text-[22px] font-black tracking-tight text-[var(--ink-primary)] hover:underline underline-offset-4">あなた</button>
+            <button id="home-name-btn" type="button" title="タップして名前を変更（1回のみ）" class="text-[21px] font-black tracking-tight text-[var(--ink-primary)] hover:underline underline-offset-4">あなた</button>
             <span id="home-level-badge" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-white text-[12px] font-black tracking-tight shadow-sm tabular-nums">Lv.1</span>
           </div>
         </div>
 
-        <div class="w-full grid grid-cols-3 gap-2.5">
-          <div class="bg-white border border-blue-100 rounded-[20px] py-3 px-2 text-center shadow-[0_4px_14px_rgba(37,99,235,0.06)]">
+        <div class="w-full grid grid-cols-3 gap-2">
+          <div class="bg-white border border-blue-100 rounded-[18px] py-2.5 px-2 text-center shadow-[0_4px_14px_rgba(37,99,235,0.06)]">
             <p class="text-[10px] font-bold text-blue-600">正答率</p>
-            <p id="stat-accuracy" class="text-[18px] font-black text-[var(--ink-primary)] tabular-nums mt-0.5">0%</p>
+            <p id="stat-accuracy" class="text-[17px] font-black text-[var(--ink-primary)] tabular-nums mt-0.5">0%</p>
           </div>
-          <div class="bg-white border border-amber-200/80 rounded-[20px] py-3 px-2 text-center shadow-[0_4px_14px_rgba(245,158,11,0.08)]">
+          <div class="bg-white border border-amber-200/80 rounded-[18px] py-2.5 px-2 text-center shadow-[0_4px_14px_rgba(245,158,11,0.08)]">
             <p class="text-[10px] font-bold text-amber-600">最高連続</p>
-            <p id="stat-max-streak" class="text-[18px] font-black text-[var(--ink-primary)] tabular-nums mt-0.5">0問</p>
+            <p id="stat-max-streak" class="text-[17px] font-black text-[var(--ink-primary)] tabular-nums mt-0.5">0問</p>
           </div>
-          <div class="bg-white border border-emerald-200/80 rounded-[20px] py-3 px-2 text-center shadow-[0_4px_14px_rgba(16,185,129,0.08)]">
+          <div class="bg-white border border-emerald-200/80 rounded-[18px] py-2.5 px-2 text-center shadow-[0_4px_14px_rgba(16,185,129,0.08)]">
             <p class="text-[10px] font-bold text-emerald-600">累計正解</p>
-            <p id="stat-total-correct" class="text-[18px] font-black text-[var(--ink-primary)] tabular-nums mt-0.5">0問</p>
+            <p id="stat-total-correct" class="text-[17px] font-black text-[var(--ink-primary)] tabular-nums mt-0.5">0問</p>
           </div>
         </div>
       </div>
 
-      <div class="w-full space-y-2.5 pt-3">
+      <div class="w-full space-y-2.5 pt-2.5">
         <div class="grid grid-cols-2 gap-2.5">
-          <button id="home-genre-play-btn" type="button" class="btn-secondary py-3 px-3 rounded-[22px] font-black text-[13.5px] tracking-wide active:scale-[0.98] transition flex flex-col items-center justify-center gap-1.5">
-            <!-- 分野別：4マス角丸グリッド -->
+          <button id="home-genre-play-btn" type="button" class="btn-secondary py-3 px-3 rounded-[20px] font-black text-[13.5px] tracking-wide active:scale-[0.98] transition flex flex-col items-center justify-center gap-1">
             <svg class="w-8 h-8 shrink-0 drop-shadow-sm" viewBox="0 0 40 40" fill="none">
               <rect x="4" y="4" width="14" height="14" rx="4" fill="currentColor" fill-opacity="0.28" stroke="currentColor" stroke-width="2.6" />
               <rect x="22" y="4" width="14" height="14" rx="4" stroke="currentColor" stroke-width="2.6" />
@@ -315,8 +325,7 @@
             </svg>
             <span>分野別10問</span>
           </button>
-          <button id="home-random-play-btn" type="button" class="btn-primary py-3 px-3 rounded-[22px] font-black text-[13.5px] tracking-wide active:scale-[0.98] transition flex flex-col items-center justify-center gap-1.5">
-            <!-- ランダム：オシャレな「？」バッジ -->
+          <button id="home-random-play-btn" type="button" class="btn-primary py-3 px-3 rounded-[20px] font-black text-[13.5px] tracking-wide active:scale-[0.98] transition flex flex-col items-center justify-center gap-1">
             <svg class="w-8 h-8 shrink-0 drop-shadow-sm" viewBox="0 0 40 40" fill="none">
               <circle cx="20" cy="20" r="16" fill="currentColor" fill-opacity="0.2" stroke="currentColor" stroke-width="2.6" />
               <path d="M15.4 15.2a4.6 4.6 0 1 1 6.6 4.2c-1.2.6-2 1.6-2 3v.6" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
@@ -325,69 +334,139 @@
             <span>ランダム10問</span>
           </button>
         </div>
+
+        <!-- とりびあ道場（大型ボタン） -->
+        <button id="home-dojo-btn" type="button" class="btn-dojo w-full py-3.5 px-4 rounded-[22px] active:scale-[0.98] transition flex items-center justify-between gap-3 border border-indigo-400/30">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-300 font-black text-lg shrink-0">道</div>
+            <div class="text-left">
+              <p class="text-[16px] font-black tracking-wide text-white leading-tight">とりびあ道場</p>
+              <p class="text-[10.5px] font-bold text-indigo-200 mt-0.5">連続正解で昇段・人間限定サバイバル</p>
+            </div>
+          </div>
+          <span id="home-dojo-rank" class="px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-[11px] font-black shrink-0">入門</span>
+        </button>
+
         <div class="grid grid-cols-2 gap-2.5">
-          <button id="home-ranking-btn" type="button" class="py-3 rounded-[18px] font-extrabold text-xs bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 active:scale-[0.98] transition">ランキング</button>
-          <button id="home-friend-btn" type="button" class="py-3 rounded-[18px] font-extrabold text-xs bg-white border border-emerald-200 text-emerald-700 hover:bg-emerald-50 active:scale-[0.98] transition">フレンド</button>
+          <button id="home-ranking-btn" type="button" class="py-2.5 rounded-[16px] font-extrabold text-xs bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 active:scale-[0.98] transition">ランキング</button>
+          <button id="home-friend-btn" type="button" class="py-2.5 rounded-[16px] font-extrabold text-xs bg-white border border-emerald-200 text-emerald-700 hover:bg-emerald-50 active:scale-[0.98] transition">フレンド</button>
         </div>
       </div>
     </div>
 
-    <!-- 分野選択モーダル -->
-    <div id="genre-modal" class="fixed inset-0 z-50 hidden flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px]">
-      <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-4 shadow-2xl">
-        <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
+    <!-- とりびあ道場画面（別画面） -->
+    <div id="dojo-screen" class="app-bg hidden absolute inset-0 z-30 flex flex-col px-5 pt-4 pb-6 overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <button id="dojo-back-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-extrabold text-slate-700 active:scale-95 transition">← ホーム</button>
+        <span class="text-base font-black text-[var(--ink-primary)]">とりびあ道場</span>
+        <span class="w-16"></span>
+      </div>
+
+      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white rounded-[26px] p-5 shadow-xl space-y-3 mb-4">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold text-amber-300 tracking-wider">現在の段位</span>
+          <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white/10 text-indigo-200">連続正解サバイバル</span>
+        </div>
+        <div class="flex items-end justify-between">
+          <div>
+            <p id="dojo-current-rank" class="text-3xl font-black text-amber-300 tracking-tight">入門</p>
+            <p id="dojo-next-rank" class="text-[11px] text-slate-300 mt-1">次の段位「3級」まで：連続3問正解</p>
+          </div>
+          <div class="text-right">
+            <p class="text-[10px] text-slate-400">道場最高記録</p>
+            <p id="dojo-best-streak" class="text-2xl font-black tabular-nums text-white">0問</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 人間確認（簡易アンチAI・ボットゲート） -->
+      <div class="bg-white border border-blue-100 rounded-[24px] p-4 shadow-sm space-y-3 mb-4">
+        <div class="flex items-center justify-between">
+          <p class="text-xs font-black text-[var(--ink-primary)]">人間限定チャレンジ認証</p>
+          <span id="dojo-human-status" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">未認証</span>
+        </div>
+        <p class="text-[11px] text-[var(--ink-muted)] leading-relaxed">
+          AI・自動化ツールの使用を防ぐため、下のボタンから <strong class="text-blue-700">「★」</strong> をタップして挑戦を開始してね。
+        </p>
+        <div id="dojo-captcha-grid" class="grid grid-cols-4 gap-2"></div>
+        <button id="dojo-start-btn" type="button" disabled class="btn-dojo w-full py-3.5 rounded-2xl font-black text-sm opacity-45 cursor-not-allowed transition">
+          認証して道場に挑戦する
+        </button>
+      </div>
+
+      <div class="bg-white border border-blue-100 rounded-[22px] p-4 space-y-2">
+        <p class="text-xs font-black text-[var(--ink-primary)]">段位一覧（仮置き）</p>
+        <div id="dojo-rank-table" class="grid grid-cols-2 gap-1.5 text-[11px]"></div>
+      </div>
+    </div>
+
+    <!-- ランキング画面（別画面） -->
+    <div id="ranking-screen" class="app-bg hidden absolute inset-0 z-30 flex flex-col px-5 pt-4 pb-6 overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <button id="ranking-back-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-extrabold text-slate-700 active:scale-95 transition">← ホーム</button>
+        <span class="text-base font-black text-[var(--ink-primary)]">ランキング</span>
+        <button id="ranking-info-btn" type="button" title="スコアの詳細" class="w-8 h-8 rounded-full bg-white border border-blue-200 text-blue-700 text-sm font-black shadow-sm active:scale-95 transition flex items-center justify-center">?</button>
+      </div>
+
+      <div id="ranking-formula-box" class="hidden mb-3 p-3.5 rounded-2xl bg-white border border-blue-200 shadow-sm text-[11.5px] text-slate-700 space-y-1">
+        <p class="font-black text-blue-700">スコア計算の詳細</p>
+        <p class="font-bold">スコア ＝ 問題数 × 正答率 × (1 + 最高連続 × 0.05) × 10</p>
+        <p class="text-[10.5px] text-[var(--ink-muted)]">たくさん解いて正答率と連続正解数を伸ばすほど高スコアになります。</p>
+      </div>
+
+      <div class="bg-white border border-blue-100 rounded-[22px] p-3 mb-3 flex items-center justify-between text-xs">
+        <span class="font-bold text-[var(--ink-muted)]">あなたの現在スコア（仮）</span>
+        <span id="ranking-my-score" class="text-base font-black text-blue-700 tabular-nums">0 pt</span>
+      </div>
+
+      <div id="ranking-list" class="space-y-2 text-xs"></div>
+    </div>
+
+    <!-- フレンド画面（別画面） -->
+    <div id="friend-screen" class="app-bg hidden absolute inset-0 z-30 flex flex-col px-5 pt-4 pb-6 overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <button id="friend-back-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-extrabold text-slate-700 active:scale-95 transition">← ホーム</button>
+        <span class="text-base font-black text-[var(--ink-primary)]">フレンド</span>
+        <span class="w-16"></span>
+      </div>
+
+      <div class="space-y-4">
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[10px] font-bold text-emerald-700">あなたのプレイヤーID</p>
+            <p id="friend-my-id" class="text-sm font-mono font-black text-emerald-900 tracking-wider">TRB-0000</p>
+          </div>
+          <button id="friend-copy-id-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-300 text-[11px] font-extrabold text-emerald-700 active:scale-95 transition">コピー</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <input id="friend-id-input" type="text" maxlength="12" placeholder="例：TRB-1234" class="flex-1 rounded-2xl border-2 border-slate-200 bg-white px-3.5 py-2.5 text-[14px] font-mono font-bold uppercase text-[var(--ink-primary)] focus:outline-none focus:border-emerald-500 transition" />
+          <button id="friend-add-btn" type="button" class="px-4 py-2.5 rounded-2xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 active:scale-95 transition shrink-0">追加</button>
+        </div>
+
+        <div class="space-y-1.5">
+          <p class="text-[11px] font-bold text-[var(--ink-muted)] px-1">フレンド一覧（仮置き）</p>
+          <div id="friend-list" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 分野選択モーダル（少し上に配置＋準備中枠を追加） -->
+    <div id="genre-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center bg-slate-900/40 backdrop-blur-[2px] px-4 pb-12">
+      <div class="sheet-up w-full max-w-[390px] bg-white rounded-[28px] p-5 space-y-4 shadow-2xl max-h-[82dvh] overflow-y-auto">
         <div class="flex items-center justify-between">
           <h3 class="text-base font-extrabold text-[var(--ink-primary)]">分野を選んで10問チャレンジ</h3>
           <button id="close-genre-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
         </div>
         <div id="genre-grid" class="grid grid-cols-2 gap-2.5"></div>
-      </div>
-    </div>
-
-    <!-- ランキングモーダル（問題数×正答率＋最高連続傾斜） -->
-    <div id="ranking-modal" class="fixed inset-0 z-50 hidden flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px]">
-      <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-3 shadow-2xl max-h-[82dvh] overflow-y-auto">
-        <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">ランキング</h3>
-          <button id="close-ranking-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
-        </div>
-        <p class="text-[10.5px] font-bold text-[var(--ink-muted)] bg-blue-50/70 border border-blue-100 rounded-xl px-3 py-2 text-center">
-          スコア ＝ 問題数 × 正答率 × (1 + 最高連続 × 0.05) × 10
-        </p>
-        <div id="ranking-list" class="space-y-2 text-xs"></div>
-      </div>
-    </div>
-
-    <!-- フレンドモーダル -->
-    <div id="friend-modal" class="fixed inset-0 z-50 hidden flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px]">
-      <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-4 shadow-2xl max-h-[82dvh] overflow-y-auto">
-        <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
-        <div class="flex items-center justify-between">
-          <h3 class="text-base font-extrabold text-[var(--ink-primary)]">フレンド</h3>
-          <button id="close-friend-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
-        </div>
-
-        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-between gap-2">
-          <div>
-            <p class="text-[10px] font-bold text-emerald-700">あなたのプレイヤーID</p>
-            <p id="friend-my-id" class="text-sm font-mono font-black text-emerald-900 tracking-wider">TRB-0000</p>
+        <div class="pt-1 border-t border-slate-100 space-y-2">
+          <p class="text-[11px] font-bold text-[var(--ink-muted)]">今後追加予定の分野</p>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="py-3 px-3 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-[11px] font-bold text-slate-400">スポーツ（準備中）</div>
+            <div class="py-3 px-3 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-[11px] font-bold text-slate-400">地理・世界（準備中）</div>
+            <div class="py-3 px-3 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-[11px] font-bold text-slate-400">音楽・芸術（準備中）</div>
+            <div class="py-3 px-3 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center text-[11px] font-bold text-slate-400">IT・AI（準備中）</div>
           </div>
-          <button id="friend-copy-id-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-emerald-300 text-[11px] font-extrabold text-emerald-700 active:scale-95 transition">
-            コピー
-          </button>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <input id="friend-id-input" type="text" maxlength="12" placeholder="例：TRB-1234" class="flex-1 rounded-2xl border-2 border-slate-200 bg-slate-50 px-3.5 py-2.5 text-[14px] font-mono font-bold uppercase text-[var(--ink-primary)] focus:outline-none focus:border-emerald-500 focus:bg-white transition" />
-          <button id="friend-add-btn" type="button" class="px-4 py-2.5 rounded-2xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 active:scale-95 transition shrink-0">
-            追加
-          </button>
-        </div>
-
-        <div class="space-y-1.5">
-          <p class="text-[11px] font-bold text-[var(--ink-muted)] px-1">フレンド一覧</p>
-          <div id="friend-list" class="space-y-2 text-xs"></div>
         </div>
       </div>
     </div>
@@ -401,7 +480,7 @@
           <button id="close-profile-btn" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-sm font-bold">✕</button>
         </div>
         <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-blue-50/70 border border-blue-100">
-          <img id="profile-avatar-img" src="./detective.png" alt="アイコン" class="w-14 h-14 rounded-2xl object-cover border-2 border-white shadow-sm bg-white" />
+          <img id="profile-avatar-img" src="./detective.jpeg" alt="アイコン" class="w-14 h-14 rounded-2xl object-cover border-2 border-white shadow-sm bg-white" />
           <div class="min-w-0 flex-1">
             <div class="flex items-center gap-2">
               <p id="profile-name" class="text-base font-black text-[var(--ink-primary)] truncate">あなた</p>
@@ -435,7 +514,13 @@
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span id="question-ordinal" class="text-[17px] font-black tracking-tight text-[var(--ink-primary)]">1問目</span>
-          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700">とりびあい</span>
+          <button id="header-home-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-[11px] font-extrabold text-slate-700 active:scale-95 transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5 12 3l9 7.5" />
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5" />
+            </svg>
+            <span>ホーム</span>
+          </button>
         </div>
         <div class="px-4 py-1.5 rounded-full bg-white border-2 border-blue-200 shadow-[0_2px_10px_rgba(37,99,235,0.1)] text-[14px] font-black text-blue-700 tabular-nums tracking-tight">
           残り <span id="timer-sec" class="text-[16px]">10</span>秒
@@ -459,7 +544,7 @@
           <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
             <div class="flex flex-col items-center gap-1">
               <button id="player-avatar-btn" type="button" title="タップしてキャラクターを変更" class="w-16 h-16 rounded-2xl bg-blue-50 border-2 border-blue-200 flex items-center justify-center overflow-hidden hover:border-blue-500 transition">
-                <img id="play-player-img" src="./detective.png" alt="あなたのアイコン" class="w-full h-full object-cover select-none pointer-events-none" />
+                <img id="play-player-img" src="./detective.jpeg" alt="あなたのアイコン" class="w-full h-full object-cover select-none pointer-events-none" />
               </button>
               <button id="player-name-btn" type="button" title="タップして名前を変更（1回のみ）" class="text-xs font-extrabold text-[var(--ink-primary)] hover:underline underline-offset-2 truncate max-w-[110px]">あなた</button>
             </div>
@@ -513,15 +598,26 @@
 
       <!-- リザルト画面 -->
       <section id="result-view" class="hidden space-y-2.5">
-        <div id="result-card" class="bg-white border-2 border-blue-200 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(37,99,235,0.08)] space-y-2">
+        <div id="result-card" class="bg-white border-2 border-blue-200 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(37,99,235,0.08)] space-y-2.5">
           <div id="result-img-box" class="w-24 h-24 mx-auto rounded-[20px] bg-blue-50 border border-blue-200 flex items-center justify-center p-1.5 overflow-hidden">
             <img id="result-sei-img" src="./sei.PNG" alt="星（せい）" decoding="sync" fetchpriority="high" class="w-full h-full object-contain select-none pointer-events-none sei-breath" />
           </div>
           <div id="result-score" class="text-[34px] font-black leading-none text-blue-700 tabular-nums">0 / 5</div>
-          <div><span id="result-message" class="inline-flex items-center px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[13px] font-extrabold text-blue-800"></span></div>
+
+          <!-- 連続記録（黒文字）＋右にiPhone風共有ボタン -->
+          <div class="flex items-center justify-center gap-2">
+            <span id="result-message" class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-[13px] font-black text-slate-900"></span>
+            <button id="result-share-image-btn" type="button" aria-label="結果を画像でシェア" title="結果を画像でシェア" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-800 flex items-center justify-center active:scale-95 transition shrink-0">
+              <svg class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v12" />
+                <path d="m7.5 7.5 4.5-4.5 4.5 4.5" />
+                <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
+              </svg>
+            </button>
+          </div>
+
           <div class="pt-1 space-y-1.5">
             <button id="restart-btn" type="button" class="btn-primary w-full py-2.5 rounded-2xl font-extrabold text-sm active:scale-[0.99] transition">もう一度遊ぶ</button>
-            <button id="result-share-image-btn" type="button" class="w-full py-2.5 rounded-2xl font-extrabold text-xs bg-amber-50 border border-amber-300 text-amber-800 hover:bg-amber-100 active:scale-[0.99] transition">結果を画像でシェア</button>
             <button id="result-home-btn" type="button" class="hidden w-full py-2 rounded-2xl font-extrabold text-xs bg-white border border-blue-200 text-blue-700 hover:bg-blue-50 active:scale-[0.99] transition">ホームに戻る</button>
           </div>
         </div>
@@ -571,11 +667,37 @@
     const PLAYER_AVATAR_KEY = 'toribiai_player_avatar_v1';
     const INTRO_DONE_KEY = 'toribiai_intro_done_v1';
     const STATS_KEY = 'toribiai_stats_v1';
+    const DOJO_BEST_KEY = 'toribiai_dojo_best_v1';
     const RECENT_IDS_KEY = 'toribiai_recent_ids_v1';
     const INTRO_ROUND_SIZE = 5;
     const STANDARD_ROUND_SIZE = 10;
     const TIME_LIMIT_SEC = 10;
-    const LOAD_DURATION_MS = 2200;
+    const LOAD_DURATION_MS = 1400;
+
+    const DOJO_RANKS = [
+      { name: '入門', min: 0 },
+      { name: '3級', min: 3 },
+      { name: '2級', min: 6 },
+      { name: '1級', min: 10 },
+      { name: '初段', min: 15 },
+      { name: '二段', min: 22 },
+      { name: '三段', min: 30 },
+      { name: '師範', min: 40 },
+      { name: '名人', min: 55 },
+      { name: '皆伝', min: 75 },
+    ];
+
+    function getDojoRankInfo(bestStreak) {
+      let current = DOJO_RANKS[0];
+      let next = DOJO_RANKS[1];
+      for (let i = 0; i < DOJO_RANKS.length; i += 1) {
+        if (bestStreak >= DOJO_RANKS[i].min) {
+          current = DOJO_RANKS[i];
+          next = DOJO_RANKS[i + 1] || null;
+        }
+      }
+      return { current, next };
+    }
 
     function calcRankingScore(totalQ, totalCorrect, maxStreak) {
       if (!totalQ || totalQ <= 0) return 0;
@@ -584,7 +706,9 @@
       return Math.round(totalQ * accuracy * streakMultiplier * 10);
     }
 
+    // 効果音＆リザルトBGMエンジン（Web Audio API）
     let audioCtx = null;
+    let bgmTimerId = null;
     function getAudioCtx() {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return null;
@@ -634,6 +758,55 @@
         osc.stop(now + start + dur + 0.02);
       });
     }
+    function stopResultBgm() {
+      if (bgmTimerId) {
+        clearInterval(bgmTimerId);
+        bgmTimerId = null;
+      }
+    }
+    function startResultBgm() {
+      stopResultBgm();
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      // 明るく心地よいリザルトBGMループ（Cメジャー進行）
+      const melody = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.0, 783.99];
+      const bass = [261.63, 261.63, 220.0, 220.0, 174.61, 174.61, 196.0, 196.0];
+      let step = 0;
+      const playStep = () => {
+        if (!audioCtx || audioCtx.state === 'suspended') return;
+        const now = audioCtx.currentTime;
+        const idx = step % melody.length;
+        // メロディ
+        const osc1 = audioCtx.createOscillator();
+        const g1 = audioCtx.createGain();
+        osc1.type = 'triangle';
+        osc1.frequency.setValueAtTime(melody[idx], now);
+        g1.gain.setValueAtTime(0.001, now);
+        g1.gain.exponentialRampToValueAtTime(0.07, now + 0.02);
+        g1.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
+        osc1.connect(g1);
+        g1.connect(audioCtx.destination);
+        osc1.start(now);
+        osc1.stop(now + 0.36);
+
+        // ベース
+        const osc2 = audioCtx.createOscillator();
+        const g2 = audioCtx.createGain();
+        osc2.type = 'sine';
+        osc2.frequency.setValueAtTime(bass[idx], now);
+        g2.gain.setValueAtTime(0.001, now);
+        g2.gain.exponentialRampToValueAtTime(0.045, now + 0.02);
+        g2.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
+        osc2.connect(g2);
+        g2.connect(audioCtx.destination);
+        osc2.start(now);
+        osc2.stop(now + 0.38);
+
+        step += 1;
+      };
+      playStep();
+      bgmTimerId = setInterval(playStep, 380);
+    }
 
     function loadOrCreatePlayerId() {
       try {
@@ -647,6 +820,13 @@
       }
     }
 
+    function loadDojoBest() {
+      try { return Number(localStorage.getItem(DOJO_BEST_KEY)) || 0; } catch (_) { return 0; }
+    }
+    function saveDojoBest(val) {
+      try { localStorage.setItem(DOJO_BEST_KEY, String(val)); } catch (_) {}
+    }
+
     function loadFriends() {
       try {
         const raw = localStorage.getItem(FRIENDS_KEY);
@@ -654,8 +834,8 @@
         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
       } catch (_) {}
       return [
-        { id: 'TRB-1024', name: '雑学マスター（例）', status: 'オンライン' },
-        { id: 'TRB-2048', name: '星読みびと（例）', status: 'オフライン' },
+        { id: 'TRB-1024', name: '雑学マスター（仮）', status: 'オンライン' },
+        { id: 'TRB-2048', name: '星読みびと（仮）', status: 'オフライン' },
       ];
     }
     function saveFriends(list) {
@@ -679,12 +859,12 @@
 
     const GENRE_LIST = ['科学・宇宙', '歴史・偉人', '食べ物・日常', '言葉・ことわざ', '生き物', 'エンタメ'];
     const AVATAR_LIST = [
-      { id: 'detective', label: '探偵', src: './detective.png' },
-      { id: 'sleepy', label: '猫耳パーカー', src: './sleepy.png' },
-      { id: 'star', label: '星サングラス', src: './star.png' },
-      { id: 'astrologer', label: '星と月', src: './astrologer.png' },
-      { id: 'scientist', label: '科学者', src: './scientist.png' },
-      { id: 'kitsune', label: '狐面', src: './kitsune.png' },
+      { id: 'detective', label: '探偵', src: './detective.jpeg' },
+      { id: 'sleepy', label: '猫耳パーカー', src: './sleepy.jpeg' },
+      { id: 'star', label: '星サングラス', src: './star.jpeg' },
+      { id: 'astrologer', label: '星と月', src: './astrologer.jpeg' },
+      { id: 'scientist', label: '科学者', src: './scientist.jpeg' },
+      { id: 'kitsune', label: '狐面', src: './kitsune.jpeg' },
     ];
 
     const PRELOAD_IMAGES = ['./sei.PNG', './arms.png', './check.png', './amazed.png', './happy.PNG', ...AVATAR_LIST.map((a) => a.src)];
@@ -697,7 +877,7 @@
         imageCache[src] = img;
       });
     }
-    preloadAllImages();
+    setTimeout(preloadAllImages, 0);
 
     let TUTORIAL_DB = [
       { id: 'T001', genre: '科学・宇宙', level: 1, statement: '金星は地球と同じ向きではなく、逆向きに自転している。', isTrue: true, explanation: '金星は公転向きと逆の時計回り（東から西）に自転している。' },
@@ -835,18 +1015,27 @@
       homeLevelBadge: document.getElementById('home-level-badge'), statAccuracy: document.getElementById('stat-accuracy'),
       statMaxStreak: document.getElementById('stat-max-streak'), statTotalCorrect: document.getElementById('stat-total-correct'),
       homeGenrePlayBtn: document.getElementById('home-genre-play-btn'), homeRandomPlayBtn: document.getElementById('home-random-play-btn'),
+      homeDojoBtn: document.getElementById('home-dojo-btn'), homeDojoRank: document.getElementById('home-dojo-rank'),
       homeRankingBtn: document.getElementById('home-ranking-btn'), homeFriendBtn: document.getElementById('home-friend-btn'),
-      genreModal: document.getElementById('genre-modal'), closeGenreBtn: document.getElementById('close-genre-btn'), genreGrid: document.getElementById('genre-grid'),
-      rankingModal: document.getElementById('ranking-modal'), closeRankingBtn: document.getElementById('close-ranking-btn'), rankingList: document.getElementById('ranking-list'),
-      friendModal: document.getElementById('friend-modal'), closeFriendBtn: document.getElementById('close-friend-btn'),
+      dojoScreen: document.getElementById('dojo-screen'), dojoBackBtn: document.getElementById('dojo-back-btn'),
+      dojoCurrentRank: document.getElementById('dojo-current-rank'), dojoNextRank: document.getElementById('dojo-next-rank'),
+      dojoBestStreak: document.getElementById('dojo-best-streak'), dojoHumanStatus: document.getElementById('dojo-human-status'),
+      dojoCaptchaGrid: document.getElementById('dojo-captcha-grid'), dojoStartBtn: document.getElementById('dojo-start-btn'),
+      dojoRankTable: document.getElementById('dojo-rank-table'),
+      rankingScreen: document.getElementById('ranking-screen'), rankingBackBtn: document.getElementById('ranking-back-btn'),
+      rankingInfoBtn: document.getElementById('ranking-info-btn'), rankingFormulaBox: document.getElementById('ranking-formula-box'),
+      rankingMyScore: document.getElementById('ranking-my-score'), rankingList: document.getElementById('ranking-list'),
+      friendScreen: document.getElementById('friend-screen'), friendBackBtn: document.getElementById('friend-back-btn'),
       friendMyId: document.getElementById('friend-my-id'), friendCopyIdBtn: document.getElementById('friend-copy-id-btn'),
       friendIdInput: document.getElementById('friend-id-input'), friendAddBtn: document.getElementById('friend-add-btn'), friendList: document.getElementById('friend-list'),
+      genreModal: document.getElementById('genre-modal'), closeGenreBtn: document.getElementById('close-genre-btn'), genreGrid: document.getElementById('genre-grid'),
       profileModal: document.getElementById('profile-modal'), closeProfileBtn: document.getElementById('close-profile-btn'),
       profileAvatarImg: document.getElementById('profile-avatar-img'), profileName: document.getElementById('profile-name'),
       profileLevelBadge: document.getElementById('profile-level-badge'), profileXpText: document.getElementById('profile-xp-text'),
       profileIdCopyBtn: document.getElementById('profile-id-copy-btn'), profileMyId: document.getElementById('profile-my-id'),
       profileGames: document.getElementById('profile-games'), profileTotalQ: document.getElementById('profile-total-q'),
       profileEditNameBtn: document.getElementById('profile-edit-name-btn'), profileEditAvatarBtn: document.getElementById('profile-edit-avatar-btn'),
+      headerHomeBtn: document.getElementById('header-home-btn'),
       playerAvatarBtn: document.getElementById('player-avatar-btn'), playPlayerImg: document.getElementById('play-player-img'), playerNameBtn: document.getElementById('player-name-btn'),
       loadingLabel: document.getElementById('loading-label'), loadingPercent: document.getElementById('loading-percent'), loadingBar: document.getElementById('loading-bar'),
       ordinal: document.getElementById('question-ordinal'), timerSec: document.getElementById('timer-sec'), timerBar: document.getElementById('timer-bar'),
@@ -868,8 +1057,25 @@
       toast: document.getElementById('toast'),
     };
 
-    function showGameShell() { els.homeScreen.classList.add('hidden'); els.appHeader.classList.remove('hidden'); els.appMain.classList.remove('hidden'); }
-    function hideGameShell() { els.appHeader.classList.add('hidden'); els.appMain.classList.add('hidden'); }
+    function hideAllSubScreens() {
+      els.homeScreen.classList.add('hidden');
+      els.dojoScreen.classList.add('hidden');
+      els.rankingScreen.classList.add('hidden');
+      els.friendScreen.classList.add('hidden');
+      els.introScreen.classList.add('hidden');
+      els.nameSetupScreen.classList.add('hidden');
+      els.avatarSetupScreen.classList.add('hidden');
+    }
+
+    function showGameShell() {
+      hideAllSubScreens();
+      els.appHeader.classList.remove('hidden');
+      els.appMain.classList.remove('hidden');
+    }
+    function hideGameShell() {
+      els.appHeader.classList.add('hidden');
+      els.appMain.classList.add('hidden');
+    }
 
     function loadPlayerName() { try { return (localStorage.getItem(PLAYER_NAME_KEY) || '').trim(); } catch (_) { return ''; } }
     function savePlayerName(name) { const c = String(name || '').trim().slice(0, 12); try { if (c) localStorage.setItem(PLAYER_NAME_KEY, c); } catch (_) {} return c; }
@@ -896,8 +1102,10 @@
       fbReason: null, fbLogs: loadStoredLogs(), playerId: loadOrCreatePlayerId(), friends: loadFriends(),
       playerName: loadPlayerName(), nameChangedOnce: loadNameChangedFlag(),
       avatarId: loadPlayerAvatarId(), pendingAvatarId: loadPlayerAvatarId() || AVATAR_LIST[0].id,
-      introDone: loadIntroDoneFlag(), stats: loadStats(), isRenaming: false, isChangingAvatar: false,
-      returnTarget: 'game', currentGenreFilter: null, currentRoundSize: INTRO_ROUND_SIZE, isSpeaking: false,
+      introDone: loadIntroDoneFlag(), stats: loadStats(), dojoBest: loadDojoBest(),
+      isRenaming: false, isChangingAvatar: false, returnTarget: 'game',
+      currentGenreFilter: null, currentRoundSize: INTRO_ROUND_SIZE, isDojoMode: false,
+      dojoHumanVerified: false, isSpeaking: false,
     };
 
     function renderFriendList() {
@@ -911,13 +1119,13 @@
       state.friends.forEach((f) => {
         const isOnline = f.status === 'オンライン';
         const row = document.createElement('div');
-        row.className = 'p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2';
+        row.className = 'p-3.5 rounded-2xl bg-white border border-slate-200 flex items-center justify-between gap-2 shadow-sm';
         row.innerHTML = `
           <div class="min-w-0">
             <p class="font-bold text-[var(--ink-primary)] truncate">${f.name}</p>
             <p class="text-[10px] font-mono text-[var(--ink-muted)]">${f.id}</p>
           </div>
-          <span class="shrink-0 px-2.5 py-0.5 rounded-full font-bold ${isOnline ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-600'}">${f.status}</span>
+          <span class="shrink-0 px-2.5 py-0.5 rounded-full font-bold ${isOnline ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-600'}">${f.status}</span>
         `;
         els.friendList.appendChild(row);
       });
@@ -980,7 +1188,9 @@
       const s = state.stats;
       const acc = s.totalQ > 0 ? Math.round((s.totalCorrect / s.totalQ) * 100) : 0;
       const lv = calcLevelFromStats(s);
+      const dojoInfo = getDojoRankInfo(state.dojoBest);
       els.homeLevelBadge.textContent = `Lv.${lv.level}`;
+      els.homeDojoRank.textContent = dojoInfo.current.name;
       els.profileLevelBadge.textContent = `Lv.${lv.level}`;
       els.profileXpText.textContent = `次のレベルまであと ${lv.toNext} XP`;
       els.statAccuracy.textContent = `${acc}%`;
@@ -1007,70 +1217,105 @@
     }
 
     function openHomeScreen() {
-      stopTimers(); stopIntroVoice(); hideGameShell();
-      els.introScreen.classList.add('hidden'); els.nameSetupScreen.classList.add('hidden'); els.avatarSetupScreen.classList.add('hidden');
+      stopTimers(); stopIntroVoice(); stopResultBgm(); hideGameShell(); hideAllSubScreens();
       applyPlayerNameToUI(state.playerName); applyPlayerAvatarToUI(state.avatarId); updateStatsUI();
       els.homeScreen.classList.remove('hidden'); syncExternalDB(false);
     }
 
     function openIntroScreen() {
-      stopTimers(); hideGameShell(); els.homeScreen.classList.add('hidden');
+      stopTimers(); stopResultBgm(); hideGameShell(); hideAllSubScreens();
       els.introSeiImg.onerror = () => { els.introSeiImg.onerror = null; els.introSeiImg.src = './sei.PNG'; };
       els.introSeiImg.src = './arms.png'; els.introScreen.classList.remove('hidden');
       if (els.voiceAutoToggle.checked) playIntroVoice();
     }
 
-    els.startIntroBtn.addEventListener('click', () => { stopIntroVoice(); els.introScreen.classList.add('hidden'); startTutorialRound(); });
-    els.homeRandomPlayBtn.addEventListener('click', () => { getAudioCtx(); els.homeScreen.classList.add('hidden'); startNewRound(STANDARD_ROUND_SIZE, null); });
-    els.homeGenrePlayBtn.addEventListener('click', () => {
-      getAudioCtx();
-      els.genreGrid.innerHTML = '';
-      GENRE_LIST.forEach((genre) => {
-        const btn = document.createElement('button'); btn.type = 'button';
-        btn.className = 'py-3.5 px-3 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs font-extrabold text-amber-800 hover:bg-amber-100 active:scale-[0.98] transition';
-        btn.textContent = genre;
-        btn.addEventListener('click', () => { els.genreModal.classList.add('hidden'); els.homeScreen.classList.add('hidden'); startNewRound(STANDARD_ROUND_SIZE, genre); });
-        els.genreGrid.appendChild(btn);
-      });
-      els.genreModal.classList.remove('hidden');
-    });
-    els.closeGenreBtn.addEventListener('click', () => els.genreModal.classList.add('hidden'));
-    els.genreModal.addEventListener('click', (e) => { if (e.target === els.genreModal) els.genreModal.classList.add('hidden'); });
+    // とりびあ道場画面
+    function renderDojoScreen() {
+      const info = getDojoRankInfo(state.dojoBest);
+      els.dojoCurrentRank.textContent = info.current.name;
+      els.dojoBestStreak.textContent = `${state.dojoBest}問`;
+      els.dojoNextRank.textContent = info.next
+        ? `次の段位「${info.next.name}」まで：連続${info.next.min}問正解`
+        : '最高段位に到達しています！';
 
-    els.homeRankingBtn.addEventListener('click', () => {
+      // 人間認証（簡易アンチボット）
+      state.dojoHumanVerified = false;
+      els.dojoHumanStatus.textContent = '未認証';
+      els.dojoHumanStatus.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+      els.dojoStartBtn.disabled = true;
+      els.dojoStartBtn.classList.add('opacity-45', 'cursor-not-allowed');
+      els.dojoStartBtn.textContent = '認証して道場に挑戦する';
+
+      const symbols = shuffleArray(['★', '●', '▲', '■']);
+      const openedAt = Date.now();
+      els.dojoCaptchaGrid.innerHTML = '';
+      symbols.forEach((sym) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'py-3 rounded-2xl bg-slate-50 border border-slate-200 text-lg font-black text-slate-700 hover:bg-blue-50 active:scale-95 transition';
+        b.textContent = sym;
+        b.addEventListener('click', (ev) => {
+          const elapsed = Date.now() - openedAt;
+          if (navigator.webdriver || !ev.isTrusted || elapsed < 180) {
+            showToast('自動操作が検出されました');
+            return;
+          }
+          if (sym === '★') {
+            state.dojoHumanVerified = true;
+            els.dojoHumanStatus.textContent = '認証OK';
+            els.dojoHumanStatus.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+            els.dojoStartBtn.disabled = false;
+            els.dojoStartBtn.classList.remove('opacity-45', 'cursor-not-allowed');
+            els.dojoStartBtn.textContent = 'とりびあ道場に挑戦する！';
+            showToast('人間認証クリア！挑戦できます');
+          } else {
+            showToast('「★」をタップしてね');
+          }
+        });
+        els.dojoCaptchaGrid.appendChild(b);
+      });
+
+      els.dojoRankTable.innerHTML = '';
+      DOJO_RANKS.forEach((r) => {
+        const reached = state.dojoBest >= r.min;
+        const item = document.createElement('div');
+        item.className = `px-3 py-1.5 rounded-xl border flex items-center justify-between ${reached ? 'bg-amber-50 border-amber-200 text-amber-900 font-extrabold' : 'bg-slate-50 border-slate-200 text-slate-500 font-bold'}`;
+        item.innerHTML = `<span>${r.name}</span><span class="tabular-nums">${r.min}連続〜</span>`;
+        els.dojoRankTable.appendChild(item);
+      });
+    }
+
+    function openDojoScreen() {
+      stopTimers(); stopResultBgm(); hideGameShell(); hideAllSubScreens();
+      renderDojoScreen();
+      els.dojoScreen.classList.remove('hidden');
+    }
+
+    function openRankingScreen() {
+      stopTimers(); stopResultBgm(); hideGameShell(); hideAllSubScreens();
+      els.rankingFormulaBox.classList.add('hidden');
       const s = state.stats;
+      const myScore = calcRankingScore(s.totalQ, s.totalCorrect, s.maxStreak);
+      els.rankingMyScore.textContent = `${myScore} pt`;
+
       const entries = [
-        { name: '雑学キング', totalQ: 120, totalCorrect: 108, maxStreak: 12, isMe: false },
-        { name: '星読みマスター', totalQ: 80, totalCorrect: 70, maxStreak: 9, isMe: false },
-        { name: '豆知識ハンター', totalQ: 50, totalCorrect: 38, maxStreak: 6, isMe: false },
-        {
-          name: `${state.playerName || 'あなた'}（あなた）`,
-          totalQ: s.totalQ,
-          totalCorrect: s.totalCorrect,
-          maxStreak: s.maxStreak,
-          isMe: true,
-        },
-      ].map((e) => ({
-        ...e,
-        acc: e.totalQ > 0 ? Math.round((e.totalCorrect / e.totalQ) * 100) : 0,
-        score: calcRankingScore(e.totalQ, e.totalCorrect, e.maxStreak),
-        mult: (1 + e.maxStreak * 0.05).toFixed(2),
-      })).sort((a, b) => b.score - a.score);
+        { name: '雑学キング（仮）', score: 1728, isMe: false },
+        { name: '星読みマスター（仮）', score: 1015, isMe: false },
+        { name: '豆知識ハンター（仮）', score: 494, isMe: false },
+        { name: `${state.playerName || 'あなた'}（あなた）`, score: myScore, isMe: true },
+      ].sort((a, b) => b.score - a.score);
 
       els.rankingList.innerHTML = '';
       entries.forEach((row, idx) => {
         const card = document.createElement('div');
-        card.className = `p-3 rounded-2xl border flex items-center justify-between gap-2 ${
-          row.isMe ? 'bg-blue-50 border-blue-300' : 'bg-slate-50 border-slate-200'
+        card.className = `p-3.5 rounded-2xl border flex items-center justify-between gap-2 shadow-sm ${
+          row.isMe ? 'bg-blue-50 border-blue-300' : 'bg-white border-slate-200'
         }`;
         const rankColor = idx === 0 ? 'text-amber-500' : idx === 1 ? 'text-slate-500' : idx === 2 ? 'text-orange-600' : 'text-blue-700';
         card.innerHTML = `
           <div class="flex items-center gap-2.5 min-w-0">
-            <span class="w-7 text-center font-black ${rankColor} shrink-0">${idx + 1}位</span>
-            <div class="min-w-0">
-              <p class="font-bold text-[var(--ink-primary)] truncate">${row.name}</p>
-              <p class="text-[10px] text-[var(--ink-muted)] tabular-nums">${row.totalQ}問・正答率${row.acc}%・最高${row.maxStreak}連続 (×${row.mult})</p>
-            </div>
+            <span class="w-8 text-center font-black text-sm ${rankColor} shrink-0">${idx + 1}位</span>
+            <p class="font-bold text-[13px] text-[var(--ink-primary)] truncate">${row.name}</p>
           </div>
           <div class="text-right shrink-0">
             <span class="font-black text-sm text-[var(--ink-primary)] tabular-nums">${row.score}</span>
@@ -1079,13 +1324,48 @@
         `;
         els.rankingList.appendChild(card);
       });
-      els.rankingModal.classList.remove('hidden');
+      els.rankingScreen.classList.remove('hidden');
+    }
+
+    function openFriendScreen() {
+      stopTimers(); stopResultBgm(); hideGameShell(); hideAllSubScreens();
+      renderFriendList();
+      els.friendScreen.classList.remove('hidden');
+    }
+
+    els.startIntroBtn.addEventListener('click', () => { stopIntroVoice(); els.introScreen.classList.add('hidden'); startTutorialRound(); });
+    els.homeRandomPlayBtn.addEventListener('click', () => { getAudioCtx(); startNewRound(STANDARD_ROUND_SIZE, null, false); });
+    els.homeGenrePlayBtn.addEventListener('click', () => {
+      getAudioCtx();
+      els.genreGrid.innerHTML = '';
+      GENRE_LIST.forEach((genre) => {
+        const btn = document.createElement('button'); btn.type = 'button';
+        btn.className = 'py-3.5 px-3 rounded-2xl bg-amber-50/70 border border-amber-200 text-xs font-extrabold text-amber-800 hover:bg-amber-100 active:scale-[0.98] transition';
+        btn.textContent = genre;
+        btn.addEventListener('click', () => { els.genreModal.classList.add('hidden'); startNewRound(STANDARD_ROUND_SIZE, genre, false); });
+        els.genreGrid.appendChild(btn);
+      });
+      els.genreModal.classList.remove('hidden');
     });
-    els.closeRankingBtn.addEventListener('click', () => els.rankingModal.classList.add('hidden'));
-    els.rankingModal.addEventListener('click', (e) => { if (e.target === els.rankingModal) els.rankingModal.classList.add('hidden'); });
-    els.homeFriendBtn.addEventListener('click', () => { renderFriendList(); els.friendModal.classList.remove('hidden'); });
-    els.closeFriendBtn.addEventListener('click', () => els.friendModal.classList.add('hidden'));
-    els.friendModal.addEventListener('click', (e) => { if (e.target === els.friendModal) els.friendModal.classList.add('hidden'); });
+    els.closeGenreBtn.addEventListener('click', () => els.genreModal.classList.add('hidden'));
+    els.genreModal.addEventListener('click', (e) => { if (e.target === els.genreModal) els.genreModal.classList.add('hidden'); });
+
+    els.homeDojoBtn.addEventListener('click', openDojoScreen);
+    els.dojoBackBtn.addEventListener('click', openHomeScreen);
+    els.dojoStartBtn.addEventListener('click', () => {
+      if (!state.dojoHumanVerified) return;
+      getAudioCtx();
+      startNewRound(Math.min(20, MAIN_DB.length), null, true);
+    });
+
+    els.homeRankingBtn.addEventListener('click', openRankingScreen);
+    els.rankingBackBtn.addEventListener('click', openHomeScreen);
+    els.rankingInfoBtn.addEventListener('click', () => els.rankingFormulaBox.classList.toggle('hidden'));
+
+    els.homeFriendBtn.addEventListener('click', openFriendScreen);
+    els.friendBackBtn.addEventListener('click', openHomeScreen);
+
+    els.headerHomeBtn.addEventListener('click', openHomeScreen);
     els.homeAvatarBtn.addEventListener('click', () => { state.returnTarget = 'home'; openAvatarSetup(true); });
     els.homeNameBtn.addEventListener('click', () => { if (state.nameChangedOnce) { showToast('ユーザー名は変更済みです（変更は1回のみ）'); return; } state.returnTarget = 'home'; openNameSetup(true); });
     els.homeProfileBtn.addEventListener('click', () => { updateStatsUI(); els.profileModal.classList.remove('hidden'); });
@@ -1227,17 +1507,17 @@
       ctx.font = '900 196px "Inter", "Noto Sans JP", sans-serif';
       ctx.fillText(`${state.score} / ${QUESTIONS.length}`, 540, 833);
 
-      const streakStr = `最大連続正解：${state.maxStreak}問`;
+      const streakStr = `${pName}の連続記録：${state.maxStreak}問`;
       ctx.font = '900 36px "Noto Sans JP", sans-serif';
       const stW = ctx.measureText(streakStr).width + 72;
-      ctx.fillStyle = '#FFF7ED';
+      ctx.fillStyle = '#F1F5F9';
       ctx.beginPath();
       ctx.roundRect(540 - stW / 2, 1036, stW, 66, 33);
       ctx.fill();
-      ctx.strokeStyle = '#FDBA74';
+      ctx.strokeStyle = '#CBD5E1';
       ctx.lineWidth = 3;
       ctx.stroke();
-      ctx.fillStyle = '#C2410C';
+      ctx.fillStyle = '#0F172A';
       ctx.fillText(streakStr, 540, 1070);
 
       const boxW = QUESTIONS.length > 5 ? 58 : 78;
@@ -1283,7 +1563,7 @@
     }
 
     function openAvatarSetup(isChanging = false) {
-      hideGameShell(); els.homeScreen.classList.add('hidden'); state.isChangingAvatar = isChanging;
+      hideGameShell(); hideAllSubScreens(); state.isChangingAvatar = isChanging;
       state.pendingAvatarId = state.avatarId || AVATAR_LIST[0].id; els.confirmAvatarBtn.textContent = isChanging ? 'このキャラに変更する' : '次へ';
       renderAvatarGrid(); els.avatarSetupScreen.classList.remove('hidden');
     }
@@ -1300,7 +1580,7 @@
     els.playerAvatarBtn.addEventListener('click', () => { stopTimers(); state.returnTarget = 'game'; openAvatarSetup(true); });
 
     function openNameSetup(isRenaming = false) {
-      hideGameShell(); els.homeScreen.classList.add('hidden'); state.isRenaming = isRenaming; els.playerNameInput.value = state.playerName || '';
+      hideGameShell(); hideAllSubScreens(); state.isRenaming = isRenaming; els.playerNameInput.value = state.playerName || '';
       if (isRenaming) { els.nameSetupTitle.textContent = 'ユーザー名の変更'; els.nameSetupDesc.innerHTML = '変更できるのは<strong>あと1回のみ</strong>です。'; els.startWithNameBtn.textContent = 'この名前に変更する'; }
       else { els.nameSetupTitle.textContent = 'はじめまして！'; els.nameSetupDesc.innerHTML = '対戦に使うプレイヤー名を入力してね<br />（空欄のままでも自動で名前がつきます）'; els.startWithNameBtn.textContent = 'キャラクターを選ぶ'; }
       els.nameSetupScreen.classList.remove('hidden'); setTimeout(() => els.playerNameInput.focus(), 80);
@@ -1387,34 +1667,33 @@
     }
 
     function renderProgressDots() {
-      const len = QUESTIONS.length; els.dots.className = `grid gap-1 flex-1 ${len === 10 ? 'grid-cols-10' : 'grid-cols-5'}`; els.dots.innerHTML = '';
-      QUESTIONS.forEach((_, idx) => {
+      const len = QUESTIONS.length;
+      els.dots.className = `grid gap-1 flex-1 ${len > 10 ? 'grid-cols-10' : len === 10 ? 'grid-cols-10' : 'grid-cols-5'}`;
+      els.dots.innerHTML = '';
+      const displayCount = Math.min(len, 10);
+      for (let idx = 0; idx < displayCount; idx += 1) {
         const dot = document.createElement('div'); dot.className = 'h-1.5 rounded-full transition-colors'; const res = state.results[idx];
         if (res && res.isCorrect) dot.classList.add('bg-emerald-500'); else if (res && !res.isCorrect) dot.classList.add('bg-amber-400');
         else if (idx === state.index) dot.classList.add('bg-blue-600'); else dot.classList.add('bg-blue-100');
         els.dots.appendChild(dot);
-      });
-      els.progressLabel.textContent = `${state.index + 1} / ${len}`;
+      }
+      els.progressLabel.textContent = state.isDojoMode ? `${state.index + 1}問目` : `${state.index + 1} / ${len}`;
     }
 
     function startTutorialRound() {
-      stopTimers(); state.currentRoundSize = INTRO_ROUND_SIZE; state.currentGenreFilter = null; QUESTIONS = drawTutorialQuestions();
+      stopTimers(); stopResultBgm();
+      state.isDojoMode = false; state.currentRoundSize = INTRO_ROUND_SIZE; state.currentGenreFilter = null; QUESTIONS = drawTutorialQuestions();
       state.index = 0; state.answered = false; state.userAnswer = null; state.score = 0; state.streak = 0; state.maxStreak = 0; state.results = [];
       updateStreakBadge(0, false); renderQuestion();
     }
 
-    function startNewRound(count = STANDARD_ROUND_SIZE, genreFilter = null) {
-      stopTimers();
+    function startNewRound(count = STANDARD_ROUND_SIZE, genreFilter = null, isDojo = false) {
+      stopTimers(); stopResultBgm();
+      state.isDojoMode = isDojo;
       state.currentRoundSize = count;
       state.currentGenreFilter = genreFilter;
       QUESTIONS = drawRoundQuestions(count, genreFilter);
-      state.index = 0;
-      state.answered = false;
-      state.userAnswer = null;
-      state.score = 0;
-      state.streak = 0;
-      state.maxStreak = 0;
-      state.results = [];
+      state.index = 0; state.answered = false; state.userAnswer = null; state.score = 0; state.streak = 0; state.maxStreak = 0; state.results = [];
       updateStreakBadge(0, false);
       renderQuestion();
       syncExternalDB(false);
@@ -1449,30 +1728,41 @@
       els.resultPill.textContent = isCorrect ? '正解' : isTimeout ? '時間切れ' : '不正解';
       els.resultPill.className = isCorrect ? 'text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700' : 'text-xs font-extrabold px-3 py-1 rounded-full bg-amber-100 text-amber-700';
       els.truthAnswer.textContent = `判定：${q.isTrue ? '真' : '偽'}`; els.explanationText.textContent = q.explanation;
+      if (state.isDojoMode && !isCorrect) {
+        els.nextBtn.textContent = '道場結果を見る';
+      }
       renderProgressDots();
     }
 
     function showResult() {
       stopTimers(); showGameShell(); els.quizView.classList.add('hidden'); els.resultView.classList.remove('hidden');
-      state.stats.games += 1; state.stats.totalQ += QUESTIONS.length; state.stats.totalCorrect += state.score;
-      state.stats.maxStreak = Math.max(state.stats.maxStreak, state.maxStreak); saveStats(state.stats); updateStatsUI();
+      startResultBgm();
+
+      state.stats.games += 1; state.stats.totalQ += state.results.length; state.stats.totalCorrect += state.score;
+      state.stats.maxStreak = Math.max(state.stats.maxStreak, state.maxStreak); saveStats(state.stats);
+      if (state.isDojoMode && state.maxStreak > state.dojoBest) {
+        state.dojoBest = state.maxStreak;
+        saveDojoBest(state.dojoBest);
+      }
+      updateStatsUI();
 
       const isFirstRun = !state.introDone;
       if (isFirstRun) { els.restartBtn.textContent = 'ホーム画面に移動'; els.restartBtn.dataset.action = 'home'; els.resultHomeBtn.classList.add('hidden'); state.introDone = true; saveIntroDoneFlag(); }
       else { els.restartBtn.textContent = 'もう一度遊ぶ'; els.restartBtn.dataset.action = 'restart'; els.resultHomeBtn.classList.remove('hidden'); }
 
-      const rate = QUESTIONS.length > 0 ? state.score / QUESTIONS.length : 0;
+      const totalCount = state.isDojoMode ? state.results.length : QUESTIONS.length;
+      const rate = totalCount > 0 ? state.score / totalCount : 0;
       let resultImg = './arms.png';
-      if (rate >= 1) { resultImg = './happy.PNG'; els.resultCard.className = 'bg-white border-2 border-amber-300 rounded-[24px] p-4 text-center shadow-[0_8px_28px_rgba(245,158,11,0.18)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-amber-50 border border-amber-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-amber-600 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[13px] font-extrabold text-amber-800'; }
-      else if (rate >= 0.8) { resultImg = './amazed.png'; els.resultCard.className = 'bg-white border-2 border-blue-300 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(37,99,235,0.12)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-blue-50 border border-blue-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-blue-700 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[13px] font-extrabold text-blue-800'; }
-      else if (rate >= 0.6) { resultImg = './check.png'; els.resultCard.className = 'bg-white border-2 border-emerald-300 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(16,185,129,0.12)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-emerald-50 border border-emerald-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-emerald-700 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[13px] font-extrabold text-emerald-800'; }
-      else { resultImg = './arms.png'; els.resultCard.className = 'bg-white border-2 border-slate-200 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(15,23,42,0.06)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-slate-50 border border-slate-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-slate-700 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[13px] font-extrabold text-slate-700'; }
+      if (rate >= 1) { resultImg = './happy.PNG'; els.resultCard.className = 'bg-white border-2 border-amber-300 rounded-[24px] p-4 text-center shadow-[0_8px_28px_rgba(245,158,11,0.18)] space-y-2.5'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-amber-50 border border-amber-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-amber-600 tabular-nums'; }
+      else if (rate >= 0.8) { resultImg = './amazed.png'; els.resultCard.className = 'bg-white border-2 border-blue-300 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(37,99,235,0.12)] space-y-2.5'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-blue-50 border border-blue-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-blue-700 tabular-nums'; }
+      else if (rate >= 0.6) { resultImg = './check.png'; els.resultCard.className = 'bg-white border-2 border-emerald-300 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(16,185,129,0.12)] space-y-2.5'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-emerald-50 border border-emerald-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-emerald-700 tabular-nums'; }
+      else { resultImg = './arms.png'; els.resultCard.className = 'bg-white border-2 border-slate-200 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(15,23,42,0.06)] space-y-2.5'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-slate-50 border border-slate-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-slate-700 tabular-nums'; }
 
       els.resultSeiImg.onerror = () => { els.resultSeiImg.onerror = null; els.resultSeiImg.src = './sei.PNG'; };
       els.resultSeiImg.src = resultImg;
       els.ordinal.textContent = 'RESULT'; els.timerSec.textContent = '0'; els.timerBar.style.width = '0%';
-      els.resultScore.textContent = `${state.score} / ${QUESTIONS.length}`;
-      els.resultMessage.textContent = `${state.playerName || 'あなた'}の最大連続正解：${state.maxStreak}問`;
+      els.resultScore.textContent = `${state.score} / ${totalCount}`;
+      els.resultMessage.textContent = `${state.playerName || 'あなた'}の連続記録：${state.maxStreak}問`;
 
       els.resultBreakdown.innerHTML = '';
       state.results.forEach((r, i) => {
@@ -1486,8 +1776,22 @@
     els.questionCard.addEventListener('click', () => { if (!state.answered && !state.typingDone) revealFullStatement(); });
     els.btnFalse.addEventListener('click', () => evaluateJudgment(false));
     els.btnTrue.addEventListener('click', () => evaluateJudgment(true));
-    els.nextBtn.addEventListener('click', () => { if (!state.answered) return; if (state.index < QUESTIONS.length - 1) { state.index += 1; renderQuestion(); } else showResult(); });
-    els.restartBtn.addEventListener('click', () => { getAudioCtx(); if (els.restartBtn.dataset.action === 'home') openHomeScreen(); else startNewRound(state.currentRoundSize, state.currentGenreFilter); });
+    els.nextBtn.addEventListener('click', () => {
+      if (!state.answered) return;
+      const lastResult = state.results[state.index];
+      if (state.isDojoMode && lastResult && !lastResult.isCorrect) {
+        showResult();
+        return;
+      }
+      if (state.index < QUESTIONS.length - 1) { state.index += 1; renderQuestion(); } else showResult();
+    });
+    els.restartBtn.addEventListener('click', () => {
+      getAudioCtx();
+      stopResultBgm();
+      if (els.restartBtn.dataset.action === 'home') openHomeScreen();
+      else if (state.isDojoMode) openDojoScreen();
+      else startNewRound(state.currentRoundSize, state.currentGenreFilter, false);
+    });
     els.resultHomeBtn.addEventListener('click', () => openHomeScreen());
 
     els.openFbBtn.addEventListener('click', () => { state.fbReason = null; els.fbComment.value = ''; document.querySelectorAll('.fb-chip').forEach((chip) => { chip.className = 'fb-chip px-3 py-1.5 rounded-full text-xs font-semibold border border-[var(--line-soft)] bg-[var(--bg-canvas)]'; }); els.fbModal.classList.remove('hidden'); });
@@ -1508,7 +1812,8 @@
     });
 
     function startSplashAndBoot() {
-      loadCachedDb(); syncExternalDB(true);
+      loadCachedDb();
+      setTimeout(() => syncExternalDB(true), 100);
       updateStreakBadge(0, false); applyPlayerNameToUI(state.playerName); applyPlayerAvatarToUI(state.avatarId); updateStatsUI();
       const startedAt = Date.now();
       const timer = setInterval(() => {
@@ -1517,12 +1822,20 @@
         els.loadingBar.style.width = `${pct}%`; els.loadingPercent.textContent = `${pct}%`;
         if (progress >= 1) {
           clearInterval(timer); els.loadingLabel.textContent = 'ready!'; els.loadingLabel.classList.remove('loading-pulse');
-          if (!state.playerName) openNameSetup(false);
-          else if (!state.avatarId) openAvatarSetup(false);
-          else if (!state.introDone) openIntroScreen();
-          else openHomeScreen();
+          // 一度名前を登録したユーザーはチュートリアルを出さない
+          if (!state.playerName) {
+            openNameSetup(false);
+          } else if (!state.avatarId) {
+            openAvatarSetup(false);
+          } else {
+            if (!state.introDone) {
+              state.introDone = true;
+              saveIntroDoneFlag();
+            }
+            openHomeScreen();
+          }
           els.splashScreen.style.opacity = '0';
-          setTimeout(() => { els.splashScreen.classList.add('hidden'); }, 420);
+          setTimeout(() => { els.splashScreen.classList.add('hidden'); }, 320);
         }
       }, 30);
     }
