@@ -10,9 +10,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="theme-color" content="#EFF6FF" />
   <link rel="preload" as="image" href="./sei.PNG" />
-  <link rel="preload" as="image" href="./arm.PNG" />
-  <link rel="preload" as="image" href="./check.PNG" />
-  <link rel="preload" as="image" href="./amazed.PNG" />
+  <link rel="preload" as="image" href="./arms.jpeg" />
+  <link rel="preload" as="image" href="./check.jpeg" />
+  <link rel="preload" as="image" href="./amazed.jpeg" />
   <link rel="preload" as="image" href="./happy.PNG" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -224,7 +224,7 @@
       <div class="w-full flex flex-col items-center gap-6 pt-6 my-auto">
         <div class="relative flex flex-col items-center">
           <div class="w-56 h-56 rounded-[36px] bg-white border-2 border-amber-200 shadow-[0_16px_36px_rgba(245,158,11,0.16)] flex items-center justify-center p-3 overflow-hidden">
-            <img id="intro-sei-img" src="./arm.PNG" alt="星（せい）" class="w-full h-full object-contain select-none pointer-events-none sei-breath" />
+            <img id="intro-sei-img" src="./arms.jpeg" alt="星（せい）" class="w-full h-full object-contain select-none pointer-events-none sei-breath" />
           </div>
           <span class="-mt-3 px-4 py-1 rounded-full bg-gradient-to-r from-amber-400 to-orange-400 text-white text-[11px] font-black tracking-wider shadow-md">星（せい）</span>
         </div>
@@ -687,7 +687,7 @@
       { id: 'kitsune', label: '狐面', src: './kitsune.jpeg' },
     ];
 
-    const PRELOAD_IMAGES = ['./sei.PNG', './arm.PNG', './check.PNG', './amazed.PNG', './happy.PNG', ...AVATAR_LIST.map((a) => a.src)];
+    const PRELOAD_IMAGES = ['./sei.PNG', './arms.jpeg', './check.jpeg', './amazed.jpeg', './happy.PNG', ...AVATAR_LIST.map((a) => a.src)];
     const imageCache = {};
     function preloadAllImages() {
       PRELOAD_IMAGES.forEach((src) => {
@@ -1003,7 +1003,7 @@
     function openIntroScreen() {
       stopTimers(); hideGameShell(); els.homeScreen.classList.add('hidden');
       els.introSeiImg.onerror = () => { els.introSeiImg.onerror = null; els.introSeiImg.src = './sei.PNG'; };
-      els.introSeiImg.src = './arm.PNG'; els.introScreen.classList.remove('hidden');
+      els.introSeiImg.src = './arms.jpeg'; els.introScreen.classList.remove('hidden');
       if (els.voiceAutoToggle.checked) playIntroVoice();
     }
 
@@ -1449,11 +1449,11 @@
       else { els.restartBtn.textContent = 'もう一度遊ぶ'; els.restartBtn.dataset.action = 'restart'; els.resultHomeBtn.classList.remove('hidden'); }
 
       const rate = QUESTIONS.length > 0 ? state.score / QUESTIONS.length : 0;
-      let resultImg = './arm.PNG';
+      let resultImg = './arms.jpeg';
       if (rate >= 1) { resultImg = './happy.PNG'; els.resultCard.className = 'bg-white border-2 border-amber-300 rounded-[24px] p-4 text-center shadow-[0_8px_28px_rgba(245,158,11,0.18)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-amber-50 border border-amber-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-amber-600 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-[13px] font-extrabold text-amber-800'; }
-      else if (rate >= 0.8) { resultImg = './amazed.PNG'; els.resultCard.className = 'bg-white border-2 border-blue-300 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(37,99,235,0.12)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-blue-50 border border-blue-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-blue-700 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[13px] font-extrabold text-blue-800'; }
-      else if (rate >= 0.6) { resultImg = './check.PNG'; els.resultCard.className = 'bg-white border-2 border-emerald-300 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(16,185,129,0.12)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-emerald-50 border border-emerald-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-emerald-700 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[13px] font-extrabold text-emerald-800'; }
-      else { resultImg = './arm.PNG'; els.resultCard.className = 'bg-white border-2 border-slate-200 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(15,23,42,0.06)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-slate-50 border border-slate-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-slate-700 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[13px] font-extrabold text-slate-700'; }
+      else if (rate >= 0.8) { resultImg = './amazed.jpeg'; els.resultCard.className = 'bg-white border-2 border-blue-300 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(37,99,235,0.12)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-blue-50 border border-blue-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-blue-700 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-blue-50 border border-blue-200 text-[13px] font-extrabold text-blue-800'; }
+      else if (rate >= 0.6) { resultImg = './check.jpeg'; els.resultCard.className = 'bg-white border-2 border-emerald-300 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(16,185,129,0.12)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-emerald-50 border border-emerald-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-emerald-700 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[13px] font-extrabold text-emerald-800'; }
+      else { resultImg = './arms.jpeg'; els.resultCard.className = 'bg-white border-2 border-slate-200 rounded-[24px] p-4 text-center shadow-[0_8px_24px_rgba(15,23,42,0.06)] space-y-2'; els.resultImgBox.className = 'w-24 h-24 mx-auto rounded-[20px] bg-slate-50 border border-slate-200 flex items-center justify-center p-1.5 overflow-hidden'; els.resultScore.className = 'text-[34px] font-black leading-none text-slate-700 tabular-nums'; els.resultMessage.className = 'inline-flex items-center px-3.5 py-1 rounded-full bg-slate-100 border border-slate-200 text-[13px] font-extrabold text-slate-700'; }
 
       els.resultSeiImg.onerror = () => { els.resultSeiImg.onerror = null; els.resultSeiImg.src = './sei.PNG'; };
       els.resultSeiImg.src = resultImg;
