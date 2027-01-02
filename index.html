@@ -103,12 +103,12 @@
       box-shadow: 0 12px 28px rgba(245, 158, 11, 0.34) !important;
     }
     .rank-frame-platinum {
-      border-color: #14B8A6 !important;
-      box-shadow: 0 12px 28px rgba(20, 184, 166, 0.34) !important;
+      border-color: #38BDF8 !important;
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.38) !important;
     }
     .rank-frame-diamond {
-      border-color: #3B82F6 !important;
-      box-shadow: 0 12px 30px rgba(59, 130, 246, 0.38) !important;
+      border-color: #2563EB !important;
+      box-shadow: 0 12px 30px rgba(37, 99, 235, 0.42) !important;
     }
     .rank-frame-master {
       border-color: #A855F7 !important;
@@ -340,7 +340,6 @@
           </div>
         </div>
         <div class="flex items-center gap-1.5">
-          <!-- ゲーム内通貨：キラキラ宝石（ジェム） -->
           <button id="home-gem-btn" type="button" title="ジェムショップを開く" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-white border border-sky-200 shadow-[0_2px_8px_rgba(56,189,248,0.16)] active:scale-95 transition shrink-0">
             <svg class="w-4 h-4 gem-shine shrink-0" viewBox="0 0 24 24" fill="none">
               <defs>
@@ -370,7 +369,6 @@
               <img id="home-player-img" src="./detective.jpeg" alt="プレイヤーアイコン" class="w-full h-full object-cover rounded-[24px] select-none pointer-events-none" />
             </button>
 
-            <!-- レジェンド専用：王冠＆翼＆クリスタル装飾オーバーレイ -->
             <div id="home-legend-overlay" class="hidden pointer-events-none absolute -inset-4 z-20 flex items-center justify-center">
               <svg class="w-full h-full drop-shadow-[0_4px_10px_rgba(245,158,11,0.45)]" viewBox="0 0 180 180" fill="none">
                 <defs>
@@ -385,19 +383,15 @@
                     <stop offset="100%" stop-color="#FDE047" />
                   </linearGradient>
                 </defs>
-                <!-- 上部：翼と王冠 -->
                 <path d="M52 24 C36 16, 26 22, 34 32 C42 36, 56 32, 68 28 Z" fill="url(#legGold)" stroke="#78350F" stroke-width="1.6" />
                 <path d="M128 24 C144 16, 154 22, 146 32 C138 36, 124 32, 112 28 Z" fill="url(#legGold)" stroke="#78350F" stroke-width="1.6" />
                 <path d="M72 28 L77 12 L90 22 L103 12 L108 28 Z" fill="url(#legGold)" stroke="#78350F" stroke-width="1.8" stroke-linejoin="round" />
                 <circle cx="90" cy="21" r="2.8" fill="#F43F5E" />
-                <!-- 四隅のクリスタル＆ゴールド装飾 -->
                 <polygon points="22,26 32,16 38,30 28,40" fill="url(#legPrism)" stroke="#78350F" stroke-width="1.5" />
                 <polygon points="158,26 148,16 142,30 152,40" fill="url(#legPrism)" stroke="#78350F" stroke-width="1.5" />
                 <polygon points="22,154 32,164 38,150 28,140" fill="url(#legPrism)" stroke="#78350F" stroke-width="1.5" />
                 <polygon points="158,154 148,164 142,150 152,140" fill="url(#legPrism)" stroke="#78350F" stroke-width="1.5" />
-                <!-- 下部中央の宝石 -->
                 <polygon points="90,152 99,161 90,170 81,161" fill="url(#legPrism)" stroke="#78350F" stroke-width="1.6" />
-                <!-- サイドの小さなキラ星 -->
                 <path d="M14 90 L18 86 L22 90 L18 94 Z" fill="#FEF08A" stroke="#B45309" stroke-width="1" />
                 <path d="M158 90 L162 86 L166 90 L162 94 Z" fill="#FEF08A" stroke="#B45309" stroke-width="1" />
               </svg>
@@ -426,7 +420,7 @@
         </div>
       </div>
 
-      <!-- 下半分：とりびあ道場＋分野別・ランダム＋ランキング・フレンド -->
+      <!-- 下半分 -->
       <div class="w-full space-y-2.5 pt-1">
         <button id="home-dojo-btn" type="button" class="btn-dojo w-full py-3 px-4 rounded-[24px] active:scale-[0.985] transition flex items-center justify-between gap-3 border border-indigo-400/35 relative overflow-hidden">
           <div class="flex flex-col items-start justify-center gap-1.5 z-10 text-left">
@@ -487,7 +481,7 @@
       </div>
     </div>
 
-    <!-- ジェムショップモーダル（課金アイテム仮置き） -->
+    <!-- ジェムショップモーダル -->
     <div id="gem-modal" class="fixed inset-0 z-50 hidden flex items-end justify-center bg-slate-900/40 backdrop-blur-[2px]">
       <div class="sheet-up w-full max-w-[420px] bg-white rounded-t-[28px] p-5 space-y-4 shadow-2xl">
         <div class="w-10 h-1.5 bg-slate-200 rounded-full mx-auto"></div>
@@ -523,7 +517,7 @@
       </div>
     </div>
 
-    <!-- とりびあ道場画面（別画面） -->
+    <!-- とりびあ道場画面 -->
     <div id="dojo-screen" class="app-bg hidden absolute inset-0 z-30 flex flex-col px-5 pt-4 pb-6 overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <button id="dojo-back-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-extrabold text-slate-700 active:scale-95 transition">← ホーム</button>
@@ -552,7 +546,6 @@
         <p id="dojo-next-rank" class="text-[11px] text-slate-300 pt-2 border-t border-white/10">次のランク「シルバー」まで：連続3問正解</p>
       </div>
 
-      <!-- シンプルな開始チェック -->
       <div class="bg-white border border-blue-100 rounded-[24px] p-4 shadow-sm space-y-3 mb-4">
         <div class="flex items-center justify-between gap-2">
           <p class="text-xs font-black text-[var(--ink-primary)]">下のボタンから ★ を押して始めてね</p>
@@ -570,7 +563,7 @@
       </div>
     </div>
 
-    <!-- ランキング画面（別画面） -->
+    <!-- ランキング画面 -->
     <div id="ranking-screen" class="app-bg hidden absolute inset-0 z-30 flex flex-col px-5 pt-4 pb-6 overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <button id="ranking-back-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-extrabold text-slate-700 active:scale-95 transition">← ホーム</button>
@@ -592,7 +585,7 @@
       <div id="ranking-list" class="space-y-2 text-xs"></div>
     </div>
 
-    <!-- フレンド画面（別画面） -->
+    <!-- フレンド画面 -->
     <div id="friend-screen" class="app-bg hidden absolute inset-0 z-30 flex flex-col px-5 pt-4 pb-6 overflow-y-auto">
       <div class="flex items-center justify-between mb-4">
         <button id="friend-back-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-extrabold text-slate-700 active:scale-95 transition">← ホーム</button>
@@ -835,6 +828,7 @@
 
     const STORAGE_KEY = 'toribiai_fb_logs_v1';
     const DB_CACHE_KEY = 'toribiai_db_cache_v1';
+    const DB_VERSION_KEY = 'toribiai_db_version_v1';
     const PLAYER_ID_KEY = 'toribiai_player_id_v1';
     const FRIENDS_KEY = 'toribiai_friends_v1';
     const PLAYER_NAME_KEY = 'toribiai_player_name_v1';
@@ -850,19 +844,17 @@
     const TIME_LIMIT_SEC = 10;
     const LOAD_DURATION_MS = 1400;
 
-    // 7段階ランク（ブロンズ〜レジェンド）＋フレーム＆バッジ配色
     const DOJO_RANKS = [
       { id: 'bronze', name: 'ブロンズ', en: 'BRONZE', min: 0, badgeClass: 'bg-amber-700 text-amber-50' },
       { id: 'silver', name: 'シルバー', en: 'SILVER', min: 3, badgeClass: 'bg-slate-300 text-slate-900' },
       { id: 'gold', name: 'ゴールド', en: 'GOLD', min: 6, badgeClass: 'bg-amber-400 text-slate-950' },
-      { id: 'platinum', name: 'プラチナ', en: 'PLATINUM', min: 12, badgeClass: 'bg-teal-400 text-slate-950' },
-      { id: 'diamond', name: 'ダイヤ', en: 'DIAMOND', min: 22, badgeClass: 'bg-sky-400 text-slate-950' },
+      { id: 'platinum', name: 'プラチナ', en: 'PLATINUM', min: 12, badgeClass: 'bg-sky-300 text-slate-950' },
+      { id: 'diamond', name: 'ダイヤ', en: 'DIAMOND', min: 22, badgeClass: 'bg-blue-600 text-white' },
       { id: 'master', name: 'マスター', en: 'MASTER', min: 40, badgeClass: 'bg-purple-500 text-white' },
       { id: 'legend', name: 'レジェンド', en: 'LEGEND', min: 75, badgeClass: 'bg-gradient-to-r from-amber-300 via-pink-400 to-indigo-400 text-slate-950 ring-1 ring-amber-200' },
     ];
     const RANK_FRAME_CLASSES = DOJO_RANKS.map((r) => `rank-frame-${r.id}`);
 
-    // Apex風シールドエンブレム（外部画像なし・インラインSVG）
     function getRankSvg(id, sizeClass = 'w-full h-full') {
       switch (id) {
         case 'bronze':
@@ -887,10 +879,10 @@
           </svg>`;
         case 'platinum':
           return `<svg class="${sizeClass}" viewBox="0 0 64 64" fill="none">
-            <path d="M4 18l15 4 3 18L4 29V18zm60 0-15 4-3 18 18-11V18z" fill="#2DD4BF" stroke="#0F766E" stroke-width="2.2" stroke-linejoin="round"/>
-            <path d="M32 5 51 15v17c0 12.5-8 21.6-19 26.5C21 53.6 13 44.5 13 32V15L32 5z" fill="#14B8A6" stroke="#115E59" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M32 11 46 18.5v13.2c0 9-5.6 15.8-14 19.5-8.4-3.7-14-10.5-14-19.5V18.5L32 11z" fill="#99F6E4"/>
-            <path d="m32 17 4.2 9.2 9.8 1.2-7.2 6.8 1.9 9.8L32 39.2 23.3 44l1.9-9.8-7.2-6.8 9.8-1.2L32 17z" fill="#0F766E" stroke="#F0FDFA" stroke-width="1.5" stroke-linejoin="round"/>
+            <path d="M4 18l15 4 3 18L4 29V18zm60 0-15 4-3 18 18-11V18z" fill="#7DD3FC" stroke="#0369A1" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M32 5 51 15v17c0 12.5-8 21.6-19 26.5C21 53.6 13 44.5 13 32V15L32 5z" fill="#38BDF8" stroke="#075985" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M32 11 46 18.5v13.2c0 9-5.6 15.8-14 19.5-8.4-3.7-14-10.5-14-19.5V18.5L32 11z" fill="#E0F2FE"/>
+            <path d="m32 17 4.2 9.2 9.8 1.2-7.2 6.8 1.9 9.8L32 39.2 23.3 44l1.9-9.8-7.2-6.8 9.8-1.2L32 17z" fill="#0284C7" stroke="#F0F9FF" stroke-width="1.5" stroke-linejoin="round"/>
           </svg>`;
         case 'diamond':
           return `<svg class="${sizeClass}" viewBox="0 0 64 64" fill="none">
@@ -1012,27 +1004,27 @@
         if (!audioCtx || audioCtx.state === 'suspended') return;
         const now = audioCtx.currentTime;
         const idx = step % melody.length;
-        const osc1 = audioCtx.createOscillator();
-        const g1 = audioCtx.createGain();
+        const osc1 = ctx.createOscillator();
+        const g1 = ctx.createGain();
         osc1.type = 'triangle';
         osc1.frequency.setValueAtTime(melody[idx], now);
         g1.gain.setValueAtTime(0.001, now);
         g1.gain.exponentialRampToValueAtTime(0.07, now + 0.02);
         g1.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
         osc1.connect(g1);
-        g1.connect(audioCtx.destination);
+        g1.connect(ctx.destination);
         osc1.start(now);
         osc1.stop(now + 0.36);
 
-        const osc2 = audioCtx.createOscillator();
-        const g2 = audioCtx.createGain();
+        const osc2 = ctx.createOscillator();
+        const g2 = ctx.createGain();
         osc2.type = 'sine';
         osc2.frequency.setValueAtTime(bass[idx], now);
         g2.gain.setValueAtTime(0.001, now);
         g2.gain.exponentialRampToValueAtTime(0.045, now + 0.02);
         g2.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
         osc2.connect(g2);
-        g2.connect(audioCtx.destination);
+        g2.connect(ctx.destination);
         osc2.start(now);
         osc2.stop(now + 0.38);
 
@@ -1135,7 +1127,7 @@
 
     let MAIN_DB = [
       { id: 'S001', genre: '科学・宇宙', level: 1, statement: '地球の自然衛星は月1つだけである。', isTrue: true, hallucination: '地球の自然衛星は月と火星の2つである。', explanation: '地球の自然衛星は月1つだけです。火星は太陽を公転する別の惑星です。' },
-      { id: 'S002', genre: '科学・宇宙', level: 1, statement: '水は1気圧で0℃で凍り、100℃で沸騰する。', isTrue: true, hallucination: '水は1気圧で0℃で凍り、90℃で沸騰する。', explanation: '1気圧における純水の融点は0℃、沸点は100℃です。標高が高いと沸点は下がります。' },
+      { id: 'S002', genre: '科学・宇宙', level: 1, statement: '純粋な水は、1気圧のもとでは0℃で凍り、100℃で沸騰する。', isTrue: true, hallucination: '水は気圧に関わらず常に100℃で沸騰し、0℃で凍る。', explanation: '1気圧における純水の融点は0℃、沸点は100℃です。標高が高いと沸点は下がります。' },
       { id: 'S004', genre: '科学・宇宙', level: 2, statement: '火星の衛星フォボスは、太陽系で最も重い衛星である。', isTrue: false, hallucination: '火星の衛星フォボスは、太陽系で最も重い衛星である。', explanation: '太陽系で最も大きい・重い衛星は木星のガニメデです。' },
       { id: 'S005', genre: '科学・宇宙', level: 2, statement: '音は真空中でも光と同じ速さで伝わる。', isTrue: false, hallucination: '音は真空中でも光と同じ速さで伝わる。', explanation: '音は空気などの媒質が必要なため、真空中では伝わりません。' },
       { id: 'S006', genre: '科学・宇宙', level: 3, statement: '国際宇宙ステーションは約90分で地球を1周する。', isTrue: true, hallucination: '国際宇宙ステーションは約24時間で地球を1周する。', explanation: '高度約400kmを秒速約7.7kmで周回するため、約90分（1日約16周）で地球を回ります。' },
@@ -1148,13 +1140,24 @@
     ];
 
     function applyDbPayload(data) {
-      if (!data || typeof data !== 'object') return;
-      if (Array.isArray(data.tutorial) && data.tutorial.length >= 5) TUTORIAL_DB = data.tutorial;
-      if (Array.isArray(data.questions) && data.questions.length > 0) MAIN_DB = data.questions;
+      if (!data || typeof data !== 'object') return false;
+      let updated = false;
+      if (Array.isArray(data.tutorial) && data.tutorial.length >= 5) {
+        TUTORIAL_DB = data.tutorial;
+        updated = true;
+      }
+      if (Array.isArray(data.questions) && data.questions.length > 0) {
+        MAIN_DB = data.questions;
+        updated = true;
+      }
+      return updated;
     }
 
     function loadCachedDb() {
-      try { const raw = localStorage.getItem(DB_CACHE_KEY); if (raw) applyDbPayload(JSON.parse(raw)); } catch (_) {}
+      try {
+        const raw = localStorage.getItem(DB_CACHE_KEY);
+        if (raw) applyDbPayload(JSON.parse(raw));
+      } catch (_) {}
     }
 
     let lastSyncAt = 0;
@@ -1163,16 +1166,29 @@
       const now = Date.now();
       if (!force && now - lastSyncAt < 30000) return;
       lastSyncAt = now;
+
       const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-      const timeoutId = controller ? setTimeout(() => controller.abort(), 4500) : null;
+      const timeoutId = controller ? setTimeout(() => controller.abort(), 6000) : null;
       try {
         const sep = GAS_DB_URL.includes('?') ? '&' : '?';
-        const url = force ? `${GAS_DB_URL}${sep}_t=${now}` : GAS_DB_URL;
-        const res = await fetch(url, { cache: 'no-store', signal: controller ? controller.signal : undefined });
+        const res = await fetch(`${GAS_DB_URL}${sep}_t=${now}`, {
+          cache: 'no-store',
+          signal: controller ? controller.signal : undefined,
+        });
         if (!res.ok) return;
         const data = await res.json();
-        applyDbPayload(data);
-        try { localStorage.setItem(DB_CACHE_KEY, JSON.stringify(data)); } catch (_) {}
+        if (data && data.error) return;
+
+        const prevVersion = localStorage.getItem(DB_VERSION_KEY) || '';
+        const nextVersion = String(data.version || '');
+
+        if (applyDbPayload(data)) {
+          try { localStorage.setItem(DB_CACHE_KEY, JSON.stringify(data)); } catch (_) {}
+          if (nextVersion && nextVersion !== prevVersion) {
+            try { localStorage.setItem(DB_VERSION_KEY, nextVersion); } catch (_) {}
+            if (prevVersion) showToast('最新の雑学DBに更新しました');
+          }
+        }
       } catch (_) {}
       finally {
         if (timeoutId) clearTimeout(timeoutId);
@@ -1205,7 +1221,7 @@
       try { const p = JSON.parse(localStorage.getItem(RECENT_IDS_KEY) || '[]'); return Array.isArray(p) ? p : []; } catch (_) { return []; }
     }
     function saveRecentIds(ids) {
-      try { localStorage.setItem(RECENT_IDS_KEY, JSON.stringify(ids.slice(-30))); } catch (_) {}
+      try { localStorage.setItem(RECENT_IDS_KEY, JSON.stringify(ids.slice(-120))); } catch (_) {}
     }
 
     function drawTutorialQuestions() {
@@ -1222,20 +1238,46 @@
       const recent = new Set(loadRecentIds());
       const fresh = shuffleArray(source.filter((q) => !recent.has(q.id)));
       const seen = shuffleArray(source.filter((q) => recent.has(q.id)));
-      const picked = shuffleArray(fresh.concat(seen).slice(0, count));
+      const pool = fresh.concat(seen);
+
+      let picked = [];
+      if (!genreFilter && count <= STANDARD_ROUND_SIZE) {
+        const byGenre = new Map();
+        pool.forEach((q) => {
+          if (!byGenre.has(q.genre)) byGenre.set(q.genre, []);
+          byGenre.get(q.genre).push(q);
+        });
+        const genreKeys = shuffleArray(Array.from(byGenre.keys()));
+        while (picked.length < count) {
+          let addedInPass = false;
+          for (const g of genreKeys) {
+            if (picked.length >= count) break;
+            const list = byGenre.get(g);
+            if (list && list.length > 0) {
+              picked.push(list.shift());
+              addedInPass = true;
+            }
+          }
+          if (!addedInPass) break;
+        }
+        picked = shuffleArray(picked);
+      } else {
+        picked = shuffleArray(pool.slice(0, count));
+      }
+
       saveRecentIds(Array.from(recent).concat(picked.map((q) => q.id)));
 
-      let falseCount = 0;
-      const maxFalse = Math.ceil(picked.length * 0.6);
+      const targetFalse = Math.max(1, Math.min(picked.length - 1, Math.round(picked.length * (0.4 + Math.random() * 0.2))));
+      const flipFlags = shuffleArray(picked.map((_, i) => i < targetFalse));
+
       return picked.map((item, idx) => {
         const hasDistinctFalse = item.hallucination && item.hallucination !== item.statement;
-        const canFlipToFalse = hasDistinctFalse && Boolean(item.isTrue) && falseCount < maxFalse;
-        const mustFlip = canFlipToFalse && falseCount === 0 && (picked.length - idx) <= 2;
-        const flipToFalse = mustFlip || (canFlipToFalse && Math.random() < 0.45);
-        const isTrue = flipToFalse ? false : Boolean(item.isTrue);
-        if (!isTrue) falseCount += 1;
+        const shouldBeFalse = flipFlags[idx] && hasDistinctFalse;
+        const isTrue = shouldBeFalse ? false : Boolean(item.isTrue);
         return {
-          id: item.id, genre: item.genre, level: item.level || 1,
+          id: item.id,
+          genre: item.genre,
+          level: item.level || 1,
           statement: formatJapanesePhraseBreaks(isTrue ? item.statement : (item.hallucination || item.statement)),
           isTrue,
           explanation: formatJapanesePhraseBreaks(item.explanation),
@@ -1373,11 +1415,9 @@
         el.classList.remove(...RANK_FRAME_CLASSES);
         el.classList.add(frameClass);
       });
-      // レジェンド到達時のみ王冠＆翼＆クリスタル装飾を表示
       if (els.homeLegendOverlay) {
         els.homeLegendOverlay.classList.toggle('hidden', rankObj.id !== 'legend');
       }
-      // ホーム画面「とりびあ道場」内の現在ランクバッジ配色も連動
       if (els.homeDojoRank) {
         els.homeDojoRank.className = `px-2.5 py-0.5 rounded-full text-[11px] font-black shadow-sm ${rankObj.badgeClass}`;
         els.homeDojoRank.textContent = rankObj.name;
@@ -1661,7 +1701,7 @@
     els.dojoStartBtn.addEventListener('click', () => {
       if (!state.dojoHumanVerified) return;
       getAudioCtx();
-      startNewRound(Math.min(20, MAIN_DB.length), null, true);
+      startNewRound(MAIN_DB.length, null, true);
     });
 
     els.homeRankingBtn.addEventListener('click', openRankingScreen);
@@ -1811,7 +1851,7 @@
 
       ctx.fillStyle = accentColor;
       ctx.font = '900 196px "Inter", "Noto Sans JP", sans-serif';
-      ctx.fillText(`${state.score} / ${QUESTIONS.length}`, 540, 833);
+      ctx.fillText(`${state.score} / ${state.results.length}`, 540, 833);
 
       const streakStr = `${pName}の連続記録：${state.maxStreak}問`;
       ctx.font = '900 36px "Noto Sans JP", sans-serif';
@@ -1826,11 +1866,12 @@
       ctx.fillStyle = '#0F172A';
       ctx.fillText(streakStr, 540, 1070);
 
-      const boxW = QUESTIONS.length > 5 ? 58 : 78;
-      const boxGap = QUESTIONS.length > 5 ? 14 : 20;
-      const totalBarW = QUESTIONS.length * boxW + (QUESTIONS.length - 1) * boxGap;
+      const showBars = state.results.slice(0, 10);
+      const boxW = showBars.length > 5 ? 58 : 78;
+      const boxGap = showBars.length > 5 ? 14 : 20;
+      const totalBarW = showBars.length * boxW + (showBars.length - 1) * boxGap;
       const barStartX = (1080 - totalBarW) / 2;
-      state.results.forEach((r, i) => {
+      showBars.forEach((r, i) => {
         ctx.fillStyle = r.isCorrect ? '#10B981' : '#F59E0B';
         ctx.beginPath();
         ctx.roundRect(barStartX + i * (boxW + boxGap), 1142, boxW, 32, 16);
