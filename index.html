@@ -1004,7 +1004,7 @@
         if (!audioCtx || audioCtx.state === 'suspended') return;
         const now = audioCtx.currentTime;
         const idx = step % melody.length;
-        const osc1 = ctx.createOscillator();
+        const osc1 = audioCtx.createOscillator();
         const g1 = ctx.createGain();
         osc1.type = 'triangle';
         osc1.frequency.setValueAtTime(melody[idx], now);
@@ -1012,11 +1012,11 @@
         g1.gain.exponentialRampToValueAtTime(0.07, now + 0.02);
         g1.gain.exponentialRampToValueAtTime(0.001, now + 0.34);
         osc1.connect(g1);
-        g1.connect(ctx.destination);
+        g1.connect(audioCtx.destination);
         osc1.start(now);
         osc1.stop(now + 0.36);
 
-        const osc2 = ctx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
         const g2 = ctx.createGain();
         osc2.type = 'sine';
         osc2.frequency.setValueAtTime(bass[idx], now);
@@ -1024,7 +1024,7 @@
         g2.gain.exponentialRampToValueAtTime(0.045, now + 0.02);
         g2.gain.exponentialRampToValueAtTime(0.001, now + 0.36);
         osc2.connect(g2);
-        g2.connect(ctx.destination);
+        g2.connect(audioCtx.destination);
         osc2.start(now);
         osc2.stop(now + 0.38);
 
@@ -1233,6 +1233,25 @@
       }));
     }
 
+    function formatRoundItems(picked) {
+      const targetFalse = Math.max(1, Math.min(picked.length - 1, Math.round(picked.length * (0.4 + Math.random() * 0.2))));
+      const flipFlags = shuffleArray(picked.map((_, i) => i < targetFalse));
+
+      return picked.map((item, idx) => {
+        const hasDistinctFalse = item.hallucination && item.hallucination !== item.statement;
+        const shouldBeFalse = flipFlags[idx] && hasDistinctFalse;
+        const isTrue = shouldBeFalse ? false : Boolean(item.isTrue);
+        return {
+          id: item.id,
+          genre: item.genre,
+          level: item.level || 1,
+          statement: formatJapanesePhraseBreaks(isTrue ? item.statement : (item.hallucination || item.statement)),
+          isTrue,
+          explanation: formatJapanesePhraseBreaks(item.explanation),
+        };
+      });
+    }
+
     function drawRoundQuestions(count = STANDARD_ROUND_SIZE, genreFilter = null) {
       const source = genreFilter ? MAIN_DB.filter((q) => q.genre === genreFilter) : MAIN_DB;
       const recent = new Set(loadRecentIds());
@@ -1266,23 +1285,7 @@
       }
 
       saveRecentIds(Array.from(recent).concat(picked.map((q) => q.id)));
-
-      const targetFalse = Math.max(1, Math.min(picked.length - 1, Math.round(picked.length * (0.4 + Math.random() * 0.2))));
-      const flipFlags = shuffleArray(picked.map((_, i) => i < targetFalse));
-
-      return picked.map((item, idx) => {
-        const hasDistinctFalse = item.hallucination && item.hallucination !== item.statement;
-        const shouldBeFalse = flipFlags[idx] && hasDistinctFalse;
-        const isTrue = shouldBeFalse ? false : Boolean(item.isTrue);
-        return {
-          id: item.id,
-          genre: item.genre,
-          level: item.level || 1,
-          statement: formatJapanesePhraseBreaks(isTrue ? item.statement : (item.hallucination || item.statement)),
-          isTrue,
-          explanation: formatJapanesePhraseBreaks(item.explanation),
-        };
-      });
+      return formatRoundItems(picked);
     }
 
     let QUESTIONS = drawTutorialQuestions();
@@ -1736,7 +1739,7 @@
       canvas.height = 1350;
       const ctx = canvas.getContext('2d');
 
-      const rate = QUESTIONS.length > 0 ? state.score / QUESTIONS.length : 0;
+      const rate = state.results.length > 0 ? state.score / state.results.length : 0;
       const accentColor = rate >= 1 ? '#D97706' : rate >= 0.8 ? '#2563EB' : rate >= 0.6 ? '#059669' : '#334155';
 
       const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1350);
@@ -1948,7 +1951,10 @@
     els.playerNameBtn.addEventListener('click', () => { if (state.nameChangedOnce) { showToast('ユーザー名は変更済みです（変更は1回のみ）'); return; } stopTimers(); state.returnTarget = 'game'; openNameSetup(true); });
 
     function updateStreakBadge(streak, animate = false) {
-      const base = 'inline-flex items-center justify-center px-3.5 py-1 rounded-full text-[13px] font-black tracking-tight tabular-nums transition-all duration-200';
+      const sizeClass = state.isDojoMode
+        ? 'px-5 py-1.5 text-[17px] rounded-2xl'
+        : 'px-3.5 py-1 text-[13px] rounded-full';
+      const base = `inline-flex items-center justify-center ${sizeClass} font-black tracking-tight tabular-nums transition-all duration-200`;
       let styleClass = 'bg-slate-100 text-slate-500 border border-slate-200';
       if (streak >= 1 && streak <= 2) styleClass = 'bg-emerald-500 text-white shadow-[0_3px_10px_rgba(16,185,129,0.38)]';
       else if (streak >= 3 && streak <= 4) styleClass = 'bg-gradient-to-r from-teal-500 to-sky-500 text-white shadow-[0_4px_12px_rgba(14,165,233,0.42)]';
@@ -2015,6 +2021,14 @@
 
     function renderProgressDots() {
       const len = QUESTIONS.length;
+      if (state.isDojoMode) {
+        // 道場モードは10問ドットを廃止してサバイバル連続数を表示
+        els.dots.className = 'flex items-center flex-1';
+        els.dots.innerHTML = `<span class="text-xs font-black text-indigo-700 tracking-wide">道場サバイバル（現在 ${state.streak} 連続）</span>`;
+        els.progressLabel.textContent = `${state.index + 1}問目`;
+        return;
+      }
+
       els.dots.className = `grid gap-1 flex-1 ${len > 10 ? 'grid-cols-10' : len === 10 ? 'grid-cols-10' : 'grid-cols-5'}`;
       els.dots.innerHTML = '';
       const displayCount = Math.min(len, 10);
@@ -2024,7 +2038,7 @@
         else if (idx === state.index) dot.classList.add('bg-blue-600'); else dot.classList.add('bg-blue-100');
         els.dots.appendChild(dot);
       }
-      els.progressLabel.textContent = state.isDojoMode ? `${state.index + 1}問目` : `${state.index + 1} / ${len}`;
+      els.progressLabel.textContent = `${state.index + 1} / ${len}`;
     }
 
     function startTutorialRound() {
@@ -2049,7 +2063,9 @@
     function renderQuestion() {
       const q = QUESTIONS[state.index]; state.answered = false; state.userAnswer = null;
       showGameShell(); els.quizView.classList.remove('hidden'); els.resultView.classList.add('hidden');
-      els.nextBtn.textContent = state.index === QUESTIONS.length - 1 ? '結果を見る' : '次の問題へ';
+      els.nextBtn.textContent = state.isDojoMode
+        ? '次の問題へ'
+        : (state.index === QUESTIONS.length - 1 ? '結果を見る' : '次の問題へ');
       els.ordinal.textContent = `${state.index + 1}問目`; els.qGenre.textContent = q.genre; updateLevelBadge(q.level);
       els.explanationCard.classList.add('hidden'); els.btnFalse.disabled = false; els.btnTrue.disabled = false;
       els.fbDoneBadge.classList.toggle('hidden', !state.fbLogs.some((item) => item.questionId === q.id));
@@ -2140,6 +2156,11 @@
       if (state.isDojoMode && lastResult && !lastResult.isCorrect) {
         showResult();
         return;
+      }
+      if (state.isDojoMode && state.index >= QUESTIONS.length - 1) {
+        // 道場モードで全問解き切った場合、再シャッフルしてそのまま継続
+        const extra = formatRoundItems(shuffleArray(MAIN_DB));
+        QUESTIONS = QUESTIONS.concat(extra);
       }
       if (state.index < QUESTIONS.length - 1) { state.index += 1; renderQuestion(); } else showResult();
     });
